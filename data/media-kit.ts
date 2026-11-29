@@ -102,6 +102,81 @@ export const mediaKitBrands: MediaKitBrand[] = [
     ],
   },
   {
+    id: 'fenua-findex',
+    name: 'Fenua FINdex',
+    description:
+      'AI-assisted photo identification and citizen science for blacktip reef sharks in French Polynesia.',
+    website: 'https://fenuafindex.com',
+    assets: [
+      {
+        name: 'Fenua FINdex logo',
+        background: 'light',
+        previewFilename: 'fenua-findex-logo.png',
+        width: 2400,
+        height: 551,
+        files: [
+          { format: 'SVG', filename: 'fenua-findex-logo.svg' },
+          { format: 'PNG', filename: 'fenua-findex-logo.png' },
+        ],
+      },
+      {
+        name: 'Fenua FINdex logo (reverse)',
+        background: 'dark',
+        previewFilename: 'fenua-findex-logo-reverse.png',
+        width: 2400,
+        height: 551,
+        files: [
+          { format: 'SVG', filename: 'fenua-findex-logo-reverse.svg' },
+          { format: 'PNG', filename: 'fenua-findex-logo-reverse.png' },
+        ],
+      },
+      {
+        name: 'Fenua FINdex logo (white)',
+        background: 'dark',
+        previewFilename: 'fenua-findex-logo-white.png',
+        width: 2400,
+        height: 551,
+        files: [
+          { format: 'SVG', filename: 'fenua-findex-logo-white.svg' },
+          { format: 'PNG', filename: 'fenua-findex-logo-white.png' },
+        ],
+      },
+      {
+        name: 'Fenua FINdex fin icon',
+        background: 'light',
+        previewFilename: 'fenua-findex-icon.png',
+        width: 1024,
+        height: 1024,
+        files: [
+          { format: 'SVG', filename: 'fenua-findex-icon.svg' },
+          { format: 'PNG', filename: 'fenua-findex-icon.png' },
+        ],
+      },
+      {
+        name: 'Fenua FINdex fin icon (white)',
+        background: 'dark',
+        previewFilename: 'fenua-findex-icon-white.png',
+        width: 1024,
+        height: 1024,
+        files: [
+          { format: 'SVG', filename: 'fenua-findex-icon-white.svg' },
+          { format: 'PNG', filename: 'fenua-findex-icon-white.png' },
+        ],
+      },
+      {
+        name: 'Fenua FINdex app icon',
+        background: 'light',
+        previewFilename: 'fenua-findex-app-icon.png',
+        width: 1024,
+        height: 1024,
+        files: [
+          { format: 'SVG', filename: 'fenua-findex-app-icon.svg' },
+          { format: 'PNG', filename: 'fenua-findex-app-icon.png' },
+        ],
+      },
+    ],
+  },
+  {
     id: 'jodie-rummer',
     name: 'Jodie Rummer',
     description: 'Personal mark of Professor Jodie Rummer.',
