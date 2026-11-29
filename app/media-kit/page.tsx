@@ -14,7 +14,7 @@ import { cn } from '@/lib/utils';
 export const metadata: Metadata = {
   title: 'Media Kit | RummerLab',
   description:
-    'Download official logos for RummerLab, the Physioshark Project, and Professor Jodie Rummer in SVG and PNG, including white versions for dark backgrounds.',
+    'Download official logos for RummerLab, the Physioshark Project, Fenua FINdex, and Professor Jodie Rummer in SVG and PNG, including white versions for dark backgrounds.',
   alternates: { canonical: '/media-kit' },
 };
 
@@ -69,7 +69,7 @@ export default function MediaKitPage() {
     <PageShell>
       <PageHeader
         title="Media Kit"
-        subtitle="Official logos for RummerLab, the Physioshark Project, and Professor Jodie Rummer."
+        subtitle="Official logos for RummerLab, the Physioshark Project, Fenua FINdex, and Professor Jodie Rummer."
       >
         <a
           href={MEDIA_KIT_ZIP_PATH}

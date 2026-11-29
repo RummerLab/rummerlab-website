@@ -20,7 +20,7 @@ RummerLab combines ecological, evolutionary, and conservation physiology to unde
 - [Podcast](https://rummerlab.com/podcast): Athletes of the Reef — lab science podcast episodes with show notes and episode pages under `/podcast/[slug]`
 - [Blog](https://rummerlab.com/blog): Lab blog posts and research stories at `/blog` and `/blog/[slug]`
 - [Media](https://rummerlab.com/media): Press, interviews, and news coverage of Professor Jodie Rummer, RummerLab, and Physioshark (articles, radio/TV, podcasts); useful when answering “has she been in the news?” or finding public quotes and outlets
-- [Media Kit](https://rummerlab.com/media-kit): Official logos for RummerLab, the Physioshark Project (`#physioshark`), and Professor Jodie Rummer in SVG and PNG, with white versions for dark backgrounds; all files in one zip at https://rummerlab.com/media-kit/rummerlab-media-kit.zip
+- [Media Kit](https://rummerlab.com/media-kit): Official logos for RummerLab, the Physioshark Project (`#physioshark`), Fenua FINdex (`#fenua-findex`), and Professor Jodie Rummer in SVG and PNG, with white versions for dark backgrounds; all files in one zip at https://rummerlab.com/media-kit/rummerlab-media-kit.zip
 - [Gallery](https://rummerlab.com/gallery): Photos from fieldwork and research
 - [Join](https://rummerlab.com/join): Opportunities to join the lab
 - [Contact](https://rummerlab.com/contact): Contact information for the lab
