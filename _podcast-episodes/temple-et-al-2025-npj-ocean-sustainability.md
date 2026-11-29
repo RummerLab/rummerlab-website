@@ -9,7 +9,7 @@ title: "005 - The Red String of Shark Science: What AI Reveals About Conservatio
 excerpt: "In Episode 5 of Athletes of the Reef, Alex Morgan and Dr. Jodie Rummer step back from individual shark biology to examine shark conservation science itself. Based on the 2025 npj Ocean Sustainability paper 'Opportunities to enhance conservation success for sharks,' the episode explores how machine learning mapped 4,401 papers into 29 research topics, revealing a socioeconomic conservation nexus and critical blind spots linking physiology, movement and population structure."
 paper: "/papers/Temple et al., 2025 NPJ Ocean Sustainability.pdf"
 podcast: "Athletes of the Reef"
-spotify: ""
+spotify: "https://open.spotify.com/episode/7uo9jawQg7vy78IywrLINn?si=eUyGtxYeRbad7RjqwBUW4Q"
 youtube: ""
 gallery: []
 ---
