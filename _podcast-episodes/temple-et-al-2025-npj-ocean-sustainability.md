@@ -1,12 +1,12 @@
 ---
 date: "2026-04-22T12:00:00+10:00"
-journal: ""
-journalUrl: "https://onlinelibrary.wiley.com/doi/abs/10.1111/avj.13432"
-doi: ""
-coverImage: "/images/blog/temple-et-al-2025-npj-ocean-sustainability/cover.jpg"
-coverImageAlt: "In Episode 5 of Athletes of the Reef, host Alex Morgan and Dr. Jodie Rummer take a unique…"
+journal: "npj Ocean Sustainability"
+journalUrl: "https://www.nature.com/npjoceansustain/"
+doi: "10.1038/s44183-025-00131-8"
+coverImage: "/images/podcast/temple-et-al-2025-npj-ocean-sustainability/athletes-of-the-reef-episode-5-red-string-of-shark-science-cover-art.jpg"
+coverImageAlt: "Athletes of the Reef episode 5 cover art: The Red String of Shark Science, what AI reveals about conservation, with research papers, field notes and shark illustrations linked by red string on a detective's corkboard"
 title: "005 - The Red String of Shark Science: What AI Reveals About Conservation"
-excerpt: "In Episode 5 of Athletes of the Reef, host Alex Morgan and Dr. Jodie Rummer take a unique meta-analytical turn, stepping back from individual shark biology to examine the entire field of shark conservation itself. Based on the 2025 paper 'Opportunities to enhance conservation success for sharks,' published in npj Ocean Sustainability, this episode explores what happens when scientists turn an..."
+excerpt: "In Episode 5 of Athletes of the Reef, Alex Morgan and Dr. Jodie Rummer step back from individual shark biology to examine shark conservation science itself. Based on the 2025 npj Ocean Sustainability paper 'Opportunities to enhance conservation success for sharks,' the episode explores how machine learning mapped 4,401 papers into 29 research topics, revealing a socioeconomic conservation nexus and critical blind spots linking physiology, movement and population structure."
 paper: "/papers/Temple et al., 2025 NPJ Ocean Sustainability.pdf"
 podcast: "Athletes of the Reef"
 spotify: ""
@@ -70,4 +70,4 @@ Contextualization is conducting a physiological experiment in a laboratory and c
 
 The red strings of shark science are out there, but they will not connect themselves. By shining an AI-driven light on both the triumphs and the blind spots of marine conservation, this research provides a vital roadmap for the future. Healthy sharks are the bedrock of healthy reefs and a healthy ocean—and protecting them requires us to break down our scientific silos and embrace the full, complex picture of marine life. 
 
-*To learn more about the ongoing research into the physiological resilience of sharks and to support the lab's mission, visit the [RummerLab donation page](https://rummerlab.com).*
+*To learn more about the ongoing research into the physiological resilience of sharks and to support the lab's mission, visit the [RummerLab donation page](/donations).*
