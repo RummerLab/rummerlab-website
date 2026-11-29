@@ -11,7 +11,23 @@ paper: "/papers/Temple et al., 2025 NPJ Ocean Sustainability.pdf"
 podcast: "Athletes of the Reef"
 spotify: "https://open.spotify.com/episode/7uo9jawQg7vy78IywrLINn?si=eUyGtxYeRbad7RjqwBUW4Q"
 youtube: "https://www.youtube.com/watch?v=NqokKBR2vFU"
-gallery: []
+gallery:
+  - src: "/images/gallery/grey-reef-sharks-surgeonfish-fakarava-weschke.jpg"
+    alt: "Grey reef sharks swimming among surgeonfish in Fakarava, French Polynesia"
+    caption: "Grey reef sharks among surgeonfish in Fakarava"
+    credit: "Photo: Emma Weschke"
+  - src: "/images/gallery/blacktip-shark-nursery-sampling-french-polynesia-edwards-ingle.jpg"
+    alt: "Researchers sampling in a shallow blacktip reef shark nursery"
+    caption: "Sampling a blacktip reef shark nursery, where juveniles grow before moving offshore"
+    credit: "Photo: Jake Edwards-Ingle"
+  - src: "/images/gallery/epaulette-shark-coral-habitat-heron-island-laine.jpg"
+    alt: "Epaulette shark resting in coral habitat at Heron Island on the Great Barrier Reef"
+    caption: "An epaulette shark in its coral habitat at Heron Island"
+    credit: "Photo: Kristian Laine"
+  - src: "/images/gallery/dr-rummer-releasing-blacktip-shark-french-polynesia-huertas.jpg"
+    alt: "Dr Jodie Rummer releasing a blacktip reef shark back into the lagoon"
+    caption: "Dr Jodie Rummer releasing a blacktip reef shark after research"
+    credit: "Photo: Victor Huertas"
 ---
 
 ## The Red String of Shark Science: What AI Reveals About Conservation
