@@ -178,6 +178,7 @@ export default function Navbar() {
             type: "dropdown",
             items: [
                 { href: "/media", label: "Media" },
+                { href: "/media-kit", label: "Media Kit" },
                 { href: "/gallery", label: "Gallery" },
                 { href: "/podcast", label: "Podcast" },
                 { href: "/blog", label: "Blog" },
