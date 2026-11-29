@@ -63,6 +63,11 @@ export default function Footer() {
                   Contact
                 </Link>
               </li>
+              <li>
+                <Link href="/media-kit" className={footerLinkClass}>
+                  Media Kit
+                </Link>
+              </li>
             </ul>
           </div>
 
