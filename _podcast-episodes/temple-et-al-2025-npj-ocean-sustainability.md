@@ -10,7 +10,7 @@ excerpt: "In Episode 5 of Athletes of the Reef, Alex Morgan and Dr. Jodie Rummer
 paper: "/papers/Temple et al., 2025 NPJ Ocean Sustainability.pdf"
 podcast: "Athletes of the Reef"
 spotify: "https://open.spotify.com/episode/7uo9jawQg7vy78IywrLINn?si=eUyGtxYeRbad7RjqwBUW4Q"
-youtube: ""
+youtube: "https://www.youtube.com/watch?v=NqokKBR2vFU"
 gallery: []
 ---
 
