@@ -1,210 +1,159 @@
 import { NextRequest, NextResponse } from 'next/server';
+import {
+  cleanName,
+  isAllowedAvatarImageUrl,
+  validateScholarId,
+} from '@/lib/avatar-utils';
+import { DEFAULT_SCHOLAR_ID, getCoAuthors, getScholarById } from '@/lib/scholarly';
 
 interface AvatarAPIResponse {
-  Image: string;
-  Success: boolean;
+  Image?: string;
+  Success?: boolean;
   error?: string;
 }
 
-interface ScholarProfile {
-  avatar?: string;
-  coauthors?: Array<{
-    name: string;
-    scholarId: string;
-    avatar?: string;
-  }>;
-  [key: string]: unknown;
-}
+const UPSTREAM_TIMEOUT_MS = 8_000;
+const AVATAR_CACHE_HEADER = 'public, max-age=86400';
 
-function cleanName(name: string): string {
-  return name
-    .replace(/^(dr\.|dr|professor|prof\.|prof|mr\.|mr|mrs\.|mrs|ms\.|ms|mx\.|mx)\s+/i, '')
-    .trim();
-}
+async function fetchValidatedImage(url: string): Promise<Response | null> {
+  const safeUrl = isAllowedAvatarImageUrl(url);
+  if (!safeUrl) return null;
 
-function buildValidatedImageUrl(imageUrl: string): string {
   try {
-    // Minimal path validation
-    if (imageUrl.includes('/../') || /\/%2e%2e\//i.test(imageUrl)) {
-      throw new Error('Invalid path');
+    const response = await fetch(safeUrl, {
+      signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
+    });
+    if (!response.ok) return null;
+    const contentType = response.headers.get('content-type') ?? '';
+    if (!contentType.toLowerCase().startsWith('image/')) {
+      return null;
     }
-    
-    const url = new URL(imageUrl);
-    
-    // Protocol check
-    if (!['http:', 'https:'].includes(url.protocol)) {
-      throw new Error('Invalid protocol');
-    }
-    
-    return url.href;
+    return response;
   } catch {
-    throw new Error('Invalid URL');
-  }
-}
-
-// Validate scholarId to prevent SSRF
-function validateScholarId(scholarId: string | null): string | null {
-  if (!scholarId) return null;
-  
-  // Only allow alphanumeric characters and common punctuation used in Google Scholar IDs
-  const validScholarIdPattern = /^[a-zA-Z0-9_-]+$/;
-  
-  if (!validScholarIdPattern.test(scholarId)) {
-    console.warn('Invalid scholarId format detected:', scholarId);
     return null;
   }
-  
-  return scholarId;
 }
 
 async function findCoauthorScholarId(name: string): Promise<string | null> {
   try {
-    // Fetch Jodie Rummer's profile
-    const response = await fetch('https://rummerlab.com/api/scholar/ynWS968AAAAJ');
-    if (!response.ok) return null;
+    const coauthors = await getCoAuthors(DEFAULT_SCHOLAR_ID);
+    if (!coauthors.length) return null;
 
-    const data: ScholarProfile = await response.json();
-    if (!data.coauthors?.length) return null;
-
-    // Clean the search name
     const cleanedSearchName = cleanName(name).toLowerCase();
-    
-    // Search through coauthors
-    const coauthor = data.coauthors.find(author => 
-      cleanName(author.name).toLowerCase() === cleanedSearchName
-    );
+    if (!cleanedSearchName) return null;
 
-    return coauthor?.scholarId || null;
+    const coauthor = coauthors.find(
+      (author) => cleanName(author.name).toLowerCase() === cleanedSearchName,
+    );
+    return coauthor?.scholar_id ?? null;
   } catch (error) {
     console.error('Error searching coauthors:', error);
     return null;
   }
 }
 
-async function tryGetScholarAvatar(scholarId: string | null, name: string): Promise<Response | null> {
+async function tryGetScholarAvatar(
+  scholarId: string | null,
+  name: string,
+): Promise<Response | null> {
   try {
-    // If no scholarId provided, try to find it from coauthors
-    const finalScholarId = scholarId || await findCoauthorScholarId(name);
-    if (!finalScholarId) return null;
-    
-    // Validate the scholarId to prevent SSRF
+    const finalScholarId = scholarId || (await findCoauthorScholarId(name));
     const validatedScholarId = validateScholarId(finalScholarId);
     if (!validatedScholarId) return null;
-    
-    const response = await fetch(`https://rummerlab.com/api/scholar/${validatedScholarId}`);
-    if (!response.ok) return null;
 
-    const data: ScholarProfile = await response.json();
-    if (!data.avatar) return null;
+    const scholar = await getScholarById(validatedScholarId);
+    const avatarUrl =
+      scholar.url_picture ?? (scholar as { avatar?: string }).avatar ?? null;
+    if (!avatarUrl) return null;
 
-    const avatarResponse = await fetch(data.avatar);
-    if (!avatarResponse.ok) return null;
-
-    return avatarResponse;
+    return await fetchValidatedImage(avatarUrl);
   } catch (error) {
     console.error('Error fetching scholar avatar:', error);
     return null;
   }
 }
 
-async function getAvatarImage(email: string, name: string, scholarId: string | null): Promise<Response> {
+async function tryGetAvatarApiImage(email: string): Promise<Response | null> {
+  const username = process.env.AVATARAPI_USERNAME;
+  const password = process.env.AVATARAPI_PASSWORD;
+  if (!email || !username || !password) return null;
+
   try {
-    // Try scholar profile picture first
-    const scholarAvatar = await tryGetScholarAvatar(scholarId, name);
-    if (scholarAvatar) {
-      return scholarAvatar;
-    }
-
-    // https://gravatar.com/
-
-    // Try AvatarAPI second
     const response = await fetch('https://avatarapi.com/v2/api.aspx', {
       method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        username: process.env.AVATARAPI_USERNAME,
-        password: process.env.AVATARAPI_PASSWORD,
+        username,
+        password,
         email,
-        provider: 'Cache,Microsoft,Gravatar'
-      })
+        provider: 'Cache,Microsoft,Gravatar',
+      }),
+      signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
     });
+    if (!response.ok) return null;
 
-    const data: AvatarAPIResponse = await response.json();
-    console.log(data);
-
+    const data = (await response.json()) as AvatarAPIResponse;
     if (data.Success && data.Image) {
-      const validatedImageUrl = buildValidatedImageUrl(data.Image);
-      const imageResponse = await fetch(validatedImageUrl);
-      return imageResponse;
+      return await fetchValidatedImage(data.Image);
     }
-
-    // Try DiceBear third
-    const cleanedName = cleanName(name);
-    const dicebearUrl = `https://api.dicebear.com/7.x/initials/png?seed=${encodeURIComponent(cleanedName)}&backgroundColor=0284c7&textColor=ffffff&size=256`;
-
-    try {
-      const dicebearResponse = await fetch(dicebearUrl);
-      if (dicebearResponse.ok) {
-        return dicebearResponse;
-      }
-    } catch (dicebearError) {
-      console.error('Error fetching DiceBear avatar:', dicebearError);
-    }
-
-    // Fallback to UI Avatars
-    const uiAvatarUrl = `https://ui-avatars.com/api/?format=png&name=${encodeURIComponent(cleanedName)}&background=0284c7&color=ffffff`;
-    const uiAvatarResponse = await fetch(uiAvatarUrl);
-    return uiAvatarResponse;
+    return null;
   } catch (error) {
-    console.error('Error in avatar generation:', error);
-    const cleanedName = cleanName(name);
-    const uiAvatarUrl = `https://ui-avatars.com/api/?format=png&name=${encodeURIComponent(cleanedName)}&background=0284c7&color=ffffff`;
-    const uiAvatarResponse = await fetch(uiAvatarUrl);
-    return uiAvatarResponse;
+    console.error('Error fetching AvatarAPI image:', error);
+    return null;
   }
+}
+
+async function getAvatarImage(
+  email: string,
+  name: string,
+  scholarId: string | null,
+): Promise<Response | null> {
+  const scholarAvatar = await tryGetScholarAvatar(scholarId, name);
+  if (scholarAvatar) return scholarAvatar;
+
+  const avatarApiImage = await tryGetAvatarApiImage(email);
+  if (avatarApiImage) return avatarApiImage;
+
+  const cleanedName = cleanName(name) || 'RummerLab';
+  const dicebearUrl = `https://api.dicebear.com/7.x/initials/png?seed=${encodeURIComponent(cleanedName)}&backgroundColor=0284c7&textColor=ffffff&size=256`;
+  const dicebearResponse = await fetchValidatedImage(dicebearUrl);
+  if (dicebearResponse) return dicebearResponse;
+
+  const uiAvatarUrl = `https://ui-avatars.com/api/?format=png&name=${encodeURIComponent(cleanedName)}&background=0284c7&color=ffffff`;
+  return await fetchValidatedImage(uiAvatarUrl);
 }
 
 export async function GET(request: NextRequest) {
   try {
     const searchParams = request.nextUrl.searchParams;
-    const email = searchParams.get('email');
+    const email = searchParams.get('email') ?? '';
     const name = searchParams.get('name');
     const scholarId = searchParams.get('scholarId');
 
-    if (!name) {
+    if (!name || !name.trim()) {
       return new NextResponse('Name is required', { status: 400 });
     }
 
-    // Validate scholarId if provided
     const validatedScholarId = validateScholarId(scholarId);
-
-    // If we have an email or scholarId or name, try the full avatar generation chain
-    if (email || validatedScholarId || name) {
-      const response = await getAvatarImage(email || '', name, validatedScholarId);
-      const headers = new Headers(response.headers);
-      headers.set('Cache-Control', 'public, max-age=86400'); // Cache for 24 hours
-      
-      return new NextResponse(response.body, {
-        status: response.status,
-        statusText: response.statusText,
-        headers
-      });
+    const imageResponse = await getAvatarImage(email, name, validatedScholarId);
+    if (!imageResponse || !imageResponse.body) {
+      return new NextResponse('Avatar unavailable', { status: 502 });
     }
 
-    // If no email or scholarId, directly return UI Avatar
-    const cleanedName = cleanName(name);
-    const uiAvatarUrl = `https://ui-avatars.com/api/?format=png&name=${encodeURIComponent(cleanedName)}&background=0284c7&color=ffffff`;
-    const response = await fetch(uiAvatarUrl);
-    
-    const headers = new Headers(response.headers);
-    headers.set('Cache-Control', 'public, max-age=86400'); // Cache for 24 hours
+    const headers = new Headers();
+    const contentType = imageResponse.headers.get('content-type');
+    if (contentType) {
+      headers.set('Content-Type', contentType);
+    }
+    headers.set('Cache-Control', AVATAR_CACHE_HEADER);
+    headers.set('X-Content-Type-Options', 'nosniff');
 
-    return new NextResponse(response.body, {
-      status: response.status,
-      statusText: response.statusText,
-      headers
+    return new NextResponse(imageResponse.body, {
+      status: imageResponse.status,
+      headers,
     });
   } catch (error) {
     console.error('Error serving avatar:', error);
     return new NextResponse('Internal Server Error', { status: 500 });
   }
-} 
+}

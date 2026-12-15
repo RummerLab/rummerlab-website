@@ -3,25 +3,7 @@
  * See docs/security-headers.md for Cloudflare vs Next.js responsibilities.
  */
 
-/** Hostnames allowed in img-src (mirrors next.config.ts remotePatterns). */
-const IMAGE_HOSTS = [
-  'https://physioshark.org',
-  'https://jodierummer.com',
-  'https://fenuafindex.com',
-  'https://scholar.google.com',
-  'https://scholar.googleusercontent.com',
-  'https://*.cdninstagram.com',
-  'https://platform-lookaside.fbsbx.com',
-  'https://media.guim.co.uk',
-  'https://imageio.forbes.com',
-  'https://*.abc-cdn.net.au',
-  'https://*.googleusercontent.com',
-  'https://*.wp.com',
-  'https://*.wordpress.com',
-  'https://*.cloudfront.net',
-  'https://*.amazonaws.com',
-  'https://images.theconversation.com',
-] as const;
+import { CSP_IMAGE_HOSTS } from './image-hosts';
 
 /** React DevTools needs eval() in development; never allow it in production. */
 const SCRIPT_SRC = [
@@ -57,7 +39,7 @@ const CSP_DIRECTIVES = [
     'https://maps.wanderstories.space',
     'https://tiles.basemaps.cartocdn.com',
     'https://*.basemaps.cartocdn.com',
-    ...IMAGE_HOSTS,
+    ...CSP_IMAGE_HOSTS,
   ].join(' '),
   [
     'connect-src',

@@ -211,6 +211,7 @@ export function ContactForm() {
       email: formData.get('email'),
       subject: formData.get('subject'),
       message: formData.get('message'),
+      website: formData.get('website'),
     };
 
     try {
@@ -244,6 +245,17 @@ export function ContactForm() {
     <form onSubmit={handleSubmit} className="space-y-4">
       <div aria-live="polite" className="sr-only">
         {liveAnnouncement}
+      </div>
+
+      <div className="sr-only" aria-hidden="true">
+        <label htmlFor="contact-website">Website</label>
+        <input
+          id="contact-website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+        />
       </div>
 
       <div>
