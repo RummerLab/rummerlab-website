@@ -14,7 +14,7 @@ export default function Home() {
   return (
     <>
       {/* Layout already provides <main>; use a div to avoid nested mains and odd scroll measurement */}
-      <div className="relative overflow-x-hidden">
+      <div className="relative overflow-x-clip">
         {/* Hero Section with Parallax Effect */}
         <section className="relative h-[90vh] w-full overflow-hidden">
           <div className="absolute inset-0 z-0">
@@ -75,7 +75,7 @@ export default function Home() {
         </section>
         
         {/* Mission Statement with Text Reveal */}
-        <section className="py-20 bg-linear-to-b from-gray-900 to-gray-950">
+        <section id="mission" className="scroll-mt-16 py-20 bg-linear-to-b from-gray-900 to-gray-950">
           <div className="max-w-5xl mx-auto px-6">
             <div className="text-center mb-16">
               <RummerLabMark
