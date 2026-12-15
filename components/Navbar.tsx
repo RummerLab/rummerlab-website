@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation"
 import { FaInstagram, FaFacebook, FaChevronDown } from "react-icons/fa"
 import { SiBluesky } from "react-icons/si"
 import {
+    useEffect,
     useRef,
     useState,
     type FocusEvent,
@@ -50,6 +51,22 @@ export default function Navbar() {
     const [activeDropdown, setActiveDropdown] = useState<string | null>(null)
     const mobileToggleRef = useRef<HTMLButtonElement | null>(null)
     const triggerRefs = useRef<Record<string, HTMLButtonElement | null>>({})
+    const navRef = useRef<HTMLElement | null>(null)
+
+    useEffect(() => {
+        if (activeDropdown === null) return
+
+        const handleOutsidePointerDown = (event: globalThis.PointerEvent) => {
+            if (!navRef.current?.contains(event.target as Node)) {
+                setActiveDropdown(null)
+            }
+        }
+
+        document.addEventListener("pointerdown", handleOutsidePointerDown)
+        return () => {
+            document.removeEventListener("pointerdown", handleOutsidePointerDown)
+        }
+    }, [activeDropdown])
 
     const handleLinkClick = () => {
         setIsMenuOpen(false)
@@ -276,7 +293,7 @@ export default function Navbar() {
                 Skip to main content
             </a>
 
-            <nav aria-label="Primary">
+            <nav ref={navRef} aria-label="Primary">
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                     <div className="flex h-16 items-center justify-between gap-3">
                         <div className="flex shrink-0 items-center">
