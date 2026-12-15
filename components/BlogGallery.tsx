@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { useState, type KeyboardEvent } from 'react';
-import { ModalDialog } from '@/components/ui/ModalDialog';
+import { ImageLightbox } from '@/components/ImageLightbox';
 import type { BlogGalleryImage } from '@/lib/blog';
 
 interface BlogGalleryProps {
@@ -85,71 +85,20 @@ export default function BlogGallery({ images }: BlogGalleryProps) {
         </div>
       </div>
 
-      <ModalDialog
-        isOpen={isLightboxOpen}
-        onClose={handleCloseModal}
-        ariaLabel={currentImage ? currentImage.alt : 'Photo gallery lightbox'}
-        backdropVariant="dark"
-        onKeyDown={handleDialogKeyDown}
-        className="h-[92dvh] w-[min(calc(100%-2rem),80rem)] max-w-none overflow-hidden rounded-xl bg-black/95 text-white shadow-2xl"
-      >
-        {currentImage && (
-          <div className="relative flex h-full flex-col">
-            <button
-              type="button"
-              autoFocus
-              onClick={handleCloseModal}
-              className="absolute right-4 top-4 z-10 inline-flex min-h-11 min-w-11 items-center justify-center rounded-full bg-black/60 text-2xl font-bold text-white transition-colors hover:bg-black/80 hover:text-gray-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-              aria-label="Close gallery"
-            >
-              ×
-            </button>
-
-            <div className="relative min-h-0 flex-1 w-full p-4 sm:p-8">
-              {selectedImage > 0 && (
-                <button
-                  type="button"
-                  onClick={handlePrevious}
-                  className="absolute left-3 top-1/2 z-10 inline-flex min-h-11 min-w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-3xl font-bold text-white transition-colors hover:bg-black/80 hover:text-gray-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                  aria-label="Previous image"
-                >
-                  ‹
-                </button>
-              )}
-
-              <Image
-                src={currentImage.src}
-                alt={currentImage.alt}
-                fill
-                sizes="(max-width: 1200px) 100vw, 1200px"
-                className="object-contain"
-              />
-
-              {selectedImage < images.length - 1 && (
-                <button
-                  type="button"
-                  onClick={handleNext}
-                  className="absolute right-3 top-1/2 z-10 inline-flex min-h-11 min-w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-3xl font-bold text-white transition-colors hover:bg-black/80 hover:text-gray-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                  aria-label="Next image"
-                >
-                  ›
-                </button>
-              )}
-            </div>
-
-            {(currentImage.caption || currentImage.credit) && (
-              <div className="border-t border-white/10 bg-black/80 px-4 py-3 text-center text-white sm:px-6 sm:py-4">
-                {currentImage.caption && (
-                  <p className="text-base sm:text-lg">{currentImage.caption}</p>
-                )}
-                {currentImage.credit && (
-                  <p className="mt-1 text-sm text-gray-300">{currentImage.credit}</p>
-                )}
-              </div>
-            )}
-          </div>
-        )}
-      </ModalDialog>
+      {currentImage && (
+        <ImageLightbox
+          isOpen={isLightboxOpen}
+          onClose={handleCloseModal}
+          image={currentImage}
+          closeLabel="Close gallery"
+          sizes="(max-width: 1200px) 100vw, 1200px"
+          hasPrevious={selectedImage > 0}
+          hasNext={selectedImage < images.length - 1}
+          onPrevious={handlePrevious}
+          onNext={handleNext}
+          onKeyDown={handleDialogKeyDown}
+        />
+      )}
     </>
   );
 }

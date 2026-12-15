@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { ModalDialog } from '@/components/ui/ModalDialog';
+import { ImageLightbox } from '@/components/ImageLightbox';
 
 interface ArticleImageProps {
   image: {
@@ -111,42 +111,17 @@ export function ArticleImage({ image }: ArticleImageProps) {
         </div>
       </button>
 
-      <ModalDialog
+      <ImageLightbox
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
-        ariaLabel={image.alt || 'Full article image'}
-        backdropVariant="dark"
-        className="max-h-[90dvh] w-auto max-w-[min(calc(100%-2rem),56rem)] overflow-hidden rounded-xl bg-black/95 p-2 shadow-2xl"
-      >
-        <div className="relative flex items-center justify-center">
-          <button
-            type="button"
-            autoFocus
-            onClick={() => setIsModalOpen(false)}
-            className="absolute right-2 top-2 z-10 inline-flex min-h-10 min-w-10 items-center justify-center rounded-full bg-white p-2 text-gray-900 shadow-md transition-colors hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 dark:bg-gray-800 dark:text-gray-100 dark:hover:bg-gray-700"
-            aria-label="Close image"
-          >
-            <svg
-              className="h-5 w-5"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
-          <Image
-            src={image.url}
-            alt={image.alt}
-            width={800}
-            height={600}
-            className="max-h-[85dvh] max-w-full rounded-lg object-contain"
-            unoptimized={true}
-            onError={() => setImageError(true)}
-          />
-        </div>
-      </ModalDialog>
+        image={{
+          src: image.url,
+          alt: image.alt || 'Full article image',
+        }}
+        closeLabel="Close image"
+        unoptimized={true}
+        onImageError={() => setImageError(true)}
+      />
     </>
   );
 }
