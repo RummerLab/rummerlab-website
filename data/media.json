@@ -1,6 +1,52 @@
 [
   {
     "type": "article",
+    "source": "The Conversation",
+    "title": "A severe heat wave – and more bleaching – likely for the Great Barrier Reef",
+    "description": "Co-authored by Jodie L. Rummer with Scott F. Heron, Morgan Pratchett, and Neal Cantin: a very strong El Niño plus long-term warming raises a high risk of marine heatwaves and reef-wide bleaching this summer, while heat also alters fish metabolism, oxygen needs, growth, and performance.",
+    "url": "https://theconversation.com/a-severe-heat-wave-and-more-bleaching-likely-for-the-great-barrier-reef-298358",
+    "date": "2026-12-10",
+    "sourceType": "The Conversation",
+    "sources": [
+      {
+        "name": "Phys.org",
+        "url": "https://phys.org/news/2026-12-severe-great-barrier-reef.html",
+        "title": "A severe heat wave—and more bleaching—likely for the Great Barrier Reef"
+      },
+      {
+        "name": "RNZ",
+        "url": "https://www.rnz.co.nz/news/world/3212509/a-severe-heat-wave-and-more-bleaching-likely-for-the-great-barrier-reef",
+        "title": "A severe heat wave – and more bleaching – likely for the Great Barrier Reef"
+      },
+      {
+        "name": "Mirage News",
+        "url": "https://www.miragenews.com/severe-heat-wave-more-bleaching-likely-for-1792714/",
+        "title": "Severe Heat Wave, More Bleaching Likely for Great Barrier Reef"
+      },
+      {
+        "name": "National Tribune",
+        "url": "https://www.nationaltribune.com.au/a-severe-heat-wave-and-more-bleaching-likely-for-the-great-barrier-reef/",
+        "title": "A severe heat wave – and more bleaching – likely for the Great Barrier Reef"
+      },
+      {
+        "name": "Evening Report",
+        "url": "https://eveningreport.nz/2026/12/11/a-severe-heat-wave-and-more-bleaching-likely-for-the-great-barrier-reef/",
+        "title": "A severe heat wave – and more bleaching – likely for the Great Barrier Reef"
+      },
+      {
+        "name": "NZCity",
+        "url": "https://home.nzcity.co.nz/news/article.aspx?id=459726",
+        "title": "A severe heat wave - and more bleaching - likely for the Great Barrier Reef"
+      },
+      {
+        "name": "Mathrubhumi English",
+        "url": "https://english.mathrubhumi.com/technology/science/great-barrier-reef-severe-heatwave-coral-bleaching-risk-ptiijvn9fbb",
+        "title": "El Nino meets a warming ocean: Why this summer could break the Great Barrier Reef"
+      }
+    ]
+  },
+  {
+    "type": "article",
     "source": "BBC Wildlife",
     "title": "Shark attacks on humans are declining globally. So why are they increasing in Australia?",
     "description": "BBC Wildlife feature with three scientists, including Professor Jodie Rummer, speaking to the evidence on why shark bites are rising in Australia even as global rates decline.",
