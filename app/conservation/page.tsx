@@ -1,8 +1,16 @@
+import type { Metadata } from 'next';
 import React from 'react';
 import { ContentImage } from '@/components/ContentImage';
 import { PageShell } from '@/components/layout/PageShell';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { ContentCard } from '@/components/layout/ContentCard';
+
+export const metadata: Metadata = {
+    title: 'Marine Conservation | RummerLab',
+    description:
+        'Developing evidence-based conservation strategies for coral reefs, shark nurseries, and vulnerable marine ecosystems.',
+    alternates: { canonical: '/conservation' },
+};
 
 export default function ConservationPage() {
     return (

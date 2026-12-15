@@ -4,44 +4,44 @@ import { useCallback } from 'react';
 
 const ScrollDownArrow = () => {
   const handleClick = useCallback(() => {
-    const missionSection = document.querySelector('section:nth-child(2)');
-    missionSection?.scrollIntoView({ behavior: 'smooth' });
-  }, []);
+    const missionSection =
+      document.getElementById('mission') ?? document.querySelector('section:nth-of-type(2)');
+    if (!missionSection) return;
 
-  const handleKeyDown = useCallback((e: React.KeyboardEvent) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      const missionSection = document.querySelector('section:nth-child(2)');
-      missionSection?.scrollIntoView({ behavior: 'smooth' });
-    }
+    const behavior =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 'auto'
+        : 'smooth';
+    missionSection.scrollIntoView({ behavior });
   }, []);
 
   return (
     <div className="absolute bottom-10 left-0 right-0 z-20 flex justify-center">
-      <div 
-        className="animate-bounce cursor-pointer"
+      <button
+        type="button"
+        className="motion-safe:animate-bounce rounded-full p-2 text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         onClick={handleClick}
-        onKeyDown={handleKeyDown}
-        tabIndex={0}
-        role="button"
         aria-label="Scroll to mission section"
       >
-        <svg 
-          xmlns="http://www.w3.org/2000/svg" 
-          className="h-10 w-10 text-white" 
-          fill="none" 
-          viewBox="0 0 24 24" 
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          className="h-10 w-10"
+          fill="none"
+          viewBox="0 0 24 24"
           stroke="currentColor"
+          aria-hidden="true"
         >
-          <path 
-            strokeLinecap="round" 
-            strokeLinejoin="round" 
-            strokeWidth={2} 
-            d="M19 14l-7 7m0 0l-7-7m7 7V3" 
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={2}
+            d="M19 14l-7 7m0 0l-7-7m7 7V3"
           />
         </svg>
-      </div>
+      </button>
     </div>
   );
 };
 
-export default ScrollDownArrow; 
+export default ScrollDownArrow;
