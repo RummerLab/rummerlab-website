@@ -2,8 +2,7 @@
 
 import Image from 'next/image';
 import { useState } from 'react';
-import NoExtensionsWrapper from '../components/NoExtensionsWrapper';
-import Lightbox from '../components/Lightbox';
+import { ImageLightbox } from '@/components/ImageLightbox';
 
 interface GalleryItemProps {
   image: {
@@ -18,7 +17,7 @@ export default function GalleryItem({ image }: GalleryItemProps) {
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
 
   return (
-    <NoExtensionsWrapper>
+    <>
       <button
         type="button"
         onClick={() => setIsLightboxOpen(true)}
@@ -35,21 +34,17 @@ export default function GalleryItem({ image }: GalleryItemProps) {
         />
         <div className="absolute inset-0 flex flex-col justify-end bg-black/60 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
           <div className="space-y-2 p-4">
-            <p className="text-sm text-white" suppressHydrationWarning>
-              {image.caption}
-            </p>
-            <p className="text-xs text-gray-300" suppressHydrationWarning>
-              {image.credit}
-            </p>
+            <p className="text-sm text-white">{image.caption}</p>
+            <p className="text-xs text-gray-300">{image.credit}</p>
           </div>
         </div>
       </button>
 
-      <Lightbox
+      <ImageLightbox
         isOpen={isLightboxOpen}
         onClose={() => setIsLightboxOpen(false)}
         image={image}
       />
-    </NoExtensionsWrapper>
+    </>
   );
 }
