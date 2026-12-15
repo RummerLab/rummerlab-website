@@ -2,5 +2,5 @@
   width: 100%;
   height: 100%;
   content-visibility: auto;
-  contain-intrinsic-size: auto 100% auto 90vh;
+  contain-intrinsic-size: auto none auto 90vh;
 }

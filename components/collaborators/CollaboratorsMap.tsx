@@ -158,6 +158,7 @@ export const CollaboratorsMap = () => {
     });
 
     mapRef.current = map;
+    let isMapReady = false;
 
     map.on('style.load', () => {
       // Flat mercator by default; GlobeControl lets visitors switch to globe.
@@ -264,6 +265,7 @@ export const CollaboratorsMap = () => {
 
       // Start panning once the map is idle so jumpTo does not cancel the first easeTo.
       map.once('idle', () => {
+        isMapReady = true;
         if (!rotationEnabledRef.current) return;
         scheduleRotation();
       });
@@ -280,7 +282,7 @@ export const CollaboratorsMap = () => {
       if (document.hidden) {
         clearPendingRotation();
         mapRef.current?.stop();
-      } else if (rotationEnabledRef.current && !prefersReducedMotion) {
+      } else if (isMapReady && rotationEnabledRef.current && !prefersReducedMotion) {
         scheduleRotation();
       }
     };
