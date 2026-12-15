@@ -61,6 +61,7 @@ export function TeamMemberCard({
                 className="h-20 w-20 text-gray-400 dark:text-gray-500"
                 fill="currentColor"
                 viewBox="0 0 24 24"
+                aria-hidden="true"
               >
                 <path d="M24 20.993V24H0v-2.996A14.977 14.977 0 0112.004 15c4.904 0 9.26 2.354 11.996 5.993zM16.002 8c0 2.208-1.79 4-3.998 4-2.208 0-3.998-1.792-3.998-4s1.79-4 3.998-4c2.208 0 3.998 1.792 3.998 4z" />
               </svg>
@@ -104,9 +105,9 @@ export function TeamMemberCard({
               event.stopPropagation();
               handleOpenModal();
             }}
-            className="mt-4 text-sm font-medium text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
+            className="mt-4 rounded-sm text-sm font-medium text-blue-600 hover:text-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 dark:text-blue-400 dark:hover:text-blue-300"
           >
-            View full profile
+            View full profile<span className="sr-only"> for {member.name}</span>
           </button>
         </div>
       </article>

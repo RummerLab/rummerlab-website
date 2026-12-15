@@ -58,7 +58,6 @@ const CoverCard = ({ cover }: { cover: PublicationCover }) => {
       rel="noopener noreferrer"
       className="group view-reveal block rounded-xl border border-gray-200/60 bg-surface-elevated p-4 shadow-sm hover-lift dark:border-gray-800/60"
       aria-label={`${cover.journal} cover: ${cover.description}`}
-      tabIndex={0}
     >
       {content}
     </a>

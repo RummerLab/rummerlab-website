@@ -1,8 +1,16 @@
+import type { Metadata } from 'next';
 import React from 'react';
 import { ContentImage } from '@/components/ContentImage';
 import { PageShell } from '@/components/layout/PageShell';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { ContentCard } from '@/components/layout/ContentCard';
+
+export const metadata: Metadata = {
+    title: 'Climate Change Adaptation | RummerLab',
+    description:
+        'Investigating how marine organisms respond and adapt to ocean warming, ocean acidification, and changing reef environments.',
+    alternates: { canonical: '/climate-change' },
+};
 
 export default function ClimateChangePage() {
     return (
@@ -72,7 +80,7 @@ export default function ClimateChangePage() {
                                 </div>
                                 <div>
                                     <h4 className="font-semibold text-gray-900 dark:text-gray-100">Thermal Tolerance</h4>
-                                    <p className="text-sm text-muted">Understanding species&apos capacity to cope with warming oceans</p>
+                                    <p className="text-sm text-muted">Understanding species&apos; capacity to cope with warming oceans</p>
                                 </div>
                             </li>
                             <li className="flex items-start gap-4">

@@ -36,7 +36,6 @@ export const SocialIconLink = ({
       aria-label={ariaLabel}
       title={title}
       onClick={onClick}
-      tabIndex={0}
       className={cn(
         'inline-flex items-center justify-center text-gray-500 opacity-60 transition-all duration-200',
         'hover:opacity-100 focus-visible:opacity-100',

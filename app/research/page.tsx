@@ -1,6 +1,6 @@
+import type { Metadata } from 'next';
 import React from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
 import { PaperCitation } from '@/components/PaperCitation';
 import { getFeaturedPapers } from '@/lib/papers';
 import { PageShell } from '@/components/layout/PageShell';
@@ -8,12 +8,19 @@ import { PageHeader } from '@/components/layout/PageHeader';
 import { ContentCard } from '@/components/layout/ContentCard';
 import { ButtonLink } from '@/components/layout/ButtonLink';
 
+export const metadata: Metadata = {
+  title: 'Research | RummerLab',
+  description:
+    'Explore RummerLab research in marine conservation physiology, shark nurseries, and coral reef ecosystems at James Cook University.',
+  alternates: { canonical: '/research' },
+};
+
 const researchAreas = [
   {
     title: "Marine Conservation Physiology",
     description: "Understanding how marine organisms function in their environment and respond to environmental change.",
     image: "/images/gallery/healthy-reef-great-barrier-reef-rummer.jpg",
-    alt: "Sea urchin representing marine conservation research",
+    alt: "Healthy coral reef ecosystem on the Great Barrier Reef",
     projects: [
       "Physiological responses to climate change",
       "Adaptation mechanisms in marine species",
@@ -24,7 +31,7 @@ const researchAreas = [
     title: "Shark Research",
     description: "Investigating shark nursery habitats and the impact of environmental changes on shark populations.",
     image: "/images/gallery/blacktip-reef-shark-nursery-habitat-french-polynesia-huertas.jpg",
-    alt: "A large white shark swimming over a coral reef",
+    alt: "Blacktip reef shark in its nursery habitat in French Polynesia",
     projects: [
       "Shark nursery habitat mapping",
       "Environmental impacts on shark development",
@@ -35,7 +42,7 @@ const researchAreas = [
     title: "Coral Reef Ecosystems",
     description: "Studying the complex interactions between reef fish and their changing environment.",
     image: "/images/gallery/outer-great-barrier-reef-healthy-corals-rummer.jpg",
-    alt: "Orange and white clown fish on green and white coral reef",
+    alt: "Pristine coral formations on the outer Great Barrier Reef",
     projects: [
       "Reef fish physiology",
       "Climate change impacts on reef ecosystems",
@@ -100,9 +107,14 @@ export default function ResearchPage() {
                 ) : (
                   <>
                     <h3 className="font-semibold text-lg text-gray-900 dark:text-gray-100 mb-2">
-                      <Link href={pub.url} className="hover:text-blue-600 dark:hover:text-blue-400">
+                      <a
+                        href={pub.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:text-blue-600 dark:hover:text-blue-400"
+                      >
                         {pub.name}
-                      </Link>
+                      </a>
                     </h3>
                     {pub.year ? (
                       <p className="text-sm text-gray-500 dark:text-gray-400">{pub.year}</p>
