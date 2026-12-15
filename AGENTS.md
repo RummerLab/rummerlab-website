@@ -37,7 +37,7 @@ pnpm run test
 pnpm run build
 ```
 
-Unit tests use Vitest (`lib/**/*.test.ts`). Prefer covering pure helpers that guard URLs, HTML sanitization, and machine-readable serialization.
+Unit tests use Vitest 5 with Vite 8 (`vitest.config.mts`, `lib/**/*.test.ts`). Prefer covering pure helpers that guard URLs, HTML sanitization, and machine-readable serialization. Vite is a Vitest peer only (not the Next.js bundler); see the [Vite 8 migration guide](https://vite.dev/guide/migration) before further Vite majors.
 
 If you suspect a security issue, run `snyk test`. Transitive CVEs with no npm release yet are remediated under `pnpm.patchedDependencies` (`patches/`) and documented in `.snyk` until upstream packages ship fixed versions.
 
