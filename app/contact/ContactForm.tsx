@@ -73,6 +73,12 @@ export function ContactForm() {
     message: false,
   });
   const announcedFieldRef = useRef<FieldName | null>(null);
+  const announcedRef = useRef<Record<FieldName, boolean>>({
+    name: false,
+    email: false,
+    subject: false,
+    message: false,
+  });
   const announceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const supportsUserInvalidRef = useRef<boolean | null>(null);
 
@@ -132,9 +138,11 @@ export function ContactForm() {
       prev[field] === isInvalid ? prev : { ...prev, [field]: isInvalid },
     );
 
-    if (isInvalid && shouldAnnounce) {
+    if (isInvalid && shouldAnnounce && !announcedRef.current[field]) {
+      announcedRef.current[field] = true;
       scheduleAnnouncement(field, message);
     } else if (!isInvalid) {
+      announcedRef.current[field] = false;
       clearAnnouncementIfField(field);
     }
   };
@@ -158,6 +166,7 @@ export function ContactForm() {
   const handleFieldInvalid = (field: FieldName, event: InvalidEvent<FormControl>) => {
     interactedRef.current[field] = true;
     blurredRef.current[field] = true;
+    announcedRef.current[field] = true;
     syncControlState(field, event.currentTarget, false);
   };
 
@@ -169,6 +178,12 @@ export function ContactForm() {
       message: false,
     };
     blurredRef.current = {
+      name: false,
+      email: false,
+      subject: false,
+      message: false,
+    };
+    announcedRef.current = {
       name: false,
       email: false,
       subject: false,
