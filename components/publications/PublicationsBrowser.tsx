@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState, type KeyboardEvent } from 'react';
+import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { HiExternalLink } from 'react-icons/hi';
 import { sanitizePaperTitleHtml } from '@/lib/paper-title';
@@ -13,6 +13,7 @@ import {
 import { getPaperDetailPath } from '@/lib/paper-shared';
 import { PaperMetrics } from '@/components/publications/PaperMetrics';
 import { resolvePaperMetrics, type PaperMetrics as PaperMetricsData } from '@/lib/paper-metrics';
+import './publications-browser.css';
 
 interface PublicationsBrowserProps {
   papers: Paper[];
@@ -131,13 +132,6 @@ export const PublicationsBrowser = ({ papers, metricsByDoi }: PublicationsBrowse
     setSelectedFilterId(filterId);
   };
 
-  const handleFilterKeyDown = (event: KeyboardEvent<HTMLButtonElement>, filterId: string) => {
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      handleFilterClick(filterId);
-    }
-  };
-
   return (
     <section>
       <div className="mb-8 flex flex-wrap justify-center gap-2">
@@ -148,8 +142,6 @@ export const PublicationsBrowser = ({ papers, metricsByDoi }: PublicationsBrowse
               key={filter.id}
               type="button"
               onClick={() => handleFilterClick(filter.id)}
-              onKeyDown={(event) => handleFilterKeyDown(event, filter.id)}
-              tabIndex={0}
               aria-pressed={isActive}
               aria-label={
                 filter.id === 'all' ? 'Show all years' : `Filter years ${filter.label}`
@@ -167,8 +159,11 @@ export const PublicationsBrowser = ({ papers, metricsByDoi }: PublicationsBrowse
       </div>
 
       <div className="space-y-10">
-        {byYear.map((group) => (
-          <div key={group.year || 'unknown'}>
+        {byYear.map((group, groupIndex) => (
+          <div
+            key={group.year || 'unknown'}
+            className={groupIndex >= 1 ? 'deferred-year-group' : undefined}
+          >
             <div className="mb-6 text-center">
               <h2 className="text-3xl font-bold text-blue-600 dark:text-blue-400">
                 {group.year || 'Undated'}

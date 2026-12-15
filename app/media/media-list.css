@@ -1,0 +1,4 @@
+.deferred-media-card {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 15rem;
+}

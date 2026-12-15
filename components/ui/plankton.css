@@ -1,0 +1,6 @@
+.plankton-canvas {
+  width: 100%;
+  height: 100%;
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 90vh;
+}
