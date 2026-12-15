@@ -1,0 +1,67 @@
+dialog.modal-dialog {
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.25s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.modal-dialog {
+    transform: scale(0.96);
+  }
+}
+
+dialog.modal-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.modal-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgb(0 0 0 / 0);
+  transition-property: background-color, display, overlay;
+  transition-duration: 0.25s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+dialog.modal-dialog[open]:where(:not([data-closing])) {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.modal-dialog[open]:where(:not([data-closing])) {
+    transform: scale(1);
+  }
+}
+
+dialog.modal-dialog[open]:where(:not([data-closing]))::backdrop {
+  background-color: var(--modal-backdrop, rgb(0 0 0 / 0.65));
+  backdrop-filter: var(--modal-backdrop-blur, blur(4px));
+}
+
+@starting-style {
+  dialog.modal-dialog[open]:where(:not([data-closing])) {
+    opacity: 0;
+  }
+
+  dialog.modal-dialog[open]:where(:not([data-closing]))::backdrop {
+    background-color: rgb(0 0 0 / 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @starting-style {
+    dialog.modal-dialog[open]:where(:not([data-closing])) {
+      transform: scale(0.96);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.modal-dialog,
+  dialog.modal-dialog::backdrop {
+    transition-duration: 0.1s;
+  }
+}

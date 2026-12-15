@@ -1,7 +1,7 @@
 'use client';
 
-import { useCallback, useEffect } from 'react';
-import { createPortal } from 'react-dom';
+import { useId } from 'react';
+import { ModalDialog } from '@/components/ui/ModalDialog';
 import {
   getCollaboratorHref,
   getCollaboratorsForInstitution,
@@ -20,62 +20,42 @@ export function CollaboratorLocationModal({
   isOpen,
   onClose,
 }: CollaboratorLocationModalProps) {
+  const titleId = useId();
   const people = getCollaboratorsForInstitution(location.university);
 
-  const handleKeyDown = useCallback(
-    (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        onClose();
-      }
-    },
-    [onClose],
-  );
-
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    document.addEventListener('keydown', handleKeyDown);
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      document.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [isOpen, handleKeyDown]);
-
-  if (!isOpen || typeof document === 'undefined') return null;
-
-  return createPortal(
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
-      onClick={onClose}
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="collaborator-location-modal-title"
+  return (
+    <ModalDialog
+      isOpen={isOpen}
+      onClose={onClose}
+      ariaLabelledBy={titleId}
+      className="max-h-[90dvh] w-[min(calc(100%-2rem),32rem)] overflow-y-auto rounded-2xl border border-gray-200/60 bg-surface-elevated p-6 shadow-2xl dark:border-gray-700/60 sm:p-8"
     >
-      <div
-        className="relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-gray-200/60 bg-surface-elevated p-6 shadow-2xl animate-fade-in dark:border-gray-700/60 sm:p-8"
-        onClick={(event) => event.stopPropagation()}
-      >
+      <div className="relative">
         <button
           type="button"
+          autoFocus
           onClick={onClose}
-          className="absolute right-3 top-3 rounded-lg p-2 text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-800 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-100"
+          className="absolute -right-2 -top-2 rounded-lg p-2 text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-100"
           aria-label={`Close ${location.university} details`}
         >
-          <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg
+            className="h-5 w-5"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
 
         <div className="pr-8">
-          <h3
-            id="collaborator-location-modal-title"
+          <h1
+            id={titleId}
             className="text-xl font-bold text-gray-900 dark:text-gray-100 sm:text-2xl"
           >
             {location.university}
-          </h3>
+          </h1>
           <p className="mt-1 text-blue-600 dark:text-blue-400">{location.country}</p>
           <p className="mt-3 text-sm text-muted">
             {location.n} mapped collaborator{location.n === 1 ? '' : 's'} at this institution
@@ -84,9 +64,9 @@ export function CollaboratorLocationModal({
 
         {people.length > 0 ? (
           <div className="mt-6 border-t border-gray-200 pt-4 dark:border-gray-700">
-            <h4 className="mb-3 text-sm font-semibold text-gray-900 dark:text-gray-100">
+            <h2 className="mb-3 text-sm font-semibold text-gray-900 dark:text-gray-100">
               Collaborators
-            </h4>
+            </h2>
             <ul className="space-y-3">
               {people.map((person) => (
                 <CollaboratorModalPerson key={`${person.name}-${person.affiliation}`} person={person} />
@@ -99,8 +79,7 @@ export function CollaboratorLocationModal({
           </p>
         )}
       </div>
-    </div>,
-    document.body,
+    </ModalDialog>
   );
 }
 
