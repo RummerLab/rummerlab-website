@@ -1,0 +1,40 @@
+.contact-field {
+  font-size: max(1rem, 1em);
+  min-block-size: 3rem;
+}
+
+.contact-textarea {
+  field-sizing: content;
+  width: 100%;
+  height: auto;
+  min-block-size: 4lh;
+  max-block-size: 16lh;
+}
+
+.contact-field-error {
+  display: none;
+}
+
+:is(.contact-field:user-invalid, .contact-field.user-invalid-fallback) {
+  border-color: #dc2626;
+  background-color: rgb(254 242 242 / 0.7);
+}
+
+:is(.contact-field:user-invalid, .contact-field.user-invalid-fallback) ~ .contact-field-error {
+  display: flex;
+}
+
+:is(.contact-field:user-valid, .contact-field.user-valid-fallback) {
+  border-color: #16a34a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :is(.contact-field:user-invalid, .contact-field.user-invalid-fallback) {
+    border-color: #f87171;
+    background-color: rgb(127 29 29 / 0.25);
+  }
+
+  :is(.contact-field:user-valid, .contact-field.user-valid-fallback) {
+    border-color: #4ade80;
+  }
+}
