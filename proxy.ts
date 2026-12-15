@@ -25,11 +25,14 @@ function isAllowedOrigin(origin: string | null): boolean {
   return ALLOWED_ORIGINS.includes(origin);
 }
 
-function getCorsHeaders(origin: string | null): Record<string, string> {
+function getCorsHeaders(
+  origin: string | null,
+  methods = 'GET, OPTIONS',
+): Record<string, string> {
   if (!origin || !isAllowedOrigin(origin)) return {};
   return {
     'Access-Control-Allow-Origin': origin,
-    'Access-Control-Allow-Methods': 'GET, OPTIONS',
+    'Access-Control-Allow-Methods': methods,
     'Access-Control-Allow-Headers': 'Content-Type, Authorization, Accept',
   };
 }
@@ -54,13 +57,16 @@ export function proxy(request: NextRequest) {
   const isNextImage = pathname === '/_next/image';
   const isStaticImage = pathname.startsWith('/images/');
   const isAssetRoute = isStaticImage || isNextImage;
+  const isContactApi = pathname === '/api/contact' || pathname.startsWith('/api/contact/');
   const isApiRoute = pathname.startsWith('/api/');
 
-  // OPTIONS preflight: API allows all origins; assets use allowlist
+  // OPTIONS preflight: /api/contact and assets use allowlist; read-only API allows all origins
   if (request.method === 'OPTIONS') {
-    const cors = isApiRoute
-      ? CORS_HEADERS_ALLOW_ALL
-      : getCorsHeaders(origin || request.headers.get('Origin'));
+    const cors = isContactApi
+      ? getCorsHeaders(request.headers.get('Origin'), 'POST, OPTIONS')
+      : isApiRoute
+        ? CORS_HEADERS_ALLOW_ALL
+        : getCorsHeaders(origin || request.headers.get('Origin'));
     return new NextResponse(null, {
       status: 204,
       headers: {
@@ -106,9 +112,15 @@ export function proxy(request: NextRequest) {
     return res;
   }
 
-  // API routes: add CORS allow-all and 1-day cache for GET
+  // API routes: restrict write endpoints to allowed origins; add CORS allow-all and 1-day cache for read GET
   if (isApiRoute) {
     const res = NextResponse.next();
+    if (isContactApi) {
+      const cors = getCorsHeaders(request.headers.get('Origin'), 'POST, OPTIONS');
+      Object.entries(cors).forEach(([k, v]) => res.headers.set(k, v));
+      res.headers.set('Cache-Control', 'no-store');
+      return res;
+    }
     Object.entries(CORS_HEADERS_ALLOW_ALL).forEach(([k, v]) => res.headers.set(k, v));
     if (request.method === 'GET') {
       res.headers.set('Cache-Control', CACHE_CONTROL_API);

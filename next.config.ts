@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next'
+import { REMOTE_IMAGE_PATTERNS } from './lib/image-hosts'
 import { SECURITY_HEADERS } from './lib/security-headers'
 
 const config: NextConfig = {
@@ -6,73 +7,7 @@ const config: NextConfig = {
     qualities: [75, 85],
     deviceSizes: [640, 828, 1080, 1200, 1920],
     imageSizes: [16, 32, 64, 128, 256, 384],
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'physioshark.org',
-      },
-      {
-        protocol: 'https',
-        hostname: 'jodierummer.com',
-      },
-      {
-        protocol: 'https',
-        hostname: 'fenuafindex.com',
-      },
-      {
-        protocol: 'https',
-        hostname: 'scholar.google.com',
-      },
-      {
-        protocol: 'https',
-        hostname: 'scholar.googleusercontent.com',
-      },
-      {
-        protocol: 'https',
-        hostname: '**.cdninstagram.com',
-      },
-      {
-        protocol: 'https',
-        hostname: 'platform-lookaside.fbsbx.com',
-      },
-      // News sources
-      {
-        protocol: 'https',
-        hostname: 'media.guim.co.uk',
-      },
-      {
-        protocol: 'https',
-        hostname: 'imageio.forbes.com',
-      },
-      {
-        protocol: 'https',
-        hostname: '**.abc-cdn.net.au',
-      },
-      {
-        protocol: 'https',
-        hostname: '**.googleusercontent.com',
-      },
-      {
-        protocol: 'https',
-        hostname: '**.wp.com',
-      },
-      {
-        protocol: 'https',
-        hostname: '**.wordpress.com',
-      },
-      {
-        protocol: 'https',
-        hostname: '**.cloudfront.net',
-      },
-      {
-        protocol: 'https',
-        hostname: '**.amazonaws.com',
-      },
-      {
-        protocol: 'https',
-        hostname: 'images.theconversation.com',
-      },
-    ],
+    remotePatterns: REMOTE_IMAGE_PATTERNS,
   },
   async redirects() {
     return [

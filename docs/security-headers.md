@@ -29,7 +29,7 @@ The enforcing CSP covers:
 - **Analytics:** Google Analytics (`@next/third-parties`), Vercel Analytics, Speed Insights
 - **Embeds:** Google Maps (contact page), OpenStreetMap umap (Physioshark page)
 - **Maps (MapLibre):** `maps.wanderstories.space` + Carto basemap CDN in `connect-src` / `img-src` / `font-src`; `worker-src 'self' blob:` for MapLibre workers
-- **Images:** All hostnames in `next.config.ts` `images.remotePatterns` (mirrored in `IMAGE_HOSTS` in [lib/security-headers.ts](../lib/security-headers.ts)). Includes `scholar.google.com` for default Scholar avatars (`/citations/images/avatar_scholar_256.png`) when googleusercontent photo URLs redirect.
+- **Images:** All hostnames in `next.config.ts` `images.remotePatterns`, derived from the shared `REMOTE_IMAGE_HOSTNAMES` list in [lib/image-hosts.ts](../lib/image-hosts.ts). Includes `scholar.google.com` for default Scholar avatars (`/citations/images/avatar_scholar_256.png`) when googleusercontent photo URLs redirect.
 - **Styles/scripts:** `'unsafe-inline'` for Next.js hydration and Tailwind (nonce-based CSP is a future improvement)
 - **Development only:** `'unsafe-eval'` is added to `script-src` when `NODE_ENV !== 'production'` so React DevTools work; it is never allowed in production
 
@@ -54,4 +54,4 @@ Check [securityheaders.com](https://securityheaders.com/?q=rummerlab.com) and sm
 
 ## CORS (not a security-header audit item)
 
-[proxy.ts](../proxy.ts) sets `Access-Control-Allow-Origin: *` on `/api/*` so collaborator sites can use the scholar embed API. This is intentional product behavior.
+[proxy.ts](../proxy.ts) sets `Access-Control-Allow-Origin: *` on public read-only `/api/*` endpoints so collaborator sites can use the scholar embed API and sister sites can read publications. This is intentional product behavior. Write endpoints such as `/api/contact` are restricted to the first-party origin allowlist (`ALLOWED_ORIGINS`).
