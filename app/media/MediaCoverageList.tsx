@@ -6,6 +6,7 @@ import { DEFAULT_SCHOLAR_ID } from "@/lib/news";
 import { getMediaSources, type MediaItem } from "@/types/media";
 import { ArticleImage } from "./ArticleImage";
 import { MediaSourceTags } from "./MediaSourceTags";
+import "./media-list.css";
 
 const DEFAULT_LIMIT = 100;
 
@@ -35,7 +36,7 @@ export function MediaCoverageList(props: Props) {
   const hasMore = items.length < total;
 
   const sortedItems = useMemo(() => {
-    return [...items].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+    return items.toSorted((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
   }, [items]);
 
   const handleLoadMore = async () => {
@@ -86,7 +87,9 @@ export function MediaCoverageList(props: Props) {
         return (
           <article
             key={`${article.sourceType}-${safeUrl || article.title}-${index}`}
-            className="view-reveal overflow-hidden rounded-xl border border-gray-200/60 bg-surface-elevated shadow-lg transition-all duration-300 hover-lift dark:border-gray-800/60"
+            className={`view-reveal overflow-hidden rounded-xl border border-gray-200/60 bg-surface-elevated shadow-lg transition-all duration-300 hover-lift dark:border-gray-800/60${
+              index >= 4 ? " deferred-media-card" : ""
+            }`}
             style={{ animationDelay: `${index * 60}ms` }}
           >
             <div className="flex flex-col md:flex-row">

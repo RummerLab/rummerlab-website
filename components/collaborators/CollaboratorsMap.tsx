@@ -12,6 +12,7 @@ import {
   type MapLayerMouseEvent,
 } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
+import './collaborators-map.css';
 import { CollaboratorLocationModal } from '@/components/collaborators/CollaboratorLocationModal';
 import {
   collaboratorLocations,
@@ -26,6 +27,25 @@ const ROTATION_DEGREES = 40;
 const DEFAULT_CENTER: [number, number] = [20, 10];
 const DEFAULT_ZOOM = 1.35;
 const DEFAULT_PROJECTION = { type: 'mercator' as const };
+
+const buildPopupContent = (university: string, country: string, count: number): HTMLDivElement => {
+  const container = document.createElement('div');
+
+  const titleEl = document.createElement('div');
+  titleEl.className = 'collaborators-popup-title';
+  titleEl.textContent = university;
+
+  const subtitleEl = document.createElement('div');
+  subtitleEl.className = 'collaborators-popup-subtitle';
+  subtitleEl.textContent = country;
+
+  const metricEl = document.createElement('div');
+  metricEl.className = 'collaborators-popup-metric';
+  metricEl.textContent = `${count} collaborator${count > 1 ? 's' : ''} · click for details`;
+
+  container.append(titleEl, subtitleEl, metricEl);
+  return container;
+};
 
 export const CollaboratorsMap = () => {
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
@@ -54,46 +74,6 @@ export const CollaboratorsMap = () => {
     // Re-enable after React Strict Mode remounts (cleanup sets this to false).
     rotationEnabledRef.current = true;
 
-    const POPUP_STYLE_ID = 'rummerlab-collaborators-popup-style';
-    if (typeof document !== 'undefined' && !document.getElementById(POPUP_STYLE_ID)) {
-      const style = document.createElement('style');
-      style.id = POPUP_STYLE_ID;
-      style.innerHTML = `
-        .collaborators-popup .maplibregl-popup-content {
-          background: rgba(15, 23, 42, 0.95);
-          color: #f8fafc;
-          border-radius: 12px;
-          padding: 12px 16px;
-          box-shadow: 0 18px 36px rgba(15, 23, 42, 0.35);
-          border: 1px solid rgba(148, 163, 184, 0.3);
-          backdrop-filter: blur(12px);
-        }
-        .collaborators-popup .maplibregl-popup-tip {
-          border-top-color: rgba(15, 23, 42, 0.95);
-          border-bottom-color: rgba(15, 23, 42, 0.95);
-        }
-        .collaborators-popup .collaborators-popup-title {
-          font-weight: 600;
-          font-size: 0.95rem;
-          line-height: 1.3;
-          color: #e0f2fe;
-        }
-        .collaborators-popup .collaborators-popup-subtitle {
-          margin-top: 4px;
-          font-size: 0.85rem;
-          line-height: 1.4;
-          color: #cbd5e1;
-        }
-        .collaborators-popup .collaborators-popup-metric {
-          margin-top: 8px;
-          font-size: 0.85rem;
-          line-height: 1.4;
-          color: #38bdf8;
-        }
-      `;
-      document.head.appendChild(style);
-    }
-
     if (!mapContainerRef.current) return;
 
     const prefersReducedMotion =
@@ -108,7 +88,14 @@ export const CollaboratorsMap = () => {
     clearRotationHandlerRef.current = clearPendingRotation;
 
     const scheduleRotation = () => {
-      if (!mapRef.current || !rotationEnabledRef.current || prefersReducedMotion) return;
+      if (
+        !mapRef.current ||
+        !rotationEnabledRef.current ||
+        prefersReducedMotion ||
+        document.hidden
+      ) {
+        return;
+      }
 
       const mapInstance = mapRef.current;
       const currentCenter = mapInstance.getCenter();
@@ -226,13 +213,7 @@ export const CollaboratorsMap = () => {
         map.getCanvas().style.cursor = 'pointer';
         popup
           .setLngLat(event.lngLat)
-          .setHTML(
-            `<div>
-              <div class="collaborators-popup-title">${university}</div>
-              <div class="collaborators-popup-subtitle">${country}</div>
-              <div class="collaborators-popup-metric">${count} collaborator${count > 1 ? 's' : ''} · click for details</div>
-            </div>`,
-          )
+          .setDOMContent(buildPopupContent(university, country, count))
           .addTo(map);
       };
       handlePointEnterRef.current = handlePointEnter;
@@ -295,8 +276,19 @@ export const CollaboratorsMap = () => {
     map.on('mousedown', handleUserInteractionStart);
     map.on('touchstart', handleUserInteractionStart);
 
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        clearPendingRotation();
+        mapRef.current?.stop();
+      } else if (rotationEnabledRef.current && !prefersReducedMotion) {
+        scheduleRotation();
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
     return () => {
       rotationEnabledRef.current = false;
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
       clearPendingRotation();
       clearRotationHandlerRef.current = null;
       scheduleRotationRef.current = null;

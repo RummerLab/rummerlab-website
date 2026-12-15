@@ -7,7 +7,7 @@ export { getMediaSources } from '@/types/media';
 const mediaItems = mediaData as MediaItem[];
 
 const sortMediaByDateDesc = (items: MediaItem[]): MediaItem[] => {
-  return [...items].sort(
+  return items.toSorted(
     (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
   );
 };

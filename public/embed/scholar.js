@@ -165,6 +165,7 @@ class ScholarEmbed {
             urlElement.href = pub_url
             urlElement.textContent = '[link]'
             urlElement.target = '_blank' // Open in new tab
+            urlElement.rel = 'noopener noreferrer'
             container.appendChild(urlElement)
         }
 
@@ -233,8 +234,9 @@ class ScholarEmbed {
         scholarLink.href = `https://scholar.google.com/citations?user=${this.scholarId}`
         scholarLink.textContent = 'Google Scholar'
         scholarLink.target = '_blank'
+        scholarLink.rel = 'noopener noreferrer'
         fetchDataInfo.appendChild(scholarLink)
-        fetchDataInfo.textContent += ` on ${lastModified}`
+        fetchDataInfo.appendChild(document.createTextNode(` on ${lastModified}`))
         profileContainer.appendChild(fetchDataInfo)
         // Append the profile summary to the main container
         container.appendChild(profileContainer)
@@ -277,7 +279,7 @@ class ScholarEmbed {
     }
 
     displayScholar(scholarData) {
-        this.container.innerHTML = '' // Clear any existing content
+        this.container.replaceChildren() // Clear any existing content
 
         const profileSummary = this.generateProfileSummary(scholarData)
         this.container.appendChild(profileSummary)
@@ -292,19 +294,39 @@ class ScholarEmbed {
     }
 
     displayError(message) {
-        this.container.innerHTML = `
-            <div style="color: #ef4444; padding: 1rem; border: 1px solid #ef4444; border-radius: 0.375rem; margin: 1rem 0;">
-                <p style="margin: 0;">${message}</p>
-                <p style="margin: 4px 0 0 0; font-size: 0.875rem;">
-                    Note: If you're viewing this locally, try using a local server instead of opening the file directly.
-                    You can use Python's built-in server by running:
-                    <br>
-                    <code style="background: #f3f4f6; padding: 2px 4px; border-radius: 4px;">python -m http.server</code>
-                    <br>
-                    Then visit: <a href="http://localhost:8000/public/embed/test.html">http://localhost:8000/public/embed/test.html</a>
-                </p>
-            </div>
-        `
+        const wrapper = document.createElement('div')
+        wrapper.style.cssText =
+            'color: #ef4444; padding: 1rem; border: 1px solid #ef4444; border-radius: 0.375rem; margin: 1rem 0;'
+
+        const messageParagraph = document.createElement('p')
+        messageParagraph.style.margin = '0'
+        messageParagraph.textContent = message
+        wrapper.appendChild(messageParagraph)
+
+        const hintParagraph = document.createElement('p')
+        hintParagraph.style.cssText = 'margin: 4px 0 0 0; font-size: 0.875rem;'
+        hintParagraph.appendChild(
+            document.createTextNode(
+                "Note: If you're viewing this locally, try using a local server instead of opening the file directly. You can use Python's built-in server by running:"
+            )
+        )
+        hintParagraph.appendChild(document.createElement('br'))
+
+        const code = document.createElement('code')
+        code.style.cssText =
+            'background: #f3f4f6; padding: 2px 4px; border-radius: 4px;'
+        code.textContent = 'python -m http.server'
+        hintParagraph.appendChild(code)
+        hintParagraph.appendChild(document.createElement('br'))
+        hintParagraph.appendChild(document.createTextNode('Then visit: '))
+
+        const localLink = document.createElement('a')
+        localLink.href = 'http://localhost:8000/public/embed/test.html'
+        localLink.textContent = 'http://localhost:8000/public/embed/test.html'
+        hintParagraph.appendChild(localLink)
+
+        wrapper.appendChild(hintParagraph)
+        this.container.replaceChildren(wrapper)
     }
 }
 

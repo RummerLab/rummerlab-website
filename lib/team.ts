@@ -24,9 +24,9 @@ export const partitionTeamMembers = (members: TeamMember[]) => {
   const sortByName = (a: TeamMember, b: TeamMember) => a.name.localeCompare(b.name);
 
   return {
-    chiefInvestigators: [...chiefInvestigators].sort(sortByName),
-    currentMembers: [...currentMembers].sort(sortByName),
-    collaborators: [...collaborators].sort(sortByName),
-    pastMembers: [...past].sort(sortByName),
+    chiefInvestigators: chiefInvestigators.toSorted(sortByName),
+    currentMembers: currentMembers.toSorted(sortByName),
+    collaborators: collaborators.toSorted(sortByName),
+    pastMembers: past.toSorted(sortByName),
   };
 };

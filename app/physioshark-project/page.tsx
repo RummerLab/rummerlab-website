@@ -100,6 +100,7 @@ export default function Physioshark() {
           height="450"
           src="https://umap.openstreetmap.fr/en/map/shark-nurseries-on-moorea-island-french-polynesia_295561?scaleControl=false&amp;miniMap=false&amp;scrollWheelZoom=true&amp;zoomControl=false&amp;allowEdit=false&amp;moreControl=false&amp;searchControl=false&amp;tilelayersControl=false&amp;embedControl=false&amp;datalayersControl=false&amp;onLoadPanel=undefined&amp;captionBar=false&amp;fullscreenControl=false&amp;locateControl=false&amp;measureControl=false&amp;editinosmControl=false"
           className="border-0"
+          loading="lazy"
           title="Shark nurseries on Mo'orea Island map"
         />
       </ContentCard>
