@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     'out/**',
     'build/**',
     'next-env.d.ts',
+    // Generated worker asset copied by predev/prebuild:
+    'public/maplibre/**',
   ]),
 ])
 

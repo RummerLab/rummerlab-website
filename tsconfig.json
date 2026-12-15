@@ -36,8 +36,6 @@
     ".next/types/**/*.ts",
     "next-sitemap.config.js",
     "next.config.ts",
-    ".next\\dev/types/**/*.ts",
-    ".next\\dev/types/**/*.ts",
     ".next/dev/types/**/*.ts"
   ],
   "exclude": [
