@@ -25,7 +25,7 @@ const paperPubDate = (paper: Paper): string => {
 };
 
 export const buildPublicationsRss = (origin = PAPERS_ORIGIN): string => {
-  const papers = getPapers({ origin });
+  const papers = getPapers();
   const feedUrl = `${origin}/publications/feed.xml`;
   const items = papers
     .map((paper) => {
