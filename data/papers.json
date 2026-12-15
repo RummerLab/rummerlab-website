@@ -1,4 +1,25 @@
 {
+  "Gayford et al., 2026 Annals of the New York Academy of Sciences.pdf": {
+    "title": "Fin‐Tuning Evolution: Integration, Constraint, and the Ecomechanics of Shark Median Fins",
+    "authors": [
+      "Joel H. Gayford",
+      "Siddharta V. Adaikalaraj",
+      "Taejas Venkataraman",
+      "Phillip C. Sternes",
+      "Scott G. Seamone",
+      "Patrick L. Jambura",
+      "Andrew Chin",
+      "Duncan J. Irschick",
+      "Jodie L. Rummer"
+    ],
+    "year": 2026,
+    "journal": "Annals of the New York Academy of Sciences",
+    "doi": "10.1111/nyas.70460",
+    "abstract": "ABSTRACT\n Phenotypic integration and modularity are central to morphological evolution, particularly in coordinated locomotor systems. In vertebrates, evolutionary integration in the locomotor apparatus is hypothesized to both facilitate and constrain morphological diversification, depending on the system in question. The median fins are ideal for studying patterns of evolutionary integration and modularity, combining developmental linkage with variable functional coupling. However, the function of the median fins of cartilaginous fishes remains incompletely understood. Using a comprehensive, standardized dataset of scientific illustrations, we quantify median fin shape and aspect ratio for 480 shark species (∼88% of extant shark diversity). We find variation in levels of disparity, integration, and evolutionary rates among shark ecotypes and bauplans, indicating that phenotypic integration can limit diversification in locomotor morphology. Median fin shape also varies across ecological gradients, including water depth and trophic level. Together, our results suggest that the shark anal fin may mirror the function of the dorsal fins—potentially reducing functional demands on the remaining median fins and facilitating the evolution of diverse morphologies.",
+    "published": "2026-11",
+    "volume": "1565",
+    "issue": "1"
+  },
   "Peele et al., 2026 Brain, Behavior, and Evolution.pdf": {
     "title": "The Role of Temperature in Shaping the Nervous System Phenotype in the Epaulette Shark (<i>Hemiscyllium ocellatum</i>)",
     "authors": [
@@ -891,10 +912,11 @@
     ],
     "year": 2022,
     "book": "Biology of Sharks and their Relatives, Third Edition",
+    "doi": "10.1201/9781003262190-25",
+    "published": "2022-05-02",
     "pages": "767-786",
     "scholar_pub_id": "ynWS968AAAAJ:umqufdRvDiIC",
-    "scholar_citations": 14,
-    "doi": "10.1201/9781003262190-25"
+    "scholar_citations": 14
   },
   "Shu et al., 2022 CBP-A.pdf": {
     "title": "Enhanced oxygen unloading in two marine percomorph teleosts",
@@ -931,7 +953,7 @@
     "year": 2022,
     "journal": "Journal of Experimental Biology",
     "doi": "10.1242/jeb.243973",
-    "abstract": "ABSTRACT\n Accelerative manoeuvres, such as fast-starts, are crucial for fish to avoid predation. Escape responses are fast-starts that include fundamental survival traits for prey that experience high predation pressure. However, no previous study has assessed escape performance in neonate tropical sharks. We quantitatively evaluated vulnerability traits of neonate tropical sharks by testing predictions on their fast-start escape performance. We predicted (1) high manoeuvrability, given their high flexibility, but (2) low propulsive locomotion owing to the drag costs associated with pectoral fin extension during escape responses. Further, based on previous work on dogfish, Squalus suckleyi, we predicted (3) long reaction times (as latencies longer than teleosts, &gt;20 ms). We used two-dimensional, high-speed videography analysis of mechano-acoustically stimulated neonate blacktip reef shark, Carcharhinus melanopterus (n=12), and sicklefin lemon shark, Negaprion acutidens (n=8). Both species performed a characteristic C-start double-bend response (i.e. two body bends), but single-bend responses were only observed in N. acutidens. As predicted, neonate sharks showed high manoeuvrability with high turning rates and tight turning radii (3–11% of body length) but low propulsive performance (i.e. speed, acceleration and velocity) when compared with similar-sized teleosts and S. suckleyi. Contrary to expectations, escape latencies were &lt;20 ms in both species, suggesting that the neurophysiological system of sharks when reacting to a predatory attack may not be limited to long response times. These results provide a quantitative assessment of survival traits in neonate tropical sharks that will be crucial for future studies that consider the vulnerability of these sharks to predation.",
+    "abstract": "ABSTRACT\n Accelerative manoeuvres, such as fast-starts, are crucial for fish to avoid predation. Escape responses are fast-starts that include fundamental survival traits for prey that experience high predation pressure. However, no previous study has assessed escape performance in neonate tropical sharks. We quantitatively evaluated vulnerability traits of neonate tropical sharks by testing predictions on their fast-start escape performance. We predicted (1) high manoeuvrability, given their high flexibility, but (2) low propulsive locomotion owing to the drag costs associated with pectoral fin extension during escape responses. Further, based on previous work on dogfish, Squalus suckleyi, we predicted (3) long reaction times (as latencies longer than teleosts, >20 ms). We used two-dimensional, high-speed videography analysis of mechano-acoustically stimulated neonate blacktip reef shark, Carcharhinus melanopterus (n=12), and sicklefin lemon shark, Negaprion acutidens (n=8). Both species performed a characteristic C-start double-bend response (i.e. two body bends), but single-bend responses were only observed in N. acutidens. As predicted, neonate sharks showed high manoeuvrability with high turning rates and tight turning radii (3–11% of body length) but low propulsive performance (i.e. speed, acceleration and velocity) when compared with similar-sized teleosts and S. suckleyi. Contrary to expectations, escape latencies were <20 ms in both species, suggesting that the neurophysiological system of sharks when reacting to a predatory attack may not be limited to long response times. These results provide a quantitative assessment of survival traits in neonate tropical sharks that will be crucial for future studies that consider the vulnerability of these sharks to predation.",
     "published": "2022-11-15",
     "volume": "225",
     "issue": "22",
@@ -1212,7 +1234,7 @@
     "year": 2021,
     "journal": "Frontiers in Marine Science",
     "doi": "10.3389/fmars.2021.735377",
-    "abstract": "Despite the long evolutionary history of this group, the challenges brought by the Anthropocene have been inflicting an extensive pressure over sharks and their relatives. Overexploitation has been driving a worldwide decline in elasmobranch populations, and rapid environmental change, triggered by anthropogenic activities, may further test this group's resilience. In this context, we searched the literature for peer-reviewed studies featuring a sustained (&gt;24 h) and controlled exposure of elasmobranch species to warming, acidification, and/or deoxygenation: three of the most pressing symptoms of change in the ocean. In a standardized comparative framework, we conducted an array of mixed-model meta-analyses (based on 368 control-treatment contrasts from 53 studies) to evaluate the effects of these factors and their combination as experimental treatments. We further compared these effects across different attributes (lineages, climates, lifestyles, reproductive modes, and life stages) and assessed the direction of impact over a comprehensive set of biological responses (survival, development, growth, aerobic metabolism, anaerobic metabolism, oxygen transport, feeding, behavior, acid-base status, thermal tolerance, hypoxia tolerance, and cell stress). Based on the present findings, warming appears as the most influential factor, with clear directional effects, namely decreasing development time and increasing aerobic metabolism, feeding, and thermal tolerance. While warming influence was pervasive across attributes, acidification effects appear to be more context-specific, with no perceivable directional trends across biological responses apart from the necessary to achieve acid-base balance. Meanwhile, despite its potential for steep impacts, deoxygenation has been the most neglected factor, with data paucity ultimately precluding sound conclusions. Likewise, the implementation of multi-factor treatments has been mostly restricted to the combination of warming and acidification, with effects approximately matching those of warming. Despite considerable progress over recent years, research regarding the impact of these drivers on elasmobranchs lags behind other taxa, with more research required to disentangle many of the observed effects. Given the current levels of extinction risk and the quick pace of global change, it is further crucial that we integrate the knowledge accumulated through different scientific approaches into a holistic perspective to better understand how this group may fare in a changing ocean.",
+    "abstract": "Despite the long evolutionary history of this group, the challenges brought by the Anthropocene have been inflicting an extensive pressure over sharks and their relatives. Overexploitation has been driving a worldwide decline in elasmobranch populations, and rapid environmental change, triggered by anthropogenic activities, may further test this group's resilience. In this context, we searched the literature for peer-reviewed studies featuring a sustained (>24 h) and controlled exposure of elasmobranch species to warming, acidification, and/or deoxygenation: three of the most pressing symptoms of change in the ocean. In a standardized comparative framework, we conducted an array of mixed-model meta-analyses (based on 368 control-treatment contrasts from 53 studies) to evaluate the effects of these factors and their combination as experimental treatments. We further compared these effects across different attributes (lineages, climates, lifestyles, reproductive modes, and life stages) and assessed the direction of impact over a comprehensive set of biological responses (survival, development, growth, aerobic metabolism, anaerobic metabolism, oxygen transport, feeding, behavior, acid-base status, thermal tolerance, hypoxia tolerance, and cell stress). Based on the present findings, warming appears as the most influential factor, with clear directional effects, namely decreasing development time and increasing aerobic metabolism, feeding, and thermal tolerance. While warming influence was pervasive across attributes, acidification effects appear to be more context-specific, with no perceivable directional trends across biological responses apart from the necessary to achieve acid-base balance. Meanwhile, despite its potential for steep impacts, deoxygenation has been the most neglected factor, with data paucity ultimately precluding sound conclusions. Likewise, the implementation of multi-factor treatments has been mostly restricted to the combination of warming and acidification, with effects approximately matching those of warming. Despite considerable progress over recent years, research regarding the impact of these drivers on elasmobranchs lags behind other taxa, with more research required to disentangle many of the observed effects. Given the current levels of extinction risk and the quick pace of global change, it is further crucial that we integrate the knowledge accumulated through different scientific approaches into a holistic perspective to better understand how this group may fare in a changing ocean.",
     "published": "2021-10-01",
     "volume": "8",
     "scholar_pub_id": "ynWS968AAAAJ:edDO8Oi4QzsC",
@@ -1385,12 +1407,12 @@
     "pages": "303-318"
   },
   "Rummer and Brauner 2020 Ch. 3 in The Physiology of Fishes.pdf": {
-    "year": 2020,
     "title": "Gas Exchange",
     "authors": [
       "Jodie L. Rummer",
       "Colin J. Brauner"
     ],
+    "year": 2020,
     "book": "The Physiology of Fishes",
     "pages": "33-47",
     "scholar_pub_id": "ynWS968AAAAJ:fEOibwPWpKIC",
@@ -1424,10 +1446,13 @@
       "Colin A. Simpfendorfer",
       "Jodie L. Rummer"
     ],
-    "doi": "10.1007/s11160-019-09553-3",
     "year": 2019,
     "journal": "Reviews in Fish Biology and Fisheries",
+    "doi": "10.1007/s11160-019-09553-3",
     "published": "2019-04-10",
+    "volume": "29",
+    "issue": "2",
+    "pages": "297-311",
     "scholar_pub_id": "ynWS968AAAAJ:08ZZubdj9fEC",
     "scholar_citations": 27
   },
@@ -1849,7 +1874,6 @@
   },
   "Heinrich et al., 2014 Cons. Physiol..pdf": {
     "title": "A product of its environment: the epaulette shark (<i>Hemiscyllium ocellatum</i>) exhibits physiological tolerance to elevated environmental CO₂",
-    "year": 2014,
     "authors": [
       "Dennis D. U. Heinrich",
       "Jodie L. Rummer",
@@ -1859,9 +1883,13 @@
       "Michelle R. Heupel",
       "Philip L. Munday"
     ],
+    "year": 2014,
     "journal": "Conservation Physiology",
-    "volume": "2",
     "doi": "10.1093/conphys/cou047",
+    "published": "2014-10-15",
+    "volume": "2",
+    "issue": "1",
+    "pages": "cou047-cou047",
     "scholar_pub_id": "ynWS968AAAAJ:dhFuZR0502QC",
     "scholar_citations": 79
   },
@@ -2103,9 +2131,11 @@
       "Colin J. Brauner",
       "Jodie L. Rummer"
     ],
-    "doi": "10.1016/B978-0-12-374553-8.00115-5",
     "year": 2011,
     "book": "Encyclopedia of Fish Physiology: From Genome to Environment",
+    "doi": "10.1016/B978-0-12-374553-8.00115-5",
+    "published": "2011",
+    "pages": "916-920",
     "scholar_pub_id": "ynWS968AAAAJ:k_IJM867U9cC",
     "scholar_citations": 8
   },
@@ -2118,7 +2148,7 @@
     "year": 2011,
     "journal": "Journal of Experimental Biology",
     "doi": "10.1242/jeb.054049",
-    "abstract": "SUMMARYDuring a generalized acidosis in rainbow trout, catecholamines are released into the blood, activating red blood cell (RBC) Na+/H+ exchange (βNHE), thus protecting RBC intracellular pH (pHi) and subsequent O₂ binding at the gill. Because of the presence of a Root effect (a reduction in oxygen carrying capacity of the blood with a reduction in pH), the latter could otherwise be impaired. However, plasma-accessible carbonic anhydrase (CA) at the tissues (and absence at the gills) may result in selective short-circuiting of RBC βNHE pH regulation. This would acidify the RBCs and greatly enhance O₂ delivery by exploitation of the combined Bohr-Root effect, a mechanism not previously proposed. As proof-of-principle, an in vitro closed system was developed to continuously monitor extracellular pH (pHe) and O₂ tension (PO₂) of rainbow trout blood. In this closed system, adding CA to acidified, adrenergically stimulated RBCs short-circuited βNHE pH regulation, resulting in an increase in PO₂ by &gt;30 mmHg, depending on the starting Hb-O₂ saturation and degree of initial acidification. Interestingly, in the absence of adrenergic stimulation, addition of CA still elevated PO₂, albeit to a lesser extent, a response that was absent during general NHE inhibition. If plasma-accessible CA-mediated short-circuiting is operational in vivo, the combined Bohr-Root effect system unique to teleost fishes could markedly enhance tissue O₂ delivery far in excess of that in vertebrates possessing a Bohr effect alone and may lead to insights about the early evolution of the Root effect.",
+    "abstract": "SUMMARYDuring a generalized acidosis in rainbow trout, catecholamines are released into the blood, activating red blood cell (RBC) Na+/H+ exchange (βNHE), thus protecting RBC intracellular pH (pHi) and subsequent O₂ binding at the gill. Because of the presence of a Root effect (a reduction in oxygen carrying capacity of the blood with a reduction in pH), the latter could otherwise be impaired. However, plasma-accessible carbonic anhydrase (CA) at the tissues (and absence at the gills) may result in selective short-circuiting of RBC βNHE pH regulation. This would acidify the RBCs and greatly enhance O₂ delivery by exploitation of the combined Bohr-Root effect, a mechanism not previously proposed. As proof-of-principle, an in vitro closed system was developed to continuously monitor extracellular pH (pHe) and O₂ tension (PO₂) of rainbow trout blood. In this closed system, adding CA to acidified, adrenergically stimulated RBCs short-circuited βNHE pH regulation, resulting in an increase in PO₂ by >30 mmHg, depending on the starting Hb-O₂ saturation and degree of initial acidification. Interestingly, in the absence of adrenergic stimulation, addition of CA still elevated PO₂, albeit to a lesser extent, a response that was absent during general NHE inhibition. If plasma-accessible CA-mediated short-circuiting is operational in vivo, the combined Bohr-Root effect system unique to teleost fishes could markedly enhance tissue O₂ delivery far in excess of that in vertebrates possessing a Bohr effect alone and may lead to insights about the early evolution of the Root effect.",
     "published": "2011-07-15",
     "volume": "214",
     "issue": "14",
@@ -2244,12 +2274,12 @@
   },
   "Fangue, Flaherty, Rummer et al. 2001.pdf": {
     "title": "Temperature and hypoxia tolerance of selected fishes from a hyperthermal rockpool in the Dry Tortugas, with notes on diversity and behavior",
-    "year": 2001,
     "authors": [
       "Nann A. Fangue",
       "C. E. Flaherty",
       "Jodie L. Rummer"
     ],
+    "year": 2001,
     "journal": "Florida Scientist",
     "volume": "64",
     "issue": "1-2",
