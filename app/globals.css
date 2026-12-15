@@ -36,6 +36,19 @@
   color utility to any element that depends on these defaults.
 */
 @layer base {
+  :root {
+    color-scheme: light dark;
+    --brand-accent-light: var(--color-blue-600);
+    --brand-accent-dark: var(--color-blue-400);
+    accent-color: var(--brand-accent-light);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
   *,
   ::after,
   ::before,
@@ -47,6 +60,15 @@
   /* Base body styling for light/dark mode */
   body {
     @apply bg-white text-gray-800 dark:bg-gray-950 dark:text-gray-100;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-wrap: balance;
   }
 
   svg {
@@ -61,12 +83,12 @@
 
   @media (prefers-color-scheme: dark) {
     :root {
-      color-scheme: dark;
       --color-surface: var(--color-gray-950);
       --color-surface-elevated: var(--color-gray-900);
       --color-muted: var(--color-gray-300);
       --shadow-card: 0 10px 15px -3px rgb(0 0 0 / 0.45), 0 4px 6px -4px rgb(0 0 0 / 0.35),
         0 0 0 1px rgb(255 255 255 / 0.06);
+      accent-color: var(--brand-accent-dark);
     }
 
     *,
@@ -75,6 +97,12 @@
     ::backdrop,
     ::file-selector-button {
       border-color: var(--color-gray-700, currentcolor);
+    }
+  }
+
+  @supports (color: light-dark(white, black)) {
+    :root {
+      accent-color: light-dark(var(--brand-accent-light), var(--brand-accent-dark));
     }
   }
 }
@@ -125,6 +153,20 @@
   to avoid overriding component-specific styling.
 */
 @layer components {
+  .prose,
+  article {
+    overflow-wrap: break-word;
+  }
+
+  .prose p,
+  .prose li,
+  .prose blockquote,
+  article p,
+  article li,
+  article blockquote {
+    text-wrap: pretty;
+  }
+
   .prose h1,
   article h1 {
     @apply text-3xl font-bold my-4 text-gray-900 dark:text-gray-50;
@@ -173,12 +215,19 @@
   }
 
   .hover-lift {
-    @apply transition-all duration-300;
+    transition-property: transform, box-shadow;
+    transition-duration: 300ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .hover-lift:hover {
-    transform: translateY(-2px);
     box-shadow: var(--shadow-card);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hover-lift:hover {
+      transform: translateY(-2px);
+    }
   }
 
   .link-underline {
@@ -195,26 +244,23 @@
     @apply w-full;
   }
 
-  .view-reveal {
-  }
-
-  @supports (animation-timeline: view()) {
-    .view-reveal {
-      animation: view-fade-in-up linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 30%;
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      .view-reveal {
+        animation: view-fade-in-up auto linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 30%;
+      }
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .animate-fade-in,
     .animate-fade-in-up,
-    .animate-accent-grow,
-    .view-reveal,
-    .hover-lift:hover {
+    .animate-accent-grow {
       animation: none !important;
+      opacity: 1 !important;
       transform: none !important;
-      transition: none !important;
     }
 
     .link-underline::after {
