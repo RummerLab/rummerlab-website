@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { PageShell } from '@/components/layout/PageShell';
 import { getCoAuthors } from '@/lib/scholarly';
@@ -11,7 +10,7 @@ export const metadata: Metadata = {
     'A guide for collaborators of Dr. Jodie Rummer on how to embed their Google Scholar profile onto their website.',
 };
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 86400;
 
 const JODIE_SCHOLAR_ID = 'ynWS968AAAAJ';
 const STATIC_COAUTHORS_FALLBACK = ['g9B1IoQAAAAJ - Brock Bergseth'];
@@ -42,7 +41,7 @@ export default async function Embed() {
           enhancing its academic relevance and showcasing your publications directly to your
           audience.
         </p>
-        <p>These Google Scholar data is updated once a week.</p>
+        <p>This Google Scholar data is updated once a week.</p>
         <p>Copy and paste the following embed code into the HTML of your website:</p>
         <pre className="overflow-x-auto rounded-lg border border-gray-200 bg-gray-50 p-4 text-sm text-gray-800 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100">
           <code>{embedCode}</code>
@@ -50,9 +49,13 @@ export default async function Embed() {
         <p>
           Replace &quot;YOUR_SCHOLAR_ID&quot; with your Google Scholar ID found below or in the URL
           when on your Google Scholar — e.g.,{' '}
-          <Link href="https://scholar.google.com/citations?user=ynWS968AAAAJ&hl=en&oi=ao">
+          <a
+            href="https://scholar.google.com/citations?user=ynWS968AAAAJ&hl=en&oi=ao"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             https://scholar.google.com/citations?user=<strong>ynWS968AAAAJ</strong>&hl=en&oi=ao
-          </Link>
+          </a>
         </p>
         <p>Here are the Google Scholar IDs of Dr. Jodie Rummer&apos;s collaborators:</p>
         {isPartialList ? (
