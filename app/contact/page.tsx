@@ -1,90 +1,42 @@
-"use client";
-
-import React, { useState } from 'react';
-import dynamic from 'next/dynamic';
+import type { Metadata } from 'next';
 import { FaInstagram, FaYoutube, FaEnvelope, FaMapMarkerAlt, FaFacebook } from 'react-icons/fa';
 import { SiBluesky } from 'react-icons/si';
 import { PageShell } from '@/components/layout/PageShell';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { ContentCard } from '@/components/layout/ContentCard';
+import { ContactForm } from './ContactForm';
 
-const LocationMap = dynamic(
-  () =>
-    Promise.resolve(function LocationMap() {
-      return (
-        <iframe
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14678292.975656847!2d123.20973833833085!3d-24.992915322526945!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6bd5fa65f3557291%3A0xa7901f3d26c63dba!2sJCU%3A%20James%20Cook%20University%2C%20Australia%2C%20Townsville%2C%20Bebegu%20Yumba%20campus%2C%20Douglas!5e0!3m2!1sen!2sau!4v1707372547375!5m2!1sen!2sau"
-          width="100%"
-          height="450"
-          style={{ border: 0 }}
-          allowFullScreen
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-          className="rounded-lg"
-        />
-      );
-    }),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="w-full h-[450px] bg-gray-100 dark:bg-gray-800 rounded-lg animate-pulse" />
-    ),
-  }
-);
+export const metadata: Metadata = {
+  title: 'Contact | RummerLab',
+  description:
+    'Get in touch with Professor Jodie Rummer and the RummerLab marine science team at James Cook University in Townsville, Australia.',
+  alternates: { canonical: '/contact' },
+};
 
 export default function ContactPage() {
-  const [isLoading, setIsLoading] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
-
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setIsLoading(true);
-    setSubmitStatus('idle');
-
-    const formData = new FormData(e.currentTarget);
-    const data = {
-      name: formData.get('name'),
-      email: formData.get('email'),
-      subject: formData.get('subject'),
-      message: formData.get('message'),
-    };
-
-    try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(data),
-      });
-
-      if (!response.ok) throw new Error('Failed to send message');
-
-      setSubmitStatus('success');
-      (e.target as HTMLFormElement).reset();
-    } catch (error) {
-      console.error('Error sending message:', error);
-      setSubmitStatus('error');
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
   return (
     <PageShell narrow>
       <PageHeader title="Get in touch with the RummerLab team" />
 
       <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
         <ContentCard reveal>
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6">Contact Information</h2>
-          
+          <h2 className="mb-6 text-2xl font-bold text-gray-900 dark:text-gray-100">
+            Contact Information
+          </h2>
+
           <div className="space-y-6">
             {/* Email */}
             <div className="flex items-start space-x-4">
-              <FaEnvelope className="text-blue-600 dark:text-blue-400 h-6 w-6 mt-1" />
+              <FaEnvelope
+                className="mt-1 h-6 w-6 shrink-0 text-blue-600 dark:text-blue-400"
+                aria-hidden="true"
+              />
               <div>
                 <h3 className="font-medium text-gray-900 dark:text-gray-100">Email</h3>
-                <a href="mailto:jodie.rummer@rummerlab.com" className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300">
+                <a
+                  href="mailto:jodie.rummer@rummerlab.com"
+                  className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
+                >
                   jodie.rummer@rummerlab.com
                 </a>
               </div>
@@ -92,19 +44,24 @@ export default function ContactPage() {
 
             {/* Location */}
             <div className="flex items-start space-x-4">
-              <FaMapMarkerAlt className="text-blue-600 dark:text-blue-400 h-6 w-6 mt-1" />
+              <FaMapMarkerAlt
+                className="mt-1 h-6 w-6 shrink-0 text-blue-600 dark:text-blue-400"
+                aria-hidden="true"
+              />
               <div>
                 <h3 className="font-medium text-gray-900 dark:text-gray-100">Location</h3>
                 <p className="text-gray-600 dark:text-gray-300">
-                  <a 
+                  <a
                     href="https://www.jcu.edu.au/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="hover:text-blue-600 dark:hover:text-blue-400"
                   >
                     James Cook University
-                  </a><br />
-                  Townsville, Queensland<br />
+                  </a>
+                  <br />
+                  Townsville, Queensland
+                  <br />
                   Australia
                 </p>
               </div>
@@ -112,9 +69,9 @@ export default function ContactPage() {
 
             {/* Social Media */}
             <div>
-              <h3 className="font-medium text-gray-900 dark:text-gray-100 mb-3">Follow Us</h3>
+              <h3 className="mb-3 font-medium text-gray-900 dark:text-gray-100">Follow Us</h3>
               <div className="flex space-x-4">
-                <a 
+                <a
                   href="https://bsky.app/profile/physiologyfish.bsky.social/"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -122,9 +79,9 @@ export default function ContactPage() {
                   aria-label="Follow us on Bluesky"
                   title="Follow us on Bluesky"
                 >
-                  <SiBluesky className="h-6 w-6" />
+                  <SiBluesky className="h-6 w-6" aria-hidden="true" />
                 </a>
-                <a 
+                <a
                   href="https://www.instagram.com/rummerlab/"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -132,19 +89,19 @@ export default function ContactPage() {
                   aria-label="Follow us on Instagram"
                   title="Follow us on Instagram"
                 >
-                  <FaInstagram className="h-6 w-6" />
+                  <FaInstagram className="h-6 w-6" aria-hidden="true" />
                 </a>
-                <a 
+                <a
                   href="https://www.facebook.com/rummerlab"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gray-500 hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-400 transition-colors"
+                  className="text-gray-500 transition-colors hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-400"
                   aria-label="Follow us on Facebook"
                   title="Follow us on Facebook"
                 >
-                  <FaFacebook className="h-6 w-6" />
+                  <FaFacebook className="h-6 w-6" aria-hidden="true" />
                 </a>
-                <a 
+                <a
                   href="https://www.youtube.com/@Physioshark"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -152,7 +109,7 @@ export default function ContactPage() {
                   aria-label="Follow us on YouTube"
                   title="Subscribe to our YouTube channel"
                 >
-                  <FaYoutube className="h-6 w-6" />
+                  <FaYoutube className="h-6 w-6" aria-hidden="true" />
                 </a>
               </div>
             </div>
@@ -160,96 +117,26 @@ export default function ContactPage() {
         </ContentCard>
 
         <ContentCard reveal>
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6">Send us a Message</h2>
-          
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-              <label htmlFor="name" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                Name
-              </label>
-              <input
-                type="text"
-                id="name"
-                name="name"
-                className="w-full px-4 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-md focus:ring-blue-500 focus:border-blue-500 dark:text-gray-100"
-                required
-                disabled={isLoading}
-              />
-            </div>
-
-            <div>
-              <label htmlFor="email" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                Email
-              </label>
-              <input
-                type="email"
-                id="email"
-                name="email"
-                className="w-full px-4 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-md focus:ring-blue-500 focus:border-blue-500 dark:text-gray-100"
-                required
-                disabled={isLoading}
-              />
-            </div>
-
-            <div>
-              <label htmlFor="subject" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                Subject
-              </label>
-              <input
-                type="text"
-                id="subject"
-                name="subject"
-                className="w-full px-4 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-md focus:ring-blue-500 focus:border-blue-500 dark:text-gray-100"
-                required
-                disabled={isLoading}
-              />
-            </div>
-
-            <div>
-              <label htmlFor="message" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                Message
-              </label>
-              <textarea
-                id="message"
-                name="message"
-                rows={4}
-                className="w-full px-4 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-md focus:ring-blue-500 focus:border-blue-500 dark:text-gray-100"
-                required
-                disabled={isLoading}
-              />
-            </div>
-
-            {submitStatus === 'success' && (
-              <div className="text-green-600 dark:text-green-400 text-sm">
-                Message sent successfully! We&apos;ll get back to you soon.
-              </div>
-            )}
-
-            {submitStatus === 'error' && (
-              <div className="text-red-600 dark:text-red-400 text-sm">
-                Failed to send message. Please try again or email us directly.
-              </div>
-            )}
-
-            <button
-              type="submit"
-              disabled={isLoading}
-              className={`w-full py-2 px-4 rounded-md transition-colors duration-200 ${
-                isLoading 
-                  ? 'bg-gray-400 dark:bg-gray-600 cursor-not-allowed' 
-                  : 'bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white'
-              }`}
-            >
-              {isLoading ? 'Sending...' : 'Send Message'}
-            </button>
-          </form>
+          <h2 className="mb-6 text-2xl font-bold text-gray-900 dark:text-gray-100">
+            Send us a Message
+          </h2>
+          <ContactForm />
         </ContentCard>
       </div>
 
       <ContentCard reveal className="mt-12">
-        <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6">Location</h2>
-        <div className="aspect-w-16 aspect-h-9">
-          <LocationMap />
+        <h2 className="mb-6 text-2xl font-bold text-gray-900 dark:text-gray-100">Location</h2>
+        <div className="aspect-video w-full overflow-hidden rounded-lg">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14678292.975656847!2d123.20973833833085!3d-24.992915322526945!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6bd5fa65f3557291%3A0xa7901f3d26c63dba!2sJCU%3A%20James%20Cook%20University%2C%20Australia%2C%20Townsville%2C%20Bebegu%20Yumba%20campus%2C%20Douglas!5e0!3m2!1sen!2sau!4v1707372547375!5m2!1sen!2sau"
+            title="James Cook University Townsville Bebegu Yumba campus map"
+            width="100%"
+            height="450"
+            allowFullScreen
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="h-full w-full rounded-lg border-0"
+          />
         </div>
       </ContentCard>
     </PageShell>
