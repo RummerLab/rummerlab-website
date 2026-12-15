@@ -116,7 +116,7 @@ export function ArticleImage({ image }: ArticleImageProps) {
         onClose={() => setIsModalOpen(false)}
         ariaLabel={image.alt || 'Full article image'}
         backdropVariant="dark"
-        className="max-h-[90dvh] w-auto max-w-[min(calc(100%-2rem),56rem)] overflow-visible rounded-xl bg-black/95 p-2 shadow-2xl"
+        className="max-h-[90dvh] w-auto max-w-[min(calc(100%-2rem),56rem)] overflow-hidden rounded-xl bg-black/95 p-2 shadow-2xl"
       >
         <div className="relative flex items-center justify-center">
           <button

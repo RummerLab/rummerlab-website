@@ -10,7 +10,8 @@ interface BlogGalleryProps {
 }
 
 export default function BlogGallery({ images }: BlogGalleryProps) {
-  const [selectedImage, setSelectedImage] = useState<number | null>(null);
+  const [isLightboxOpen, setIsLightboxOpen] = useState(false);
+  const [selectedImage, setSelectedImage] = useState(0);
 
   if (!images || images.length === 0) {
     return null;
@@ -18,25 +19,27 @@ export default function BlogGallery({ images }: BlogGalleryProps) {
 
   const handleImageClick = (index: number) => {
     setSelectedImage(index);
+    setIsLightboxOpen(true);
   };
 
   const handleCloseModal = () => {
-    setSelectedImage(null);
+    setIsLightboxOpen(false);
   };
 
   const handleNext = () => {
-    if (selectedImage !== null && selectedImage < images.length - 1) {
+    if (selectedImage < images.length - 1) {
       setSelectedImage(selectedImage + 1);
     }
   };
 
   const handlePrevious = () => {
-    if (selectedImage !== null && selectedImage > 0) {
+    if (selectedImage > 0) {
       setSelectedImage(selectedImage - 1);
     }
   };
 
   const handleDialogKeyDown = (event: KeyboardEvent<HTMLDialogElement>) => {
+    if (!isLightboxOpen) return;
     if (event.key === 'ArrowRight') {
       handleNext();
     } else if (event.key === 'ArrowLeft') {
@@ -44,7 +47,7 @@ export default function BlogGallery({ images }: BlogGalleryProps) {
     }
   };
 
-  const currentImage = selectedImage !== null ? images[selectedImage] : null;
+  const currentImage = images[selectedImage] ?? images[0];
 
   return (
     <>
@@ -83,14 +86,14 @@ export default function BlogGallery({ images }: BlogGalleryProps) {
       </div>
 
       <ModalDialog
-        isOpen={selectedImage !== null}
+        isOpen={isLightboxOpen}
         onClose={handleCloseModal}
         ariaLabel={currentImage ? currentImage.alt : 'Photo gallery lightbox'}
         backdropVariant="dark"
         onKeyDown={handleDialogKeyDown}
         className="h-[92dvh] w-[min(calc(100%-2rem),80rem)] max-w-none overflow-hidden rounded-xl bg-black/95 text-white shadow-2xl"
       >
-        {currentImage && selectedImage !== null && (
+        {currentImage && (
           <div className="relative flex h-full flex-col">
             <button
               type="button"

@@ -54,7 +54,7 @@ function supportsTopLayerExit(): boolean {
 }
 
 async function closeTopLayerDialog(dialog: HTMLDialogElement): Promise<void> {
-  if (!dialog.open) return;
+  if (!dialog.open || dialog.hasAttribute('data-closing')) return;
 
   if (!supportsTopLayerExit()) {
     dialog.setAttribute('data-closing', '');
