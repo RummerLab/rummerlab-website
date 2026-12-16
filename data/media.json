@@ -1,5 +1,18 @@
 [
   {
+    "type": "interview",
+    "source": "BBC",
+    "title": "Statement by Professor Jodie Rummer for the BBC",
+    "description": "Audio statement by Professor Jodie Rummer for the BBC on sharks and marine science.",
+    "url": "https://jodierummer.com/audio/jodie-rummer-bbc-statement-2026-10-05.m4a",
+    "date": "2026-10-05",
+    "sourceType": "Other",
+    "sites": [
+      "rummerlab",
+      "jodierummer"
+    ]
+  },
+  {
     "type": "article",
     "source": "The Conversation",
     "title": "A severe heat wave – and more bleaching – likely for the Great Barrier Reef",
@@ -52,7 +65,11 @@
     "description": "BBC Wildlife feature with three scientists, including Professor Jodie Rummer, speaking to the evidence on why shark bites are rising in Australia even as global rates decline.",
     "url": "https://rummerlab.com/media/bbc-wildlife-shark-attacks-australia-jodie-rummer-2026-09-16.pdf",
     "date": "2026-09-16",
-    "sourceType": "Other"
+    "sourceType": "Other",
+    "sites": [
+      "rummerlab",
+      "jodierummer"
+    ]
   },
   {
     "type": "article",
@@ -88,7 +105,11 @@
     "description": "Latest research findings on shark nursery habitats in Moorea, French Polynesia.",
     "url": "https://www.jcu.edu.au/news",
     "date": "2023-10-05",
-    "sourceType": "Research Highlight"
+    "sourceType": "Research Highlight",
+    "sites": [
+      "rummerlab",
+      "physioshark"
+    ]
   },
   {
     "type": "article",
@@ -123,7 +144,11 @@
     "title": "Cairns Post coverage",
     "description": "Media coverage featuring Dr. Jodie Rummer",
     "date": "2026-01-16",
-    "sourceType": "Other"
+    "sourceType": "Other",
+    "sites": [
+      "rummerlab",
+      "jodierummer"
+    ]
   },
   {
     "type": "article",
@@ -313,6 +338,11 @@
         "name": "Cairns Post",
         "title": "Epaulet sharks defy biological norms by breeding without extra energy"
       }
+    ],
+    "sites": [
+      "rummerlab",
+      "jodierummer",
+      "physioshark"
     ]
   },
   {
@@ -341,6 +371,11 @@
         "title": "'Playing dead' overrated for sharks, rays",
         "sourceType": "Research Highlight"
       }
+    ],
+    "sites": [
+      "rummerlab",
+      "jodierummer",
+      "physioshark"
     ]
   },
   {
@@ -418,7 +453,11 @@
     "description": "Oceanographic Magazine issue 21 (October 2021) feature by Carolyn Wheeler and Jodie Rummer: on the Great Barrier Reef lives the world's only walking shark, a species that may help explain how sharks deal with climate change.",
     "url": "https://oceanographicmagazine.com/features/walking-sharks/",
     "date": "2021-10-22",
-    "sourceType": "Other"
+    "sourceType": "Other",
+    "sites": [
+      "rummerlab",
+      "physioshark"
+    ]
   },
   {
     "type": "article",
@@ -427,7 +466,11 @@
     "description": "Oceanographic Magazine feature on Jodie Rummer and her work with sharks, climate change, reef sharks, and accessible ocean science.",
     "url": "https://oceanographicmagazine.com/features/jodie-rummer-for-the-love-of-sharks/",
     "date": "2025-03-03",
-    "sourceType": "Other"
+    "sourceType": "Other",
+    "sites": [
+      "rummerlab",
+      "jodierummer"
+    ]
   },
   {
     "type": "article",
@@ -784,7 +827,11 @@
     "description": "Jodie Rummer discusses Physioshark newborn-shark research in French Polynesia on the FINcast shark-conservation podcast.",
     "url": "https://open.spotify.com/episode/68PWxjmxwxTTfaLzCrzOPI",
     "date": "2026-06-15",
-    "sourceType": "Science Podcast"
+    "sourceType": "Science Podcast",
+    "sites": [
+      "rummerlab",
+      "physioshark"
+    ]
   },
   {
     "type": "article",
@@ -824,7 +871,11 @@
     "description": "JCU research supervised by Jodie Rummer shows newborn blacktip reef sharks use warm nursery waters to boost escape performance from predators.",
     "url": "https://www.jcu.edu.au/news/releases/2025/august/newborn-sharks-swim-like-ninjas-to-avoid-predator-attacks",
     "date": "2025-08-27",
-    "sourceType": "Research Highlight"
+    "sourceType": "Research Highlight",
+    "sites": [
+      "rummerlab",
+      "physioshark"
+    ]
   },
   {
     "type": "article",
