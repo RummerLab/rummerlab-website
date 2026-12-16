@@ -4,6 +4,18 @@ import type { MediaItem } from "@/types/media";
 /** Default Scholar ID for Dr. Jodie Rummer (used for API shape compatibility). */
 export const DEFAULT_SCHOLAR_ID = "ynWS968AAAAJ";
 
+/** Collaborator used in embed docs / static fallbacks (Brock Bergseth). */
+export const BROCK_BERGESETH_SCHOLAR_ID = "g9B1IoQAAAAJ";
+
+/**
+ * Scholar IDs the website always accepts even if GET /scholars is incomplete.
+ * Keep in sync with embed collaborator examples (`app/collaborators/embed`).
+ */
+export const KNOWN_SCHOLAR_IDS = [
+  DEFAULT_SCHOLAR_ID,
+  BROCK_BERGESETH_SCHOLAR_ID,
+] as const;
+
 export type ScholarNewsPage = {
   id: string;
   total: number;

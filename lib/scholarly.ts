@@ -1,11 +1,26 @@
 import type { Author } from '@/types/scholarly';
 import * as https from 'node:https';
 import { URL } from 'node:url';
-import { DEFAULT_SCHOLAR_ID } from '@/lib/news';
+import {
+  BROCK_BERGESETH_SCHOLAR_ID,
+  DEFAULT_SCHOLAR_ID,
+  KNOWN_SCHOLAR_IDS,
+} from '@/lib/news';
 
 const API_BASE = 'https://api.rummerlab.com';
 
-export { DEFAULT_SCHOLAR_ID };
+export { BROCK_BERGESETH_SCHOLAR_ID, DEFAULT_SCHOLAR_ID, KNOWN_SCHOLAR_IDS };
+
+/** True when `id` is a known lab/embed ID or appears in the API allowlist. */
+export function isAllowedScholarId(id: string, allowedIds: readonly string[]): boolean {
+  if (!id) {
+    return false;
+  }
+  if ((KNOWN_SCHOLAR_IDS as readonly string[]).includes(id)) {
+    return true;
+  }
+  return allowedIds.includes(id);
+}
 
 const FETCH_REVALIDATE_SECONDS = 604800; // 1 week
 const FETCH_TIMEOUT_MS = 15_000;
@@ -193,7 +208,12 @@ export async function getPublicationsPage(params: { scholarId: string; limit?: n
   }
 }
 
-/** Scholar IDs from API (GET /scholars), with known-lab fallback if the list is unreachable. */
+function mergeKnownScholarIds(ids: readonly string[]): string[] {
+  const merged = new Set<string>([...KNOWN_SCHOLAR_IDS, ...ids.filter(Boolean)]);
+  return Array.from(merged);
+}
+
+/** Scholar IDs from API (GET /scholars), always including known lab/embed IDs. */
 export async function getAllowedScholarIds(): Promise<string[]> {
   try {
     const response = await fetch(`${API_BASE}/scholars`, getFetchOptions());
@@ -203,17 +223,17 @@ export async function getAllowedScholarIds(): Promise<string[]> {
         'Scholars list failed: %s',
         (errBody as { error?: string })?.error ?? response.status
       );
-      return [DEFAULT_SCHOLAR_ID];
+      return mergeKnownScholarIds([]);
     }
     const json = (await response.json()) as { scholars?: string[] };
     const list = json?.scholars;
     if (Array.isArray(list) && list.length > 0) {
-      return list;
+      return mergeKnownScholarIds(list);
     }
-    return [DEFAULT_SCHOLAR_ID];
+    return mergeKnownScholarIds([]);
   } catch (error) {
     console.error('Error fetching scholar list:', error);
-    return [DEFAULT_SCHOLAR_ID];
+    return mergeKnownScholarIds([]);
   }
 }
 
