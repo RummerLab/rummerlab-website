@@ -81,13 +81,14 @@ Each item:
 | `date` | ISO `YYYY-MM-DD` |
 | `sourceType` | `The Conversation` \| `ABC News` \| `CNN` \| `Science Podcast` \| `Research Highlight` \| `The Guardian` \| `Other` |
 | `sources` | Optional syndications / language editions / sister outlets |
+| `sites` | Optional: `rummerlab` \| `jodierummer` \| `physioshark`. Omit = rummerlab-only. Include sister ids to surface via `GET /api/media?site=…` (e.g. personal highlights on jodierummer.com/media, Physioshark fieldwork stories on physioshark.org) |
 | `image` | Optional; only if a stable public image URL exists |
 
 `sources[]` entries: `{ name, url?, title?, sourceType? }`.
 
 Same-name outlets with **different URLs** (e.g. Conversation EN + FR) are kept. Same name with no new URL is dropped by `getMediaSources`.
 
-Do not invent URLs, dates, or quotes. Leave existing items unless they are clear duplicates of something you are adding.
+When an item belongs on a sister site as well as RummerLab, set `sites` to include both (always keep `rummerlab` if the item stays on the lab media page). Do not invent URLs, dates, or quotes. Leave existing items unless they are clear duplicates of something you are adding.
 
 ## Edit → validate → PR
 

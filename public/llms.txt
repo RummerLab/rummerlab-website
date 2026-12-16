@@ -30,6 +30,7 @@ RummerLab combines ecological, evolutionary, and conservation physiology to unde
 - `GET https://rummerlab.com/api/papers` — full publication list with metadata, PDF URLs, and `detailUrl` for each paper (revalidates daily)
 - `GET https://rummerlab.com/api/papers/featured?limit=5` — newest featured papers with `detailUrl`
 - `GET https://rummerlab.com/api/papers/metrics?doi={doi}` — Crossref, Altmetric, and Google Scholar citation counts for a DOI (revalidates daily)
+- `GET https://rummerlab.com/api/media` — full news/media catalogue (`data/media.json`); optional `?site=rummerlab|jodierummer|physioshark`, `limit`, `offset` (revalidates daily). Sister sites should prefer `?site=` over hardcoding cards
 - Open-access PDFs are served at `https://rummerlab.com/papers/{filename}` (URL-encoded filename)
 
 ## Optional

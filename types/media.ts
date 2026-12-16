@@ -7,6 +7,15 @@ export type MediaSourceType =
     | 'The Guardian'
     | 'Other';
 
+/** Sister / own sites that can surface a catalogue item via GET /api/media?site= */
+export type MediaSite = 'rummerlab' | 'jodierummer' | 'physioshark';
+
+export const MEDIA_SITES = [
+    'rummerlab',
+    'jodierummer',
+    'physioshark',
+] as const satisfies readonly MediaSite[];
+
 export interface MediaSource {
     name: string;
     url?: string;
@@ -23,11 +32,32 @@ export interface MediaItem {
     date: string;
     sourceType: MediaSourceType;
     sources?: MediaSource[];
+    /**
+     * Where this item should appear. When omitted, defaults to rummerlab only
+     * (full catalogue on rummerlab.com/media). Include sister site ids to opt
+     * the item into GET /api/media?site=jodierummer|physioshark.
+     */
+    sites?: MediaSite[];
     image?: {
         url: string;
         alt: string;
     };
 }
+
+export const getMediaSites = (item: MediaItem): MediaSite[] => {
+    if (item.sites && item.sites.length > 0) {
+        return item.sites;
+    }
+    return ['rummerlab'];
+};
+
+export const isMediaVisibleOnSite = (item: MediaItem, site: MediaSite): boolean => {
+    return getMediaSites(item).includes(site);
+};
+
+export const isMediaSite = (value: string): value is MediaSite => {
+    return (MEDIA_SITES as readonly string[]).includes(value);
+};
 
 export const getMediaSources = (item: MediaItem): MediaSource[] => {
     const primary: MediaSource = {
