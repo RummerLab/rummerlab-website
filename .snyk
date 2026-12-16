@@ -18,4 +18,13 @@ ignore:
           input is accepted at runtime
         expires: 2027-05-03T00:00:00.000Z
         created: 2026-11-03T00:00:00.000Z
+  SNYK-JS-PICOMATCH-23050693:
+    - '*':
+        reason: >-
+          No npm release yet for CVE-2026-138148 (fix pushed to upstream
+          master only). picomatch is reached only via dev/build tooling
+          (next-sitemap, eslint, vite, vitest) with developer-controlled
+          patterns; no untrusted glob input is accepted at runtime
+        expires: 2027-06-16T00:00:00.000Z
+        created: 2026-12-16T00:00:00.000Z
 patch: {}
