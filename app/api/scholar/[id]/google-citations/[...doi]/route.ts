@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { getAllowedScholarIds } from '@/lib/scholarly';
+import { getAllowedScholarIds, isAllowedScholarId } from '@/lib/scholarly';
 
 const CACHE_SECONDS = 86400; // 1 day
 
@@ -16,7 +16,7 @@ export async function GET(
     const doi = params.doi?.length ? params.doi.map(decodeURIComponent).join('/') : '';
 
     const allowedIds = await getAllowedScholarIds();
-    if (!id || !allowedIds.includes(id)) {
+    if (!isAllowedScholarId(id, allowedIds)) {
       return NextResponse.json({ message: 'Invalid scholar id' }, { status: 400 });
     }
     if (!doi) {

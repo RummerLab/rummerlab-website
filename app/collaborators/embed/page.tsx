@@ -1,6 +1,10 @@
 import type { Metadata } from 'next';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { PageShell } from '@/components/layout/PageShell';
+import {
+  BROCK_BERGESETH_SCHOLAR_ID,
+  DEFAULT_SCHOLAR_ID,
+} from '@/lib/news';
 import { getCoAuthors } from '@/lib/scholarly';
 import { CoAuthor } from '@/types/scholarly';
 
@@ -12,8 +16,8 @@ export const metadata: Metadata = {
 
 export const revalidate = 86400;
 
-const JODIE_SCHOLAR_ID = 'ynWS968AAAAJ';
-const STATIC_COAUTHORS_FALLBACK = ['g9B1IoQAAAAJ - Brock Bergseth'];
+const JODIE_SCHOLAR_ID = DEFAULT_SCHOLAR_ID;
+const STATIC_COAUTHORS_FALLBACK = [`${BROCK_BERGESETH_SCHOLAR_ID} - Brock Bergseth`];
 
 export default async function Embed() {
   const coAuthors = await getCoAuthors(JODIE_SCHOLAR_ID);
