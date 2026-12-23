@@ -1,4 +1,5 @@
 import type { CollaboratorLocation } from '@/data/collaborator-locations';
+import { getCollaboratorsForInstitution } from '@/data/collaborators';
 import { groupLocationsByCountry } from '@/lib/collaborator-locations';
 
 interface InstitutionListProps {
@@ -23,22 +24,31 @@ export const InstitutionList = ({ locations, onSelect, defaultOpen }: Institutio
             {group.country}
           </h3>
           <ul className="divide-y divide-gray-200 dark:divide-gray-800">
-            {group.locations.map((location) => (
-              <li key={location.university}>
-                <button
-                  type="button"
-                  aria-haspopup="dialog"
-                  onClick={() => onSelect(location)}
-                  className="flex min-h-11 w-full cursor-pointer items-center justify-between gap-4 py-2 text-left text-gray-800 hover:text-lagoon-700 dark:text-gray-200 dark:hover:text-lagoon-300"
-                >
-                  <span>{location.university}</span>
-                  <span className="text-sm tabular-nums text-muted">
-                    {location.n}
-                    <span className="sr-only"> collaborator{location.n === 1 ? '' : 's'}</span>
-                  </span>
-                </button>
-              </li>
-            ))}
+            {group.locations.map((location) => {
+              const count = getCollaboratorsForInstitution(location.university).length;
+
+              return (
+                <li key={location.university}>
+                  <button
+                    type="button"
+                    aria-haspopup="dialog"
+                    onClick={() => onSelect(location)}
+                    className="flex min-h-11 w-full cursor-pointer items-center justify-between gap-4 py-2 text-left text-gray-800 hover:text-lagoon-700 dark:text-gray-200 dark:hover:text-lagoon-300"
+                  >
+                    <span>{location.university}</span>
+                    {count > 0 && (
+                      <span className="text-sm tabular-nums text-muted">
+                        {count}
+                        <span className="sr-only">
+                          {' '}
+                          collaborator{count === 1 ? '' : 's'} listed
+                        </span>
+                      </span>
+                    )}
+                  </button>
+                </li>
+              );
+            })}
           </ul>
         </div>
       ))}

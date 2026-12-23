@@ -27,3 +27,7 @@ export const groupLocationsByCountry = (
       locations: group.sort((a, b) => a.university.localeCompare(b.university, 'en')),
     }));
 };
+
+/** Wording for the number of people named at an institution, or null when nobody is. */
+export const formatListedCount = (count: number): string | null =>
+  count > 0 ? `${count} collaborator${count === 1 ? '' : 's'} listed` : null;

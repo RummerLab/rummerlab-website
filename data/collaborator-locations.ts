@@ -3,6 +3,7 @@ export interface CollaboratorLocation {
   country: string;
   lon: number;
   lat: number;
+  /** Sets the size of the map dot only. Counts shown to visitors come from the named people. */
   n: number;
 }
 
