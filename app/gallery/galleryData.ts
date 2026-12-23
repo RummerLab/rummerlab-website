@@ -413,7 +413,7 @@ export const gallerySections: GallerySection[] = [
                 credit: "Photo: Jodie Rummer"
             },
             {
-                src: "/images/gallery/grey-reef-sharks-surgeonfish-fakarava-weschke.jpg",
+                src: "/images/gallery/grey-reef-sharks-surgeonfish-fakarava-french-polynesia-weschke.jpg",
                 alt: "Grey reef sharks with surgeonfish",
                 caption: "Grey reef sharks swimming among surgeonfish in Fakarava",
                 credit: "Photo: Emma Weschke"

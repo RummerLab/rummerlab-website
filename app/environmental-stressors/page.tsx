@@ -31,7 +31,7 @@ export default function EnvironmentalStressorsPage() {
       impact={{
           title: 'Research Impact',
           text: 'Our research contributes to understanding and protecting marine ecosystems in the face of environmental change.',
-          photo: { src: '/images/gallery/grey-reef-sharks-surgeonfish-fakarava-weschke.jpg', alt: 'Grey reef sharks above a school of surgeonfish' },
+          photo: { src: '/images/gallery/grey-reef-sharks-surgeonfish-fakarava-french-polynesia-weschke.jpg', alt: 'Grey reef sharks above a school of surgeonfish' },
         }}
     >
       <TopicSection

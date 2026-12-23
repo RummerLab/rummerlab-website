@@ -12,7 +12,7 @@ podcast: "Athletes of the Reef"
 spotify: "https://open.spotify.com/episode/7uo9jawQg7vy78IywrLINn?si=eUyGtxYeRbad7RjqwBUW4Q"
 youtube: "https://www.youtube.com/watch?v=NqokKBR2vFU"
 gallery:
-  - src: "/images/gallery/grey-reef-sharks-surgeonfish-fakarava-weschke.jpg"
+  - src: "/images/gallery/grey-reef-sharks-surgeonfish-fakarava-french-polynesia-weschke.jpg"
     alt: "Grey reef sharks swimming among surgeonfish in Fakarava, French Polynesia"
     caption: "Grey reef sharks among surgeonfish in Fakarava"
     credit: "Photo: Emma Weschke"
