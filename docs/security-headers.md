@@ -35,6 +35,16 @@ The enforcing CSP covers:
 
 The scholar embed widget (`/embed/scholar.js`) is loaded on **external** collaborator sites; their CSP applies there, not ours.
 
+### Google Analytics
+
+`connect-src` follows Google's list for Analytics "without any Ads features" in [Use Tag Manager with a Content Security Policy](https://developers.google.com/tag-platform/security/guides/csp): `https://www.googletagmanager.com`, `https://*.google-analytics.com` and `https://*.google.com`. The last one covers `www.google.com` and `analytics.google.com`, which receive some page views.
+
+The advertising hosts in Google's other list (`*.g.doubleclick.net`, `pagead2.googlesyndication.com` and the country domains such as `google.com.au`) are deliberately not allowed, so the browser console can still report them as refused. Google's same list without Ads features has no `img-src` entry for `google.com`; its `img-src` entries are not added here.
+
+### Cloudflare Web Analytics
+
+Not allowed by this policy. Cloudflare injects its script from the dashboard, so the browser refuses it until the lab either turns it off there or allows it here.
+
 ### CSP rollout
 
 1. Policy was drafted against known third parties in the codebase.
