@@ -26,6 +26,7 @@ interface TeamSectionProps {
   subtitle?: ReactNode;
   members: TeamMember[];
   preloadCount?: number;
+  isPast?: boolean;
   variant?: TeamSectionVariant;
 }
 
@@ -50,6 +51,7 @@ const TeamSection = ({
   subtitle,
   members,
   preloadCount = 0,
+  isPast = false,
   variant = 'default',
 }: TeamSectionProps) => {
   if (members.length === 0) return null;
@@ -66,6 +68,7 @@ const TeamSection = ({
             member={member}
             variant={variant}
             preload={index < preloadCount}
+            isPast={isPast}
           />
         ))}
       </div>
@@ -173,6 +176,7 @@ export default function TeamPage() {
         title="Past Members"
         subtitle="Alumni and former lab members. We are proud of everyone who has been part of RummerLab."
         members={pastMembers}
+        isPast
         variant="compact"
       />
     </PageShell>

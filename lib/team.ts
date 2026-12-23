@@ -11,6 +11,38 @@ const isPastMember = (member: TeamMember, now = new Date()): boolean => {
   return end.getTime() < now.getTime();
 };
 
+const isSameText = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
+
+/**
+ * The title, role and affiliation lines to show for a member. For past members these must
+ * not read as a position they still hold.
+ */
+export const getMemberProfileLines = (member: TeamMember, isPast: boolean) => {
+  const { role, title, completed } = member;
+  const affiliations = member.affiliations ?? [];
+
+  if (!isPast) {
+    return {
+      title: title && !isSameText(title, role) ? title : null,
+      role,
+      affiliations,
+    };
+  }
+
+  let pastRole = role === 'Alumni' ? 'Former lab member' : `Former ${role}`;
+  if (completed) {
+    pastRole = completed.year
+      ? `${completed.degree}, completed ${completed.year}`
+      : `${completed.degree}, completed`;
+  }
+
+  return {
+    title: null,
+    role: pastRole,
+    affiliations: affiliations.filter((affiliation) => !isSameText(affiliation.role, role)),
+  };
+};
+
 export const partitionTeamMembers = (members: TeamMember[]) => {
   const past = members.filter((member) => isPastMember(member));
   const active = members.filter((member) => !isPastMember(member));
