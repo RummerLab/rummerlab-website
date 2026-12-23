@@ -11,7 +11,7 @@ export function HomeHero() {
       <div data-hero-sentinel className="absolute top-0 left-0 h-24 w-px" aria-hidden="true" />
 
       <Image
-        src="/images/gallery/grey-reef-sharks-surgeonfish-fakarava-weschke.jpg"
+        src="/images/gallery/grey-reef-sharks-surgeonfish-fakarava-french-polynesia-weschke.jpg"
         alt="Grey reef sharks cruising above a dense school of surgeonfish in Fakarava, French Polynesia"
         fill
         preload

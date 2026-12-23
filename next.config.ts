@@ -36,6 +36,12 @@ const config: NextConfig = {
         destination: '/team',
         permanent: true,
       },
+      {
+        // Renamed so that browsers which had stored a refusal for the old address load it again.
+        source: '/images/gallery/grey-reef-sharks-surgeonfish-fakarava-weschke.jpg',
+        destination: '/images/gallery/grey-reef-sharks-surgeonfish-fakarava-french-polynesia-weschke.jpg',
+        permanent: true,
+      },
     ]
   },
   async headers() {
