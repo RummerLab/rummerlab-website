@@ -35,7 +35,7 @@ export function CollaboratorLocationModal({
           type="button"
           autoFocus
           onClick={onClose}
-          className="absolute -right-2 -top-2 rounded-lg p-2 text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-100"
+          className="absolute -right-2 -top-2 rounded-lg p-2 text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lagoon-500 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-100"
           aria-label={`Close ${location.university} details`}
         >
           <svg
@@ -56,7 +56,7 @@ export function CollaboratorLocationModal({
           >
             {location.university}
           </h1>
-          <p className="mt-1 text-blue-600 dark:text-blue-400">{location.country}</p>
+          <p className="mt-1 text-lagoon-600 dark:text-lagoon-400">{location.country}</p>
           <p className="mt-3 text-sm text-muted">
             {location.n} mapped collaborator{location.n === 1 ? '' : 's'} at this institution
           </p>
@@ -67,7 +67,7 @@ export function CollaboratorLocationModal({
             <h2 className="mb-3 text-sm font-semibold text-gray-900 dark:text-gray-100">
               Collaborators
             </h2>
-            <ul className="space-y-3">
+            <ul className="divide-y divide-gray-200 dark:divide-gray-800">
               {people.map((person) => (
                 <CollaboratorModalPerson key={`${person.name}-${person.affiliation}`} person={person} />
               ))}
@@ -87,13 +87,13 @@ const CollaboratorModalPerson = ({ person }: { person: CollaboratorPerson }) => 
   const href = getCollaboratorHref(person);
 
   return (
-    <li className="rounded-xl border border-gray-200/60 bg-blue-50/30 p-3 dark:border-gray-800/60 dark:bg-blue-950/20">
+    <li className="py-3 last:pb-0">
       {href ? (
         <a
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          className="font-medium text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
+          className="font-medium text-lagoon-600 hover:text-lagoon-800 dark:text-lagoon-400 dark:hover:text-lagoon-300"
         >
           {person.name}
         </a>

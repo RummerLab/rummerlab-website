@@ -1,97 +1,113 @@
-"use client";
-import Image from "next/image";
-import React, { useState } from "react";
+'use client';
+
+import Image from 'next/image';
+import { useCallback, useState, type MouseEvent } from 'react';
 import {
-  motion,
-  useTransform,
   AnimatePresence,
+  MotionConfig,
+  motion,
   useMotionValue,
   useSpring,
-} from "framer-motion";
+  useTransform,
+} from 'framer-motion';
+import { getInitials } from '@/lib/initials';
 
-export const AnimatedTooltip = ({
-  items,
-}: {
-  items: {
-    id: number;
-    name: string;
-    designation: string;
-    image: string;
-  }[];
-}) => {
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-  const springConfig = { stiffness: 100, damping: 5 };
+interface TooltipPerson {
+  id: number;
+  name: string;
+  designation: string;
+  image: string;
+}
+
+const avatarClass =
+  'relative h-16 w-16 rounded-full border-3 border-white transition-transform duration-300 ease-out motion-safe:group-hover:scale-110 dark:border-gray-950';
+
+const PersonAvatar = ({ person }: { person: TooltipPerson }) => {
+  const [hasFailed, setHasFailed] = useState(false);
+
+  // Google Scholar has no photo for some coauthors. A request can fail before React
+  // attaches `onError`, so also check images that had already finished on mount.
+  const checkAlreadyFailed = useCallback((node: HTMLImageElement | null) => {
+    if (node?.complete && node.naturalWidth === 0) setHasFailed(true);
+  }, []);
+
+  if (hasFailed) {
+    return (
+      <span
+        role="img"
+        aria-label={person.name}
+        className={`${avatarClass} flex items-center justify-center bg-lagoon-100 font-semibold text-lagoon-800 dark:bg-lagoon-900 dark:text-lagoon-100`}
+      >
+        {getInitials(person.name)}
+      </span>
+    );
+  }
+
+  return (
+    <Image
+      ref={checkAlreadyFailed}
+      height={100}
+      width={100}
+      src={person.image}
+      alt={person.name}
+      // Bypass /_next/image: Vercel optimizer gets 502 from scholar.googleusercontent.com
+      unoptimized
+      onError={() => setHasFailed(true)}
+      className={`${avatarClass} bg-gray-100 object-cover object-top dark:bg-gray-800`}
+    />
+  );
+};
+
+export const AnimatedTooltip = ({ items }: { items: TooltipPerson[] }) => {
+  const [hoveredId, setHoveredId] = useState<number | null>(null);
+  const springConfig = { stiffness: 100, damping: 12 };
   const x = useMotionValue(0);
-  const rotate = useSpring(
-    useTransform(x, [-100, 100], [-45, 45]),
-    springConfig
-  );
-  const translateX = useSpring(
-    useTransform(x, [-100, 100], [-50, 50]),
-    springConfig
-  );
+  const rotate = useSpring(useTransform(x, [-100, 100], [-20, 20]), springConfig);
+  const translateX = useSpring(useTransform(x, [-100, 100], [-30, 30]), springConfig);
 
-  const handleMouseMove = (event: React.MouseEvent<HTMLImageElement>) => {
-    const target = event.currentTarget;
-    const halfWidth = target.offsetWidth / 2;
-    x.set(event.nativeEvent.offsetX - halfWidth);
+  const handleMouseMove = (event: MouseEvent<HTMLLIElement>) => {
+    const { left, width } = event.currentTarget.getBoundingClientRect();
+    x.set(event.clientX - left - width / 2);
   };
 
   return (
-    <>
-      {items.map((item) => (
-        <div
-          className="relative -mr-4 group"
-          key={item.name}
-          onMouseEnter={() => setHoveredIndex(item.id)}
-          onMouseLeave={() => setHoveredIndex(null)}
-        >
-          <AnimatePresence mode="wait">
-            {hoveredIndex === item.id && (
-              // Outer div owns CSS centering; motion only nudges/tilts so
-              // Framer Motion transform does not override -translate-x-1/2.
-              <div className="pointer-events-none absolute -top-16 left-1/2 z-50 -translate-x-1/2">
-                <motion.div
-                  initial={{ opacity: 0, y: 20, scale: 0.6 }}
-                  animate={{
-                    opacity: 1,
-                    y: 0,
-                    scale: 1,
-                    transition: {
-                      type: "spring",
-                      stiffness: 260,
-                      damping: 10,
-                    },
-                  }}
-                  exit={{ opacity: 0, y: 20, scale: 0.6 }}
-                  style={{
-                    x: translateX,
-                    rotate: rotate,
-                  }}
-                  className="flex flex-col items-center justify-center rounded-md bg-black px-4 py-2 text-xs shadow-xl whitespace-nowrap"
-                >
-                  <div className="absolute inset-x-10 z-30 w-[20%] -bottom-px bg-linear-to-r from-transparent via-emerald-500 to-transparent h-px" />
-                  <div className="absolute left-10 w-[40%] z-30 -bottom-px bg-linear-to-r from-transparent via-sky-500 to-transparent h-px" />
-                  <div className="font-bold text-white relative z-30 text-base">
-                    {item.name}
-                  </div>
-                  <div className="text-white text-xs">{item.designation}</div>
-                </motion.div>
-              </div>
-            )}
-          </AnimatePresence>
-          <Image
+    <MotionConfig reducedMotion="user">
+      <ul className="flex flex-wrap gap-y-3 pr-3">
+        {items.map((item) => (
+          <li
+            key={item.id}
+            className="group relative -mr-3 hover:z-30"
+            onMouseEnter={() => setHoveredId(item.id)}
+            onMouseLeave={() => setHoveredId(null)}
             onMouseMove={handleMouseMove}
-            height={100}
-            width={100}
-            src={item.image}
-            alt={item.name}
-            // Bypass /_next/image: Vercel optimizer gets 502 from scholar.googleusercontent.com
-            unoptimized
-            className="object-cover m-0! p-0! object-top rounded-full h-14 w-14 border-2 group-hover:scale-105 group-hover:z-30 border-white relative transition duration-500"
-          />
-        </div>
-      ))}
-    </>
+          >
+            <AnimatePresence mode="wait">
+              {hoveredId === item.id && (
+                // Outer div owns CSS centering; motion only nudges/tilts so
+                // Framer Motion transform does not override -translate-x-1/2.
+                <div className="pointer-events-none absolute bottom-full left-1/2 z-50 mb-3 -translate-x-1/2">
+                  <motion.div
+                    initial={{ opacity: 0, y: 12, scale: 0.9 }}
+                    animate={{
+                      opacity: 1,
+                      y: 0,
+                      scale: 1,
+                      transition: { type: 'spring', stiffness: 320, damping: 24 },
+                    }}
+                    exit={{ opacity: 0, y: 8, scale: 0.95 }}
+                    style={{ x: translateX, rotate }}
+                    className="w-max max-w-64 rounded-lg bg-gray-950 px-4 py-2.5 text-center shadow-card dark:bg-gray-800"
+                  >
+                    <span className="block font-semibold text-white">{item.name}</span>
+                    <span className="mt-0.5 block text-sm text-gray-300">{item.designation}</span>
+                  </motion.div>
+                </div>
+              )}
+            </AnimatePresence>
+            <PersonAvatar person={item} />
+          </li>
+        ))}
+      </ul>
+    </MotionConfig>
   );
 };

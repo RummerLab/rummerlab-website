@@ -10,21 +10,55 @@
 */
 @custom-variant hover (&:hover);
 
+@theme inline {
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+}
+
 @theme {
-  --color-brand: var(--color-blue-600);
-  --color-brand-light: var(--color-cyan-400);
+  /* Lagoon: built around the teal in the RummerLab logo (#00808f = lagoon-600). */
+  --color-lagoon-50: oklch(0.975 0.014 205);
+  --color-lagoon-100: oklch(0.945 0.03 205);
+  --color-lagoon-200: oklch(0.89 0.056 206);
+  --color-lagoon-300: oklch(0.82 0.086 207);
+  --color-lagoon-400: oklch(0.745 0.108 208);
+  --color-lagoon-500: oklch(0.64 0.108 209);
+  --color-lagoon-600: #00808f;
+  --color-lagoon-700: oklch(0.465 0.08 211);
+  --color-lagoon-800: oklch(0.39 0.066 213);
+  --color-lagoon-900: oklch(0.32 0.052 215);
+  --color-lagoon-950: oklch(0.235 0.042 218);
+
+  /* Ochre: the warm bands on an epaulette shark. Reserved for giving and text selection. */
+  --color-ochre-300: oklch(0.87 0.11 80);
+  --color-ochre-400: oklch(0.805 0.145 74);
+  --color-ochre-500: oklch(0.74 0.15 68);
+
+  /* Neutrals lean towards the same water, so dark mode reads as depth rather than black. */
+  --color-gray-50: oklch(0.982 0.004 210);
+  --color-gray-100: oklch(0.96 0.006 210);
+  --color-gray-200: oklch(0.915 0.009 211);
+  --color-gray-300: oklch(0.86 0.012 212);
+  --color-gray-400: oklch(0.71 0.018 213);
+  --color-gray-500: oklch(0.515 0.022 214);
+  --color-gray-600: oklch(0.445 0.025 215);
+  --color-gray-700: oklch(0.37 0.028 216);
+  --color-gray-800: oklch(0.285 0.032 218);
+  --color-gray-900: oklch(0.215 0.034 220);
+  --color-gray-950: oklch(0.16 0.032 222);
+
+  --color-brand: var(--color-lagoon-600);
+  --color-brand-light: var(--color-lagoon-400);
   --color-surface: var(--color-white);
   --color-surface-elevated: var(--color-white);
   --color-muted: var(--color-gray-600);
   --radius-card: 0.75rem;
-  --shadow-card: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-card: 0 12px 28px -12px rgb(3 35 45 / 0.22), 0 3px 8px -4px rgb(3 35 45 / 0.12);
   --width-page: 80rem;
   --width-content: 48rem;
 
   --animate-fade-in: fade-in 0.5s ease-out forwards;
   --animate-fade-in-up: fade-in-up 0.6s ease-out forwards;
-  --animate-accent-grow: accent-grow 0.6s ease-out forwards;
-  --animate-view-fade-in-up: view-fade-in-up linear both;
+  --animate-view-rise: view-rise linear both;
 }
 
 /*
@@ -38,8 +72,8 @@
 @layer base {
   :root {
     color-scheme: light dark;
-    --brand-accent-light: var(--color-blue-600);
-    --brand-accent-dark: var(--color-blue-400);
+    --brand-accent-light: var(--color-lagoon-600);
+    --brand-accent-dark: var(--color-lagoon-400);
     accent-color: var(--brand-accent-light);
   }
 
@@ -69,6 +103,23 @@
   h5,
   h6 {
     text-wrap: balance;
+  }
+
+  /* Display voice: Archivo's width axis, a little wider than the body text. */
+  h1,
+  h2,
+  .font-display {
+    font-stretch: 112%;
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background-color: var(--color-ochre-300);
+    color: var(--color-gray-950);
+  }
+
+  :focus-visible {
+    outline-color: var(--color-lagoon-500);
   }
 
   svg {
@@ -127,79 +178,26 @@
   }
 }
 
-@keyframes accent-grow {
+/*
+  Scroll reveal. Text must be fully readable as soon as it is on screen, so this
+  only moves: no opacity, and it finishes while the element is still entering.
+*/
+@keyframes view-rise {
   from {
-    transform: scaleX(0);
+    transform: translateY(28px);
   }
   to {
-    transform: scaleX(1);
-  }
-}
-
-@keyframes view-fade-in-up {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  to {
-    opacity: 1;
     transform: translateY(0);
   }
 }
 
-/*
-  Prose/article content styling - only apply to content sections, not globally.
-  These styles should be applied via a wrapper class like .prose or .content
-  to avoid overriding component-specific styling.
-*/
 @layer components {
-  .prose,
-  article {
+  .prose {
     overflow-wrap: break-word;
   }
 
-  .prose p,
-  .prose li,
-  .prose blockquote,
-  article p,
-  article li,
-  article blockquote {
+  .prose :is(p, li, blockquote) {
     text-wrap: pretty;
-  }
-
-  .prose h1,
-  article h1 {
-    @apply text-3xl font-bold my-4 text-gray-900 dark:text-gray-50;
-  }
-
-  .prose h2,
-  article h2 {
-    @apply text-2xl font-semibold my-2 text-gray-900 dark:text-gray-50;
-  }
-
-  .prose h3,
-  article h3 {
-    @apply text-xl font-semibold my-2 text-gray-900 dark:text-gray-50;
-  }
-
-  .prose p,
-  article p {
-    @apply text-base leading-relaxed text-gray-700 dark:text-gray-200;
-  }
-
-  .prose ul,
-  article ul {
-    @apply list-disc pl-5 my-4;
-  }
-
-  .prose ul li,
-  article ul li {
-    @apply mb-2 text-gray-700 dark:text-gray-200;
-  }
-
-  .prose a,
-  article a {
-    @apply text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 no-underline cursor-pointer;
   }
 
   .text-muted {
@@ -210,61 +208,51 @@
     @apply bg-white dark:bg-gray-900;
   }
 
-  .animate-accent-grow {
-    transform-origin: center;
-  }
-
-  .hover-lift {
-    transition-property: transform, box-shadow;
-    transition-duration: 300ms;
-    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  .hover-lift:hover {
-    box-shadow: var(--shadow-card);
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .hover-lift:hover {
-      transform: translateY(-2px);
-    }
-  }
-
-  .link-underline {
-    @apply relative inline-block;
-  }
-
-  .link-underline::after {
-    content: '';
-    @apply absolute left-1/2 bottom-0 h-0.5 w-0 bg-blue-600 dark:bg-blue-400 transition-all duration-200;
-    transform: translateX(-50%);
-  }
-
-  .link-underline:hover::after {
-    @apply w-full;
-  }
-
   @media (prefers-reduced-motion: no-preference) {
     @supports ((animation-timeline: view()) and (animation-range: entry)) {
       .view-reveal {
-        animation: view-fade-in-up auto linear both;
+        animation: view-rise auto cubic-bezier(0.16, 1, 0.3, 1) both;
         animation-timeline: view();
-        animation-range: entry 0% cover 30%;
+        animation-range: entry 0% entry 90%;
       }
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .animate-fade-in,
-    .animate-fade-in-up,
-    .animate-accent-grow {
+    .animate-fade-in-up {
       animation: none !important;
       opacity: 1 !important;
       transform: none !important;
     }
+  }
+}
 
-    .link-underline::after {
-      transition: none !important;
-    }
+/*
+  Unlayered on purpose: the typography plugin sets its own variables in the utilities
+  layer, which would otherwise win. That includes `dark:prose-invert`, so the dark
+  values are set here too.
+*/
+.prose {
+  --tw-prose-body: var(--color-gray-700);
+  --tw-prose-headings: var(--color-gray-900);
+  --tw-prose-bold: var(--color-gray-900);
+  --tw-prose-links: var(--color-lagoon-700);
+  --tw-prose-bullets: var(--color-lagoon-500);
+}
+
+/* Quotes in our posts already carry their own marks; the plugin would add a second pair. */
+.prose blockquote p::before,
+.prose blockquote p::after {
+  content: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .prose {
+    --tw-prose-body: var(--color-gray-200);
+    --tw-prose-headings: var(--color-white);
+    --tw-prose-bold: var(--color-white);
+    --tw-prose-links: var(--color-lagoon-300);
+    --tw-prose-bullets: var(--color-lagoon-400);
   }
 }

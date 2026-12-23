@@ -81,7 +81,7 @@ export function MediaSourceTags({ outlets }: MediaSourceTagsProps) {
   };
 
   return (
-    <div ref={rootRef} className="flex flex-wrap gap-2 mb-4">
+    <div ref={rootRef} className="flex flex-wrap gap-2">
       {visibleOutlets.map((outlet, index) => (
         <SourceTag key={`source-${index}`} outlet={outlet} />
       ))}

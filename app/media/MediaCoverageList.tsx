@@ -1,12 +1,13 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { buttonClasses } from "@/components/layout/ButtonLink";
 import { toAbsoluteHttpUrl } from "@/lib/external-url";
+import { formatDate } from "@/lib/format-date";
 import { DEFAULT_SCHOLAR_ID } from "@/lib/news";
 import { getMediaSources, type MediaItem } from "@/types/media";
 import { ArticleImage } from "./ArticleImage";
 import { MediaSourceTags } from "./MediaSourceTags";
-import "./media-list.css";
 
 const DEFAULT_LIMIT = 100;
 
@@ -32,11 +33,20 @@ export function MediaCoverageList(props: Props) {
   const [limit, setLimit] = useState<number>(initialLimit);
   const [offset, setOffset] = useState<number>(initialOffset);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
+  const [hasLoadError, setHasLoadError] = useState(false);
 
   const hasMore = items.length < total;
 
-  const sortedItems = useMemo(() => {
-    return items.toSorted((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  const itemsByYear = useMemo(() => {
+    const sorted = items.toSorted(
+      (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
+    );
+    const groups = new Map<number, MediaItem[]>();
+    for (const item of sorted) {
+      const year = new Date(item.date).getUTCFullYear();
+      groups.set(year, [...(groups.get(year) ?? []), item]);
+    }
+    return [...groups];
   }, [items]);
 
   const handleLoadMore = async () => {
@@ -44,6 +54,7 @@ export function MediaCoverageList(props: Props) {
     if (isLoadingMore) return;
 
     setIsLoadingMore(true);
+    setHasLoadError(false);
     try {
       const nextOffset = offset + limit;
       const response = await fetch(
@@ -54,6 +65,7 @@ export function MediaCoverageList(props: Props) {
       );
 
       if (!response.ok) {
+        setHasLoadError(true);
         return;
       }
 
@@ -73,82 +85,89 @@ export function MediaCoverageList(props: Props) {
       setTotal(typeof data.total === "number" ? data.total : total);
       setLimit(typeof data.limit === "number" ? data.limit : limit);
       setOffset(typeof data.offset === "number" ? data.offset : nextOffset);
+    } catch (error) {
+      console.error("Could not load more media coverage:", error);
+      setHasLoadError(true);
     } finally {
       setIsLoadingMore(false);
     }
   };
 
   return (
-    <div className="grid gap-8">
-      {sortedItems.map((article, index) => {
-        const outlets = getMediaSources(article);
-        const safeUrl = toAbsoluteHttpUrl(article.url);
-
-        return (
-          <article
-            key={`${article.sourceType}-${safeUrl || article.title}-${index}`}
-            className={`view-reveal overflow-hidden rounded-xl border border-gray-200/60 bg-surface-elevated shadow-lg transition-all duration-300 hover-lift dark:border-gray-800/60${
-              index >= 4 ? " deferred-media-card" : ""
-            }`}
-            style={{ animationDelay: `${index * 60}ms` }}
+    <div>
+      {itemsByYear.map(([year, yearItems]) => (
+        <section
+          key={year}
+          aria-labelledby={`media-${year}`}
+          className="grid gap-x-12 border-t border-gray-200 py-10 lg:grid-cols-[10rem_minmax(0,1fr)] dark:border-gray-800"
+        >
+          <h2
+            id={`media-${year}`}
+            className="h-fit text-3xl font-bold text-gray-900 lg:sticky lg:top-24 dark:text-white"
           >
-            <div className="flex flex-col md:flex-row">
-              {article.image && <ArticleImage image={article.image} />}
-              <div className="flex-1 p-6">
-                <div className="mb-3">
-                  <span className="inline-block px-2 py-0.5 text-xs font-semibold uppercase tracking-wide rounded-sm bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-300">
-                    {MEDIA_TYPE_LABELS[article.type]}
-                  </span>
-                </div>
-                <MediaSourceTags outlets={outlets} />
-                <h3 className="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-2">
-                  {safeUrl ? (
-                    <a
-                      href={safeUrl}
-                      className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-200"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${article.title} (opens in new tab)`}
-                    >
-                      {article.title}
-                    </a>
-                  ) : (
-                    <span>{article.title}</span>
-                  )}
-                </h3>
-                <p className="text-gray-600 dark:text-gray-300 line-clamp-3 mb-4">
-                  {article.description}
-                </p>
-                <time
-                  dateTime={new Date(article.date).toISOString()}
-                  className="block text-sm text-gray-500 dark:text-gray-400"
-                >
-                  {new Date(article.date).toLocaleDateString("en-US", {
-                    year: "numeric",
-                    month: "long",
-                    day: "numeric",
-                  })}
-                </time>
-              </div>
-            </div>
-          </article>
-        );
-      })}
+            {year}
+          </h2>
+          <ul className="divide-y divide-gray-200 lg:-mt-6 dark:divide-gray-800">
+            {yearItems.map((article) => {
+              const safeUrl = toAbsoluteHttpUrl(article.url);
+
+              return (
+                <li key={`${article.source}-${article.title}`} className="py-7 last:pb-0">
+                  <article className="flex flex-col gap-6 sm:flex-row">
+                    <div className="min-w-0 flex-1">
+                      <p className="text-gray-500 dark:text-gray-400">
+                        {MEDIA_TYPE_LABELS[article.type]},{" "}
+                        <time dateTime={new Date(article.date).toISOString()}>
+                          {formatDate(article.date)}
+                        </time>
+                      </p>
+                      <h3 className="mt-1.5 text-xl font-semibold text-gray-900 dark:text-gray-50">
+                        {safeUrl ? (
+                          <a
+                            href={safeUrl}
+                            className="transition-colors hover:text-lagoon-700 dark:hover:text-lagoon-300"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {article.title}
+                            <span className="sr-only"> (opens in new tab)</span>
+                          </a>
+                        ) : (
+                          article.title
+                        )}
+                      </h3>
+                      <p className="mt-2 mb-4 line-clamp-3 max-w-[70ch] text-muted">
+                        {article.description}
+                      </p>
+                      <MediaSourceTags outlets={getMediaSources(article)} />
+                    </div>
+                    {article.image && <ArticleImage image={article.image} />}
+                  </article>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
 
       {hasMore && (
-        <div className="pt-2">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-gray-200 pt-8 dark:border-gray-800">
           <button
             type="button"
-            className="w-full rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-4 py-3 text-sm font-medium text-gray-900 dark:text-gray-100 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+            className={buttonClasses("secondary", "cursor-pointer disabled:cursor-not-allowed disabled:opacity-60")}
             onClick={handleLoadMore}
             disabled={isLoadingMore}
-            aria-label="Load more media coverage"
           >
             {isLoadingMore ? "Loading…" : "Load more"}
           </button>
-          <p className="mt-2 text-center text-xs text-gray-500 dark:text-gray-400">
+          <p className="text-muted">
             Showing {items.length} of {total}
           </p>
+          {hasLoadError && (
+            <p role="alert" className="text-red-700 dark:text-red-400">
+              Could not load more coverage. Please try again.
+            </p>
+          )}
         </div>
       )}
     </div>

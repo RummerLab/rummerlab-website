@@ -1,20 +1,18 @@
 import Link from 'next/link';
-import type { KeyboardEvent } from 'react';
 import { isRouteActive, type NavItem } from './nav-config';
-import { SocialLinksGroup } from './SocialLinksGroup';
+import { SocialLinksGroup } from '../SocialLinksGroup';
 
 interface MobileNavDrawerProps {
   pathname: string;
   navItems: NavItem[];
   isMenuOpen: boolean;
   onLinkClick: () => void;
-  onKeyDown: (event: KeyboardEvent<HTMLDivElement>) => void;
 }
 
 const MOBILE_LINK_BASE =
-  'block rounded-md px-3 py-2 text-base font-medium transition-colors duration-200 hover:bg-gray-50 hover:text-blue-600 dark:hover:bg-gray-800 dark:hover:text-blue-400';
+  'block rounded-md px-3 py-2.5 text-base font-medium transition-colors duration-200 hover:bg-gray-50 hover:text-lagoon-600 dark:hover:bg-gray-800 dark:hover:text-lagoon-400';
 const ACTIVE_MOBILE_CLASS =
-  'bg-blue-50/70 font-semibold text-blue-700 underline decoration-2 underline-offset-4 dark:bg-blue-950/40 dark:text-blue-300';
+  'bg-lagoon-50/70 font-semibold text-lagoon-700 underline decoration-2 underline-offset-4 dark:bg-lagoon-950/40 dark:text-lagoon-300';
 const INACTIVE_MOBILE_CLASS = 'text-gray-700 dark:text-gray-200';
 
 export function MobileNavDrawer({
@@ -22,13 +20,11 @@ export function MobileNavDrawer({
   navItems,
   isMenuOpen,
   onLinkClick,
-  onKeyDown,
 }: MobileNavDrawerProps) {
   return (
     <div
       id="mobile-nav-menu"
       hidden={!isMenuOpen}
-      onKeyDown={onKeyDown}
       className={`${
         isMenuOpen ? 'block' : 'hidden'
       } max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-950 lg:hidden`}
@@ -49,10 +45,10 @@ export function MobileNavDrawer({
         {navItems.map((item) =>
           item.type === 'dropdown' ? (
             <li key={item.label}>
-              <div className="px-3 py-2 text-base font-medium text-gray-900 dark:text-gray-100">
+              <div className="mt-3 px-3 pt-3 pb-1 text-sm font-semibold text-gray-500 dark:text-gray-400">
                 {item.label}
               </div>
-              <ul className="pl-4">
+              <ul>
                 {item.items.map((subItem) => {
                   const isChildActive = isRouteActive(pathname, subItem.href);
                   return (

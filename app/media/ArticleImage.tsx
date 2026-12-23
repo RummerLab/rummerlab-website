@@ -92,7 +92,7 @@ export function ArticleImage({ image }: ArticleImageProps) {
         type="button"
         onClick={() => setIsModalOpen(true)}
         aria-label={`View full image: ${image.alt}`}
-        className="group relative aspect-square w-full shrink-0 overflow-hidden text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 md:w-64"
+        className="group relative aspect-square w-full shrink-0 overflow-hidden text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lagoon-500 md:w-64"
       >
         <Image
           src={image.url}

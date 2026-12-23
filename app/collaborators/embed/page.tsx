@@ -47,7 +47,7 @@ export default async function Embed() {
         </p>
         <p>This Google Scholar data is updated once a week.</p>
         <p>Copy and paste the following embed code into the HTML of your website:</p>
-        <pre className="overflow-x-auto rounded-lg border border-gray-200 bg-gray-50 p-4 text-sm text-gray-800 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100">
+        <pre tabIndex={0} aria-label="Embed code" className="overflow-x-auto rounded-lg border border-gray-200 bg-gray-50 p-4 text-sm text-gray-800 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100">
           <code>{embedCode}</code>
         </pre>
         <p>
@@ -68,7 +68,7 @@ export default async function Embed() {
             appear when the data source is reachable.
           </p>
         ) : null}
-        <pre className="overflow-x-auto rounded-lg border border-gray-200 bg-gray-50 p-4 text-sm text-gray-800 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100">
+        <pre tabIndex={0} aria-label="Co-author Google Scholar IDs" className="overflow-x-auto rounded-lg border border-gray-200 bg-gray-50 p-4 text-sm text-gray-800 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100">
           <code>{coAuthorsFormatted}</code>
         </pre>
       </div>

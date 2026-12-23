@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
-import SupportOurResearch from '../../components/SupportOurResearch';
-import { PageShell } from '@/components/layout/PageShell';
+import { DonateLinks } from '@/components/DonateLinks';
 import { PageHeader } from '@/components/layout/PageHeader';
+import { PageShell } from '@/components/layout/PageShell';
 
 export const metadata: Metadata = {
   title: 'Support Our Research | RummerLab',
@@ -16,8 +16,17 @@ export default function DonationsPage() {
       <PageHeader
         title="Support Our Research"
         subtitle='Help us protect marine ecosystems by supporting our "Baby Sharks in a Changing World" project.'
-      />
-      <SupportOurResearch />
+        photo={{
+          src: '/images/gallery/dr-rummer-shark-release-french-polynesia-vierus.jpg',
+          alt: 'A young blacktip reef shark swimming away after release, beside the legs of a wading researcher',
+          className: 'object-[50%_55%]',
+        }}
+      >
+        <p className="text-lg text-muted">
+          To support our research, JCU has established dedicated donation pages:
+        </p>
+        <DonateLinks className="pt-3" />
+      </PageHeader>
     </PageShell>
   );
 }

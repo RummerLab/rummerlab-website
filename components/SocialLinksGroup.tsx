@@ -1,15 +1,16 @@
 import Image from 'next/image';
 import type { ReactElement } from 'react';
 import type { IconType } from 'react-icons';
-import { FaFacebook, FaInstagram } from 'react-icons/fa';
-import { SiBluesky } from 'react-icons/si';
-import { SocialIconLink, socialLogoImageClassName } from '../SocialIconLink';
+import { FaFacebook, FaInstagram, FaYoutube } from 'react-icons/fa';
+import { SiBluesky, SiGooglescholar, SiResearchgate } from 'react-icons/si';
+import { SocialIconLink, socialLogoImageClassName } from './SocialIconLink';
 
 interface LogoSocialLink {
   href: string;
   ariaLabel: string;
   title: string;
   isLogo: true;
+  footerOnly?: boolean;
   renderIcon: (sizeClass: string) => ReactElement;
 }
 
@@ -18,6 +19,7 @@ interface BrandSocialLink {
   ariaLabel: string;
   title: string;
   isLogo?: false;
+  footerOnly?: boolean;
   hoverColorClass: string;
   icon: IconType;
 }
@@ -100,22 +102,51 @@ const SOCIAL_LINKS: SocialLink[] = [
     title: 'Follow us on Facebook',
     hoverColorClass: 'hover:text-[#1877F2] focus-visible:text-[#1877F2]',
   },
+  {
+    href: 'https://www.youtube.com/@Physioshark',
+    icon: FaYoutube as IconType,
+    ariaLabel: 'Subscribe to our YouTube channel',
+    title: 'Subscribe to our YouTube channel',
+    hoverColorClass: 'hover:text-[#FF0000] focus-visible:text-[#FF0000]',
+    footerOnly: true,
+  },
+  {
+    href: 'https://www.researchgate.net/profile/Jodie-Rummer',
+    icon: SiResearchgate as IconType,
+    ariaLabel: 'Visit ResearchGate profile',
+    title: 'Visit ResearchGate profile',
+    hoverColorClass: 'hover:text-[#00CCBB] focus-visible:text-[#00CCBB]',
+    footerOnly: true,
+  },
+  {
+    href: 'https://scholar.google.com/citations?user=ynWS968AAAAJ',
+    icon: SiGooglescholar as IconType,
+    ariaLabel: 'Visit Google Scholar profile',
+    title: 'Visit Google Scholar profile',
+    hoverColorClass: 'hover:text-[#4285F4] focus-visible:text-[#4285F4]',
+    footerOnly: true,
+  },
 ];
 
 interface SocialLinksGroupProps {
   iconSizeClass: string;
   className: string;
-  onLinkClick: () => void;
+  onLinkClick?: () => void;
+  /** Footer shows the full set, including YouTube, ResearchGate and Google Scholar. */
+  showAll?: boolean;
 }
 
 export function SocialLinksGroup({
   iconSizeClass,
   className,
   onLinkClick,
+  showAll = false,
 }: SocialLinksGroupProps) {
+  const links = showAll ? SOCIAL_LINKS : SOCIAL_LINKS.filter((link) => !link.footerOnly);
+
   return (
     <div className={className}>
-      {SOCIAL_LINKS.map((link) => {
+      {links.map((link) => {
         if (link.isLogo) {
           return (
             <SocialIconLink

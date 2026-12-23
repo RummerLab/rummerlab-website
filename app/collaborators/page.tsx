@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import { AnimatedCollaborators } from '@/components/AnimatedCollaborators';
 import { CollaboratorsMap } from '@/components/collaborators/CollaboratorsMap';
-import { ContentCard } from '@/components/layout/ContentCard';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { PageShell } from '@/components/layout/PageShell';
+import { SectionHeading } from '@/components/layout/SectionHeading';
 import {
   collaboratorsCatalog,
   getCollaboratorHref,
@@ -11,31 +11,32 @@ import {
 } from '@/data/collaborators';
 
 export const metadata: Metadata = {
-  title: 'Collaborators',
+  title: 'Collaborators | RummerLab',
   description: 'Our research collaborators from around the world',
+  alternates: { canonical: '/collaborators' },
 };
 
 export const dynamic = 'force-dynamic';
 
 const CollaboratorList = ({ people }: { people: CollaboratorPerson[] }) => (
-  <ul className="space-y-2 text-gray-600 dark:text-gray-300">
+  <ul className="gap-x-12 sm:columns-2">
     {people.map((person) => {
       const href = getCollaboratorHref(person);
       return (
-        <li key={`${person.name}-${person.affiliation}`}>
+        <li key={`${person.name}-${person.affiliation}`} className="break-inside-avoid pb-4">
           {href ? (
             <a
               href={href}
-              className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
+              className="font-semibold text-lagoon-700 underline decoration-lagoon-600/30 underline-offset-4 hover:decoration-lagoon-600 dark:text-lagoon-300 dark:decoration-lagoon-300/40"
               target="_blank"
               rel="noopener noreferrer"
             >
               {person.name}
             </a>
           ) : (
-            <span className="font-medium text-gray-900 dark:text-gray-100">{person.name}</span>
-          )}{' '}
-          <span>({person.affiliation})</span>
+            <span className="font-semibold text-gray-900 dark:text-gray-50">{person.name}</span>
+          )}
+          <span className="block text-muted">{person.affiliation}</span>
         </li>
       );
     })}
@@ -50,37 +51,29 @@ export default function Collaborators() {
         subtitle="Our research collaborators from around the world"
       />
 
-      <section className="mb-16" aria-labelledby="collaborators-map-heading">
-        <div className="mb-8 text-center">
-          <h2
-            id="collaborators-map-heading"
-            className="text-3xl font-bold tracking-[0.12em] text-gray-900 dark:text-gray-100 sm:text-4xl"
-          >
-            Global Network
-          </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-muted">
-            Institutions and partners collaborating with RummerLab worldwide.
-          </p>
-          <div className="mx-auto mt-4 h-1 w-16 rounded-full bg-gradient-to-r from-blue-500 to-cyan-400" />
-        </div>
+      <section aria-labelledby="collaborators-map-heading">
+        <SectionHeading id="collaborators-map-heading" title="Global Network" className="mb-8">
+          <p>Institutions and partners collaborating with RummerLab worldwide.</p>
+        </SectionHeading>
         <CollaboratorsMap />
       </section>
 
-      <div className="mb-12 view-reveal">
+      <div className="mt-16">
         <AnimatedCollaborators />
       </div>
 
-      <div className="mx-auto max-w-3xl space-y-8">
+      <div className="mt-20">
         {collaboratorsCatalog.regions.map((region) => (
-          <ContentCard key={region.id} reveal>
-            <h2 className="mb-4 text-2xl font-semibold text-gray-900 dark:text-gray-100">
-              {region.title}
-            </h2>
+          <section
+            key={region.id}
+            className="grid gap-x-16 gap-y-6 border-t border-gray-200 pt-10 pb-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] dark:border-gray-800"
+          >
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-white">{region.title}</h2>
             <CollaboratorList people={region.people} />
-          </ContentCard>
+          </section>
         ))}
         {collaboratorsCatalog.updatedFromScholarAt && (
-          <p className="text-center text-sm text-muted">
+          <p className="border-t border-gray-200 pt-6 text-sm text-muted dark:border-gray-800">
             Affiliations last refreshed from Google Scholar on{' '}
             {collaboratorsCatalog.updatedFromScholarAt}.
           </p>

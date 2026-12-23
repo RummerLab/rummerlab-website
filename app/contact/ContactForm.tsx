@@ -9,6 +9,7 @@ import {
   type InvalidEvent,
 } from 'react';
 import { getFieldValidationMessage, mergeDescribedBy } from '@/lib/form-validation';
+import { buttonClasses } from '@/components/layout/ButtonLink';
 import './contact-form.css';
 
 type FieldName = 'name' | 'email' | 'subject' | 'message';
@@ -239,10 +240,10 @@ export function ContactForm() {
   };
 
   const inputBaseClass =
-    'contact-field w-full rounded-md border border-gray-300 bg-white px-4 py-2 text-gray-900 focus-visible:border-blue-500 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-blue-500 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100';
+    'contact-field w-full rounded-lg border border-gray-400 bg-white px-4 py-3 text-gray-900 focus-visible:border-lagoon-500 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-lagoon-500 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100';
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
+    <form onSubmit={handleSubmit} className="space-y-6">
       <div aria-live="polite" className="sr-only">
         {liveAnnouncement}
       </div>
@@ -261,7 +262,7 @@ export function ContactForm() {
       <div>
         <label
           htmlFor="name"
-          className="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300"
+          className="mb-1.5 block font-semibold text-gray-900 dark:text-white"
         >
           Name <span aria-hidden="true" className="text-red-600 dark:text-red-400">*</span>
         </label>
@@ -295,11 +296,11 @@ export function ContactForm() {
       <div>
         <label
           htmlFor="email"
-          className="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300"
+          className="mb-1.5 block font-semibold text-gray-900 dark:text-white"
         >
           Email <span aria-hidden="true" className="text-red-600 dark:text-red-400">*</span>
         </label>
-        <span id="email-hint" className="mb-1 block text-xs text-muted">
+        <span id="email-hint" className="mb-1.5 block text-sm text-muted">
           Format: you@example.com
         </span>
         <input
@@ -336,7 +337,7 @@ export function ContactForm() {
       <div>
         <label
           htmlFor="subject"
-          className="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300"
+          className="mb-1.5 block font-semibold text-gray-900 dark:text-white"
         >
           Subject <span aria-hidden="true" className="text-red-600 dark:text-red-400">*</span>
         </label>
@@ -369,14 +370,14 @@ export function ContactForm() {
       <div>
         <label
           htmlFor="message"
-          className="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300"
+          className="mb-1.5 block font-semibold text-gray-900 dark:text-white"
         >
           Message <span aria-hidden="true" className="text-red-600 dark:text-red-400">*</span>
         </label>
         <textarea
           id="message"
           name="message"
-          rows={4}
+          rows={6}
           className={`${inputBaseClass} contact-textarea`}
           required
           disabled={isLoading}
@@ -413,13 +414,9 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={isLoading}
-        className={`w-full rounded-md px-4 py-2.5 font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 ${
-          isLoading
-            ? 'cursor-not-allowed bg-gray-400 text-white dark:bg-gray-600'
-            : 'bg-blue-600 text-white hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600'
-        }`}
+        className={buttonClasses('primary', 'cursor-pointer disabled:cursor-not-allowed disabled:opacity-60')}
       >
-        {isLoading ? 'Sending...' : 'Send Message'}
+        {isLoading ? 'Sending…' : 'Send Message'}
       </button>
     </form>
   );

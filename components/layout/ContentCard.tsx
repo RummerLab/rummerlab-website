@@ -8,6 +8,7 @@ interface ContentCardProps {
   style?: React.CSSProperties;
 }
 
+/** A plain container. It does not lift on hover, because it is not a link. */
 export function ContentCard({
   children,
   className,
@@ -17,8 +18,7 @@ export function ContentCard({
   return (
     <div
       className={cn(
-        'rounded-xl border border-gray-200/60 bg-surface-elevated p-8 shadow-lg dark:border-gray-800/60',
-        'hover-lift transition-all duration-300',
+        'rounded-xl border border-gray-200 bg-surface-elevated p-6 sm:p-8 dark:border-gray-800',
         reveal && 'view-reveal',
         className,
       )}

@@ -25,7 +25,7 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
           <button
             type="button"
             onClick={reset}
-            className="inline-flex cursor-pointer items-center justify-center rounded-lg bg-blue-600 px-6 py-3 font-medium text-white transition-colors hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="inline-flex cursor-pointer items-center justify-center rounded-lg bg-lagoon-600 px-6 py-3 font-medium text-white transition-colors hover:bg-lagoon-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             Try again
           </button>

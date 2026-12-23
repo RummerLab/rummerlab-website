@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { ButtonLink } from '@/components/layout/ButtonLink';
+import { ButtonLink, buttonClasses } from '@/components/layout/ButtonLink';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { PageShell } from '@/components/layout/PageShell';
 
@@ -16,22 +16,22 @@ export default function ErrorPage({ error, reset }: ErrorPageProps) {
   }, [error]);
 
   return (
-    <PageShell narrow>
+    <PageShell>
       <PageHeader
         title="Something Went Wrong"
         subtitle="We ran into an unexpected problem loading this page."
       />
 
-      <div className="mx-auto flex max-w-xl flex-col items-center gap-6 text-center">
-        <p className="text-gray-600 dark:text-gray-300">
+      <div className="max-w-2xl space-y-8">
+        <p className="text-lg text-muted">
           Please try reloading the page, or return to the RummerLab homepage.
         </p>
 
-        <div className="flex flex-wrap justify-center gap-3">
+        <div className="flex flex-wrap gap-3">
           <button
             type="button"
             onClick={reset}
-            className="inline-flex cursor-pointer items-center justify-center rounded-lg bg-blue-600/90 px-8 py-3 font-medium text-white shadow-lg transition-all duration-200 hover:bg-blue-600 hover:shadow-blue-500/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
+            className={buttonClasses('primary', 'cursor-pointer')}
           >
             Try again
           </button>

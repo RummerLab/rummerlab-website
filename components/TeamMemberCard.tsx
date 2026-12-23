@@ -1,25 +1,36 @@
 'use client';
 
-import Image from 'next/image';
 import { useState } from 'react';
-import { type TeamMember } from '@/types/team';
+import { MemberPortrait } from '@/components/MemberPortrait';
 import { MemberSocialLinks, TeamMemberModal } from '@/components/TeamMemberModal';
 import { cn } from '@/lib/utils';
+import { type TeamMember } from '@/types/team';
+
+type TeamMemberCardVariant = 'default' | 'featured' | 'compact';
 
 interface TeamMemberCardProps {
   member: TeamMember;
-  index?: number;
-  priority?: boolean;
-  featured?: boolean;
+  variant?: TeamMemberCardVariant;
+  preload?: boolean;
 }
+
+const PORTRAIT_SIZES: Record<TeamMemberCardVariant, string> = {
+  featured: '(min-width: 1280px) 480px, (min-width: 768px) 40vw, 100vw',
+  default: '(min-width: 1280px) 384px, (min-width: 640px) 50vw, 100vw',
+  compact: '96px',
+};
 
 export function TeamMemberCard({
   member,
-  index = 0,
-  priority = false,
-  featured = false,
+  variant = 'default',
+  preload = false,
 }: TeamMemberCardProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const isCompact = variant === 'compact';
+  const isFeatured = variant === 'featured';
+  const hasDistinctTitle =
+    Boolean(member.title) &&
+    member.title?.trim().toLowerCase() !== member.role.trim().toLowerCase();
 
   const handleOpenModal = () => {
     setIsModalOpen(true);
@@ -33,82 +44,80 @@ export function TeamMemberCard({
     <>
       <article
         className={cn(
-          'view-reveal cursor-pointer overflow-hidden rounded-xl border border-gray-200/60 bg-surface-elevated shadow-lg',
-          'hover-lift transition-all duration-300 dark:border-gray-800/60',
-          featured && 'md:grid md:grid-cols-[minmax(280px,2fr)_minmax(0,3fr)]',
+          'group relative',
+          isCompact && 'flex items-center gap-4',
+          isFeatured &&
+            'grid gap-x-16 gap-y-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-center',
         )}
-        style={{ animationDelay: `${index * 80}ms` }}
-        onClick={handleOpenModal}
       >
-        <div className={cn('relative h-[300px]', featured && 'md:h-full md:min-h-[420px]')}>
-          {member.image ? (
-            <Image
-              src={member.image}
-              alt={member.alt || `Photo of ${member.name}`}
-              fill
-              sizes={
-                featured
-                  ? '(max-width: 768px) 100vw, 40vw'
-                  : '(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw'
-              }
-              className="object-cover"
-              style={{ objectPosition: '50% 10%' }}
-              priority={priority}
-            />
-          ) : (
-            <div className="flex h-full w-full items-center justify-center bg-gray-200 dark:bg-gray-700">
-              <svg
-                className="h-20 w-20 text-gray-400 dark:text-gray-500"
-                fill="currentColor"
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-              >
-                <path d="M24 20.993V24H0v-2.996A14.977 14.977 0 0112.004 15c4.904 0 9.26 2.354 11.996 5.993zM16.002 8c0 2.208-1.79 4-3.998 4-2.208 0-3.998-1.792-3.998-4s1.79-4 3.998-4c2.208 0 3.998 1.792 3.998 4z" />
-              </svg>
-            </div>
+        <div
+          className={cn(
+            'relative overflow-hidden bg-gray-100 dark:bg-gray-900',
+            isCompact ? 'h-20 w-20 shrink-0 rounded-lg' : 'aspect-4/5 rounded-xl',
           )}
+        >
+          <MemberPortrait
+            member={member}
+            sizes={PORTRAIT_SIZES[variant]}
+            preload={preload}
+            className="transition-transform duration-1000 ease-out motion-safe:group-hover:scale-[1.03]"
+            initialsClassName={isCompact ? 'text-xl' : undefined}
+          />
         </div>
 
-        <div className={cn('p-6', featured && 'md:p-8 lg:p-10')}>
-          <div className="flex flex-col space-y-2">
-            <h2 className="text-xl font-bold text-gray-900 dark:text-gray-100">{member.name}</h2>
-            {member.title &&
-              member.title.trim().toLowerCase() !== member.role.trim().toLowerCase() && (
-                <h3 className="text-lg text-gray-700 dark:text-gray-300">{member.title}</h3>
-              )}
-            <h3 className="text-lg font-medium text-blue-600 dark:text-blue-400">{member.role}</h3>
-
-            {member.affiliations && member.affiliations.length > 0 && (
-              <div className="mt-2 text-sm text-gray-600 dark:text-gray-400">
-                {member.affiliations.map((affiliation, affiliationIndex) => (
-                  <div key={affiliationIndex} className="mb-1">
-                    {affiliation.role} at {affiliation.institution}
-                    {affiliation.department && `, ${affiliation.department}`}
-                    {affiliation.location && ` - ${affiliation.location}`}
-                  </div>
-                ))}
-              </div>
+        <div className={cn(!isCompact && !isFeatured && 'mt-5')}>
+          <h3
+            className={cn(
+              'text-gray-900 dark:text-white',
+              isFeatured && 'font-display text-3xl font-bold sm:text-4xl',
+              isCompact && 'font-semibold',
+              !isFeatured && !isCompact && 'text-xl font-bold',
             )}
-          </div>
+          >
+            {/* The button covers the whole card; the social links sit above it. */}
+            <button
+              type="button"
+              onClick={handleOpenModal}
+              aria-haspopup="dialog"
+              className="cursor-pointer text-left transition-colors group-hover:text-lagoon-700 after:absolute after:inset-0 dark:group-hover:text-lagoon-300"
+            >
+              {member.name}
+              <span className="sr-only">, view full profile</span>
+            </button>
+          </h3>
+          <p
+            className={cn(
+              'text-lagoon-700 dark:text-lagoon-300',
+              isFeatured ? 'mt-2 text-xl' : isCompact ? 'text-sm' : 'mt-1',
+            )}
+          >
+            {hasDistinctTitle && !isCompact ? `${member.title}, ${member.role}` : member.role}
+          </p>
 
-          {member.description && (
-            <p className="mt-4 line-clamp-4 text-sm leading-relaxed text-gray-700 dark:text-gray-300">
+          {!isCompact && member.affiliations && member.affiliations.length > 0 && (
+            <ul className="mt-3 space-y-1 text-gray-600 dark:text-gray-400">
+              {member.affiliations.map((affiliation) => (
+                <li key={`${affiliation.institution}-${affiliation.role}`}>
+                  {affiliation.role} at {affiliation.institution}
+                  {affiliation.department && `, ${affiliation.department}`}
+                  {affiliation.location && `, ${affiliation.location}`}
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {!isCompact && member.description && (
+            <p
+              className={cn(
+                'mt-4 text-muted',
+                isFeatured ? 'line-clamp-6 max-w-[60ch] text-lg' : 'line-clamp-3',
+              )}
+            >
               {member.description}
             </p>
           )}
 
-          <MemberSocialLinks member={member} className="mt-6" />
-
-          <button
-            type="button"
-            onClick={(event) => {
-              event.stopPropagation();
-              handleOpenModal();
-            }}
-            className="mt-4 rounded-sm text-sm font-medium text-blue-600 hover:text-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 dark:text-blue-400 dark:hover:text-blue-300"
-          >
-            View full profile<span className="sr-only"> for {member.name}</span>
-          </button>
+          {!isCompact && <MemberSocialLinks member={member} className="relative mt-4 w-fit" />}
         </div>
       </article>
 

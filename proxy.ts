@@ -25,6 +25,12 @@ function isAllowedOrigin(origin: string | null): boolean {
   return ALLOWED_ORIGINS.includes(origin);
 }
 
+/** The site loading its own images, on whatever host it runs: preview deployments, other local ports. */
+function isSameHost(origin: string, request: NextRequest): boolean {
+  const host = request.headers.get('Host') ?? request.nextUrl.host;
+  return URL.canParse(origin) && new URL(origin).host === host;
+}
+
 function getCorsHeaders(
   origin: string | null,
   methods = 'GET, OPTIONS',
@@ -78,7 +84,7 @@ export function proxy(request: NextRequest) {
 
   // Hotlink protection for assets: block if Referer/Origin present and not allowed
   if (isAssetRoute && request.method === 'GET') {
-    if (origin && !isAllowedOrigin(origin)) {
+    if (origin && !isAllowedOrigin(origin) && !isSameHost(origin, request)) {
       return new NextResponse('Forbidden', { status: 403 });
     }
 

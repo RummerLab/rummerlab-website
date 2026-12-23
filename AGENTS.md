@@ -50,7 +50,7 @@ If you suspect a security issue, run `snyk test`. Transitive CVEs with no npm re
 - Early returns, DRY, `handle` prefix on event handlers (`handleClick`).
 - Style with Tailwind. Support light and dark classes already used on the site.
 - Media cards live in `data/media.json`. Helpers stay in `data/media.ts`. `url` is optional. Use `sources` for syndications of the same story; the primary `source`/`url` should be the strongest public outlet. Clickable source tags open that outlet's URL. Optional `sites` (`rummerlab` \| `jodierummer` \| `physioshark`) controls sister-site visibility; omit for rummerlab-only. Sister sites consume `GET /api/media?site=jodierummer` or `?site=physioshark` (daily revalidate; omit `site` for the full catalogue). Do not hardcode news cards on jodierummer.com / physioshark.org — pull from this API.
-- Hosted PDFs live in `public/papers/`. Listing and featured selection live in `lib/papers.ts` (`getJournalPapers` / `getOtherPapers`); detail pages at `/publications/[slug]` (slug = PDF filename without `.pdf`, URL-encoded in links via `getPaperDetailPath`). Citation metadata (title, authors, journal, DOI, abstract, `scholar_pub_id`) lives in `data/papers.json` keyed by PDF filename and is merged into API responses. Prefer author names like `Jodie L. Rummer`. Featured papers are the newest by year in the filename. Per-paper Crossref / Altmetric / Scholar metrics are fetched server-side in `lib/paper-metrics.ts` (daily revalidate, shared with `GET /api/papers/metrics`); `/publications` passes a metrics map into `PublicationsBrowser` / presentational `PaperMetrics`. Scholar profile header stats use `getScholarProfileMetrics` (daily cache). JSON-LD for publications lives in `lib/schema/publications.ts` (`CollectionPage` + `ItemList` on listing, `ScholarlyArticle` on detail). Machine-readable feeds: `GET /publications/feed.xml` (RSS), `public/llms.txt` documents APIs. Sister sites consume `GET /api/papers` and `GET /api/papers/featured` (daily revalidate; each paper includes `detailUrl`). Use plain `<a>` for static `/papers/*.pdf` and external DOI/Scholar URLs — not `next/link` (avoids RSC prefetch 404s on hover). After adding PDFs, run `pnpm run extract-paper-metadata` then `pnpm run enrich-papers-scholar` (Crossref + Scholar ID matching; preserves curated overrides). Featured journal covers live in `data/publication-covers.ts` (optional images under `public/images/covers/`).
+- Hosted PDFs live in `public/papers/`. Listing and featured selection live in `lib/papers.ts` (`getJournalPapers` / `getOtherPapers`); detail pages at `/publications/[slug]` (slug = PDF filename without `.pdf`, URL-encoded in links via `getPaperDetailPath`). Citation metadata (title, authors, journal, DOI, abstract, `scholar_pub_id`) lives in `data/papers.json` keyed by PDF filename and is merged into API responses. Prefer author names like `Jodie L. Rummer`. Featured papers are the newest by year in the filename. Per-paper Crossref / Altmetric / Scholar metrics are fetched server-side in `lib/paper-metrics.ts` (daily revalidate, shared with `GET /api/papers/metrics`); `/publications` passes a metrics map into `PublicationsBrowser` / presentational `PaperMetrics`. Scholar profile header stats use `getScholarProfileMetrics` (daily cache). JSON-LD for publications lives in `lib/schema/publications.ts` (`CollectionPage` + `ItemList` on listing, `ScholarlyArticle` on detail). Machine-readable feeds: `GET /publications/feed.xml` (RSS), `public/llms.txt` documents APIs. Sister sites consume `GET /api/papers` and `GET /api/papers/featured` (daily revalidate; each paper includes `detailUrl`). Use plain `<a>` for static `/papers/*.pdf` and external DOI/Scholar URLs — not `next/link` (avoids RSC prefetch 404s on hover). After adding PDFs, run `pnpm run extract-paper-metadata` then `pnpm run enrich-papers-scholar` (Crossref + Scholar ID matching; preserves curated overrides). Featured journal covers live in `data/publication-covers.ts` (optional images under `public/images/covers/`); each `description` must match the paper's title in `data/papers.json`, which a test checks. The `/publications` search box matches title, authors, journal, and year (`lib/paper-search.ts`).
 - Team page sections are partitioned in `lib/team.ts` (PI, current members, collaborators, past/alumni). Collaborator map points live in `data/collaborator-locations.ts` (`maplibre-gl` flat mercator map on `/collaborators`, with a globe toggle). MapLibre GL JS v6 needs worker assets under `public/maplibre/` — `predev` / `prebuild` run `scripts/copy-maplibre-worker.mjs`. The regional collaborators directory on `/collaborators` is curated in `data/collaborators.json` (helpers in `data/collaborators.ts`); refresh affiliations / Scholar IDs with `pnpm run sync-collaborators-scholar` (add `-- --add` to append new Scholar coauthors).
 - Mailbox catch-up for Google Alerts / digests / Isentia PDFs on `athletesofthereef@gmail.com`: follow [`MEDIA-ALERTS.md`](MEDIA-ALERTS.md). Primary Inbox subjects are `Google Alert - Daily Digest` (from `googlealerts-noreply@google.com`) and `Daily research watch` (from Alex Morgan / `athletesofthereef@gmail.com`); also process RummerLab media digests, Scholar alerts (media only), and Jodie/Luen forwards when present.
 - Media kit (`/media-kit`): logo files live in `public/media-kit/` (kebab-case, SVG + transparent PNG, white variants for dark backgrounds) and are listed in `data/media-kit.ts`. Only include our own marks (RummerLab, Physioshark, Fenua FINdex, Jodie Rummer), never partner logos such as JCU. Fenua FINdex logo lockups are the site's fin mark plus the wordmark in Fraunces (wght 400, tracking -0.025em) converted to outlines, so they need no font. After changing a logo, rebuild `public/media-kit/rummerlab-media-kit.zip` with one folder per brand (`rummerlab/`, `physioshark/`, `fenua-findex/`, `jodie-rummer/`) under a top-level `rummerlab-media-kit/`. physioshark.org links to `/media-kit#physioshark`.
@@ -71,15 +71,30 @@ When adding media or downloads to the repo (audio, video, press PDFs, images fro
 
 Theme tokens and animation utilities live in `app/globals.css` (`@theme`, `@plugin "@tailwindcss/typography"`, `@plugin "tailwindcss-animate"`).
 
+- **Colour:** `lagoon-*` is the brand scale, taken from the teal in the logo. Use it for links, primary buttons, and active states. `ochre-*` is only for giving (donate buttons) and text selection. `gray-*` is tinted towards the brand; do not add stock `blue-*` or `cyan-*`. Media outlet tags (`sourceTagColors.ts`) keep their own colours.
+- **Type:** Archivo (variable, with a width axis) for everything. Headings and `font-display` use the wider cut.
+- **Layout:** left-aligned headings, real photographs, and lists split by thin rules. Avoid gradient text, emoji as icons, accent bars under headings, and boxed cards for plain text. Only links and buttons get hover effects.
+- **Dark mode** follows `prefers-color-scheme`. The footer is dark in both.
+
 Shared layout primitives in `components/layout/`:
 
-- `PageShell` — page wrapper with gradient background (`narrow`, `wide` variants)
-- `PageHeader` — centered title, subtitle, animated accent bar
-- `ContentCard` — elevated card with `hover-lift` and optional `view-reveal` scroll animation
-- `ArticleCard` — blog/podcast listing cards
-- `ButtonLink` — primary, secondary, and outline-white CTA links
+- `PageShell` — page wrapper (`narrow`, `wide` variants)
+- `PageHeader` — left-aligned title and subtitle, with an optional logo, wide photo, and links or text under the subtitle (`children`)
+- `SectionHeading` — section title with optional supporting text
+- `PhotoFigure` — framed photo with caption; fills in the photographer credit from `app/gallery/galleryData.ts`
+- `ArticleCard` — blog/podcast listing rows
+- `PostArticle` — blog post and podcast episode pages
+- `ContentCard` — bordered panel for the few things that need one
+- `ButtonLink` — button-styled links; use `buttonClasses()` for a real `<button>` or a download link
+- `ArrowLink` — inline text link with an arrow
 
-Prefer CSS animations (`animate-fade-in`, `animate-fade-in-up`, `view-reveal`, `hover-lift`, `link-underline`) over new JS animation libraries. Respect `prefers-reduced-motion`. Homepage plankton (`components/ui/plankton.tsx`) and existing framer-motion homepage effects stay as-is.
+`ButtonLink` and `ArrowLink` use a plain `<a>` for outside URLs and files such as PDFs (`lib/link-target.ts`).
+
+The five research topic pages share `components/research/TopicPage.tsx`; topics are listed in `data/research-themes.ts`, which also feeds the nav menu and homepage. Publication lists share `components/publications/PaperRow.tsx`. Lists of photos that open full screen share `hooks/use-lightbox.ts`.
+
+Prefer CSS animations (`animate-fade-in`, `animate-fade-in-up`, `view-reveal`) over new JS animation libraries. Respect `prefers-reduced-motion`, in CSS where possible: branching on `useReducedMotion()` during render makes the server and browser markup differ.
+
+The homepage plankton (`components/ui/plankton.tsx`) is a favourite: leave the component and its hero settings as they are. It listens for the mouse on `window`, so it can sit in front of content with `pointer-events-none`. The homepage also uses framer-motion for the parallax projects (`components/ui/hero-parallax.tsx`) and the shark/reef divider (`components/home/ReefReveal.tsx`).
 
 Use `cn()` from `lib/utils.ts` only.
 
@@ -87,11 +102,11 @@ Use `cn()` from `lib/utils.ts` only.
 
 Use `next/image`. Prefer WebP via the optimizer.
 
-- `priority` only for above-the-fold images (hero, first 1–2 key photos).
+- `preload` only for above-the-fold images (hero, first 1–2 key photos). It replaces the deprecated `priority`.
 - Prefer `fill` with a constrained `sizes` over large fixed dimensions.
 - `quality={85}` unless there is a strong reason for higher.
 - Do not add `deviceSizes` / `imageSizes` in `next.config.ts` without need.
-- Gallery/lightbox: lazy thumbnails, bounded `sizes`, no `priority`.
+- Gallery/lightbox: lazy thumbnails, bounded `sizes`, no `preload` (except the gallery's first photo).
 
 ## Security
 
@@ -129,20 +144,17 @@ After either upgrade: run `pnpm run lint` and `pnpm run build`, fix failures, an
 
 ## Git remotes and publishing
 
-Canonical repo: **`RummerLab/rummerlab-website`** (`upstream`).
+Canonical repo: **`RummerLab/rummerlab-website`**.
 
-In this clone, remotes are typically:
+Remote names differ between clones, so check `git remote -v` before pushing. `origin` may be the canonical repo, or a personal fork (`Luen/rummerlab-website`) with the canonical repo as `upstream`.
 
-- `upstream` → `https://github.com/RummerLab/rummerlab-website.git` (canonical)
-- `origin` → `https://github.com/Luen/rummerlab-website.git` (personal fork)
-
-**Always publish to upstream**, not only the Luen/`origin` fork:
+**Always publish to the canonical repo**, not only a fork:
 
 - Prefer opening a pull request against `RummerLab/rummerlab-website`.
-- Or commit/push directly to `upstream` when that is the agreed workflow.
-- Do **not** treat a push to `origin` (Luen) as done — that commit will not appear on the RummerLab repo until it is pushed or PR’d upstream.
+- Or commit/push directly to it when that is the agreed workflow.
+- A push to a fork is not done: the commit will not appear on the RummerLab repo until it is pushed there or PR'd.
 
-When creating branches for review: push them to `upstream` (or open a PR with base `RummerLab/rummerlab-website`), then share the RummerLab PR URL.
+When creating branches for review: push them to the canonical repo (or open a PR with base `RummerLab/rummerlab-website`), then share the RummerLab PR URL.
 
 ## Pull requests
 
