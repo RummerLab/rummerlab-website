@@ -46,6 +46,10 @@ const CSP_DIRECTIVES = [
     "'self'",
     'https://www.google-analytics.com',
     'https://*.google-analytics.com',
+    // Google's GA4 list "without any Ads features"; the advertising hosts
+    // (doubleclick.net and the rest) are left out. See docs/security-headers.md.
+    'https://www.googletagmanager.com',
+    'https://*.google.com',
     'https://vitals.vercel-insights.com',
     'https://va.vercel-insights.com',
     // MapLibre collaborators globe (style, tiles, sprites, glyphs)
