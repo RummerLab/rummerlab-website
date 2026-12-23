@@ -4,6 +4,7 @@
  * Updates matching people (affiliation, scholarId, Scholar URL).
  * Prints Scholar coauthors not yet in the list.
  * Pass --add to append unmatched coauthors into a region by affiliation.
+ * Never sets `institutions` (the map assignment); it prints who to check by hand.
  *
  * Usage:
  *   pnpm run sync-collaborators-scholar
@@ -19,6 +20,7 @@ const CATALOG_PATH = path.join(process.cwd(), 'data', 'collaborators.json');
 interface CollaboratorPerson {
   name: string;
   affiliation: string;
+  institutions?: string[];
   url?: string;
   scholarId?: string;
 }
@@ -106,6 +108,7 @@ const main = async () => {
   }
 
   let updated = 0;
+  const toCheck: string[] = [];
   const matchedKeys = new Set<string>();
 
   for (const region of catalog.regions) {
@@ -119,6 +122,9 @@ const main = async () => {
       if (match.affiliation && match.affiliation !== person.affiliation) {
         person.affiliation = match.affiliation;
         changed = true;
+        toCheck.push(
+          `${person.name} | ${person.affiliation} | currently: ${person.institutions?.join(', ') || '(none)'}`,
+        );
       }
       if (match.scholar_id && match.scholar_id !== person.scholarId) {
         person.scholarId = match.scholar_id;
@@ -153,6 +159,7 @@ const main = async () => {
           : undefined,
         scholarId: coauthor.scholar_id,
       });
+      toCheck.push(`${coauthor.name} | ${coauthor.affiliation || '(no affiliation)'} | new`);
     }
   }
 
@@ -175,6 +182,15 @@ const main = async () => {
     }
     if (!shouldAdd) {
       console.log('Re-run with --add to append them into data/collaborators.json.');
+    }
+  }
+
+  if (toCheck.length > 0) {
+    console.log(
+      `\nCheck "institutions" in data/collaborators.json for ${toCheck.length} new or changed collaborator(s):`,
+    );
+    for (const line of toCheck) {
+      console.log(`- ${line}`);
     }
   }
 };

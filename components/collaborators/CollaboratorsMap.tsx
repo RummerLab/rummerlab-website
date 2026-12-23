@@ -19,6 +19,8 @@ import {
   collaboratorLocations,
   type CollaboratorLocation,
 } from '@/data/collaborator-locations';
+import { collaboratorsCatalog, getCollaboratorsForInstitution } from '@/data/collaborators';
+import { formatListedCount } from '@/lib/collaborator-locations';
 
 // Next.js does not emit the worker's shared sibling; serve both from /public/maplibre.
 setWorkerUrl('/maplibre/maplibre-gl-worker.mjs');
@@ -41,7 +43,7 @@ const getWebGl2Support = (): boolean => {
 };
 const subscribeToNothing = () => () => {};
 
-const buildPopupContent = (university: string, country: string, count: number): HTMLDivElement => {
+const buildPopupContent = (university: string, country: string): HTMLDivElement => {
   const container = document.createElement('div');
 
   const titleEl = document.createElement('div');
@@ -54,7 +56,8 @@ const buildPopupContent = (university: string, country: string, count: number): 
 
   const metricEl = document.createElement('div');
   metricEl.className = 'collaborators-popup-metric';
-  metricEl.textContent = `${count} collaborator${count > 1 ? 's' : ''} · click for details`;
+  const listed = formatListedCount(getCollaboratorsForInstitution(university).length);
+  metricEl.textContent = listed ? `${listed} · click for details` : 'Click for details';
 
   container.append(titleEl, subtitleEl, metricEl);
   return container;
@@ -76,7 +79,7 @@ export const CollaboratorsMap = () => {
   const isMapSupported = useSyncExternalStore(subscribeToNothing, getWebGl2Support, () => true);
 
   const totalCollaborators = useMemo(
-    () => collaboratorLocations.reduce((sum, location) => sum + location.n, 0),
+    () => collaboratorsCatalog.regions.reduce((sum, region) => sum + region.people.length, 0),
     [],
   );
   const totalInstitutions = collaboratorLocations.length;
@@ -220,16 +223,15 @@ export const CollaboratorsMap = () => {
         const feature = event.features?.[0];
         if (!feature?.properties) return;
 
-        const { university, country, count } = feature.properties as {
+        const { university, country } = feature.properties as {
           university: string;
           country: string;
-          count: number;
         };
 
         map.getCanvas().style.cursor = 'pointer';
         popup
           .setLngLat(event.lngLat)
-          .setDOMContent(buildPopupContent(university, country, count))
+          .setDOMContent(buildPopupContent(university, country))
           .addTo(map);
       };
       handlePointEnterRef.current = handlePointEnter;
@@ -399,7 +401,7 @@ export const CollaboratorsMap = () => {
 
       <dl className="mt-6 flex flex-wrap gap-x-14 gap-y-5">
         {[
-          { label: 'Collaborators', value: totalCollaborators },
+          { label: 'Collaborators listed', value: totalCollaborators },
           { label: 'Institutions', value: totalInstitutions },
           { label: 'Countries', value: totalCountries },
         ].map((item) => (

@@ -8,6 +8,7 @@ import {
   type CollaboratorPerson,
 } from '@/data/collaborators';
 import type { CollaboratorLocation } from '@/data/collaborator-locations';
+import { formatListedCount } from '@/lib/collaborator-locations';
 
 interface CollaboratorLocationModalProps {
   location: CollaboratorLocation;
@@ -22,6 +23,7 @@ export function CollaboratorLocationModal({
 }: CollaboratorLocationModalProps) {
   const titleId = useId();
   const people = getCollaboratorsForInstitution(location.university);
+  const listed = formatListedCount(people.length);
 
   return (
     <ModalDialog
@@ -57,9 +59,7 @@ export function CollaboratorLocationModal({
             {location.university}
           </h2>
           <p className="mt-1 text-lagoon-600 dark:text-lagoon-400">{location.country}</p>
-          <p className="mt-3 text-sm text-muted">
-            {location.n} mapped collaborator{location.n === 1 ? '' : 's'} at this institution
-          </p>
+          {listed && <p className="mt-3 text-sm text-muted">{listed} at this institution</p>}
         </div>
 
         {people.length > 0 ? (
@@ -75,7 +75,8 @@ export function CollaboratorLocationModal({
           </div>
         ) : (
           <p className="mt-6 text-sm text-muted">
-            See the regional collaborator lists below for people linked with this network.
+            No one is listed by name for this institution yet. See the regional collaborator lists
+            below for people linked with this network.
           </p>
         )}
       </div>

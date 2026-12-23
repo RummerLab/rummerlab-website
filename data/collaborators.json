@@ -10,49 +10,73 @@
           "name": "Andrew Chin, PhD",
           "affiliation": "College of Science and Engineering, James Cook University",
           "url": "https://scholar.google.com/citations?user=IOodUNIAAAAJ",
-          "scholarId": "IOodUNIAAAAJ"
+          "scholarId": "IOodUNIAAAAJ",
+          "institutions": [
+            "James Cook University"
+          ]
         },
         {
           "name": "Bridie J.M. Allan",
           "affiliation": "Department of Marine Science Otago University",
           "url": "https://scholar.google.com/citations?user=uMGpMmYAAAAJ",
-          "scholarId": "uMGpMmYAAAAJ"
+          "scholarId": "uMGpMmYAAAAJ",
+          "institutions": [
+            "University of Otago"
+          ]
         },
         {
           "name": "Colin Simpfendorfer",
           "affiliation": "James Cook University",
           "url": "https://scholar.google.com/citations?user=oPR2ItwAAAAJ",
-          "scholarId": "oPR2ItwAAAAJ"
+          "scholarId": "oPR2ItwAAAAJ",
+          "institutions": [
+            "James Cook University"
+          ]
         },
         {
           "name": "Connor Gervais",
           "affiliation": "South Australian Research and Development Institute (SARDI)",
           "url": "https://scholar.google.com/citations?user=4fg3TXQAAAAJ",
-          "scholarId": "4fg3TXQAAAAJ"
+          "scholarId": "4fg3TXQAAAAJ",
+          "institutions": [
+            "South Australian Research and Development Institute"
+          ]
         },
         {
           "name": "Craig E Franklin",
           "affiliation": "Professor, School of Biological Sciences, The University of Queensland",
           "url": "https://scholar.google.com/citations?user=I6gqjg8AAAAJ",
-          "scholarId": "I6gqjg8AAAAJ"
+          "scholarId": "I6gqjg8AAAAJ",
+          "institutions": [
+            "University of Queensland"
+          ]
         },
         {
           "name": "Dr Ian M. McLeod",
           "affiliation": "James Cook University",
           "url": "https://scholar.google.com/citations?user=AOiKX2cAAAAJ",
-          "scholarId": "AOiKX2cAAAAJ"
+          "scholarId": "AOiKX2cAAAAJ",
+          "institutions": [
+            "James Cook University"
+          ]
         },
         {
           "name": "Dr. Alistair Cheal",
           "affiliation": "Reef Fish Ecologist, Australian Institute of Marine Science",
           "url": "https://scholar.google.com/citations?user=HiZ4jTIAAAAJ",
-          "scholarId": "HiZ4jTIAAAAJ"
+          "scholarId": "HiZ4jTIAAAAJ",
+          "institutions": [
+            "Australian Institute of Marine Science"
+          ]
         },
         {
           "name": "Dr. Amelia Wenger",
           "affiliation": "Wildlife Conservation Society; University of Queensland",
           "url": "https://scholar.google.com/citations?user=ZneF9GQAAAAJ",
-          "scholarId": "ZneF9GQAAAAJ"
+          "scholarId": "ZneF9GQAAAAJ",
+          "institutions": [
+            "University of Queensland"
+          ]
         },
         {
           "name": "Dr. Andrea Morash",
@@ -60,41 +84,62 @@
         },
         {
           "name": "Dr. Andy Hoey",
-          "affiliation": "James Cook University"
+          "affiliation": "James Cook University",
+          "institutions": [
+            "James Cook University"
+          ]
         },
         {
           "name": "Dr. Fatima Iftikar",
-          "affiliation": "University of Auckland"
+          "affiliation": "University of Auckland",
+          "institutions": [
+            "University of Auckland"
+          ]
         },
         {
           "name": "Dr. Katharina Fabricius",
           "affiliation": "Senior Principal Research Scientist, Australian Institute of Marine Science",
           "url": "https://scholar.google.com/citations?user=AqHxsRMAAAAJ",
-          "scholarId": "AqHxsRMAAAAJ"
+          "scholarId": "AqHxsRMAAAAJ",
+          "institutions": [
+            "Australian Institute of Marine Science"
+          ]
         },
         {
           "name": "Dr. Naomi Gardiner",
           "affiliation": "Marine Biology & Aquaculture, College of Science & Engineering, James Cook University",
           "url": "https://scholar.google.com/citations?user=IHS97ZUAAAAJ",
-          "scholarId": "IHS97ZUAAAAJ"
+          "scholarId": "IHS97ZUAAAAJ",
+          "institutions": [
+            "James Cook University"
+          ]
         },
         {
           "name": "Dr. Sue-Ann Watson",
           "affiliation": "Associate Professor, James Cook University and Senior Scientist & Curator Queensland Museum",
           "url": "https://scholar.google.com/citations?user=NOKsFI4AAAAJ",
-          "scholarId": "NOKsFI4AAAAJ"
+          "scholarId": "NOKsFI4AAAAJ",
+          "institutions": [
+            "James Cook University"
+          ]
         },
         {
           "name": "Dr. Tracy Ainsworth",
           "affiliation": "Associate Professor, Scientia Fellow, The University of New South Wales, Australia",
           "url": "https://scholar.google.com/citations?user=4TIgWEsAAAAJ",
-          "scholarId": "4TIgWEsAAAAJ"
+          "scholarId": "4TIgWEsAAAAJ",
+          "institutions": [
+            "University of New South Wales"
+          ]
         },
         {
           "name": "Geoffrey P Jones",
           "affiliation": "College of Science & Engineering, & Centre of Excellence for Coral Reef Stud, James Cook Univ",
           "url": "https://scholar.google.com/citations?user=k1KOA9YAAAAJ",
-          "scholarId": "k1KOA9YAAAAJ"
+          "scholarId": "k1KOA9YAAAAJ",
+          "institutions": [
+            "James Cook University"
+          ]
         },
         {
           "name": "Kevin Hultine",
@@ -106,17 +151,26 @@
           "name": "Mark Meekan",
           "affiliation": "Principal Research Scientist, Australian Institute of Marine Science ",
           "url": "https://scholar.google.com/citations?user=eTMPHXgAAAAJ",
-          "scholarId": "eTMPHXgAAAAJ"
+          "scholarId": "eTMPHXgAAAAJ",
+          "institutions": [
+            "Australian Institute of Marine Science"
+          ]
         },
         {
           "name": "Michelle Heupel",
           "affiliation": "University of Tasmania",
           "url": "https://scholar.google.com/citations?user=Myv0DeYAAAAJ",
-          "scholarId": "Myv0DeYAAAAJ"
+          "scholarId": "Myv0DeYAAAAJ",
+          "institutions": [
+            "University of Tasmania"
+          ]
         },
         {
           "name": "Ms. Yoland Bosiger",
-          "affiliation": "James Cook University / BBC Ocean"
+          "affiliation": "James Cook University / BBC Ocean",
+          "institutions": [
+            "James Cook University"
+          ]
         },
         {
           "name": "Nann Fangue",
@@ -127,45 +181,69 @@
         {
           "name": "Prof. Anthony Hickey",
           "affiliation": "University of Auckland",
-          "url": "https://unidirectory.auckland.ac.nz/profile/a-hickey"
+          "url": "https://unidirectory.auckland.ac.nz/profile/a-hickey",
+          "institutions": [
+            "University of Auckland"
+          ]
         },
         {
           "name": "Prof. Gillian Renshaw",
           "affiliation": "Griffith University",
-          "url": "https://www.griffith.edu.au/health/school-allied-health-sciences/staff/associate-professor-gillian-renshaw"
+          "url": "https://www.griffith.edu.au/health/school-allied-health-sciences/staff/associate-professor-gillian-renshaw",
+          "institutions": [
+            "Griffith University"
+          ]
         },
         {
           "name": "Prof. Mark McCormick",
           "affiliation": "James Cook University",
-          "url": "https://research.jcu.edu.au/portfolio/mark.mccormick/"
+          "url": "https://research.jcu.edu.au/portfolio/mark.mccormick/",
+          "institutions": [
+            "James Cook University"
+          ]
         },
         {
           "name": "Prof. Morgan Pratchett",
           "affiliation": "James Cook University",
-          "url": "https://research.jcu.edu.au/portfolio/morgan.pratchett/"
+          "url": "https://research.jcu.edu.au/portfolio/morgan.pratchett/",
+          "institutions": [
+            "James Cook University"
+          ]
         },
         {
           "name": "Prof. Philip Munday",
           "affiliation": "Professorial Research Fellow, James Cook University",
           "url": "https://scholar.google.com/citations?user=3dv-t-kAAAAJ",
-          "scholarId": "3dv-t-kAAAAJ"
+          "scholarId": "3dv-t-kAAAAJ",
+          "institutions": [
+            "James Cook University"
+          ]
         },
         {
           "name": "Prof. Serge Planes",
           "affiliation": "CRIOBE, Mo'orea, French Polynesia",
-          "url": "https://www.criobe.pf/"
+          "url": "https://www.criobe.pf/",
+          "institutions": [
+            "CRIOBE / Mo'orea"
+          ]
         },
         {
           "name": "Prof. Timothy Clark",
           "affiliation": "Professor, Deakin University, Geelong, Australia",
           "url": "https://scholar.google.com/citations?user=WLbkTNsAAAAJ",
-          "scholarId": "WLbkTNsAAAAJ"
+          "scholarId": "WLbkTNsAAAAJ",
+          "institutions": [
+            "Deakin University"
+          ]
         },
         {
           "name": "Tiffany Nay",
           "affiliation": "ARC CoE Coral Reef Studies, James Cook University",
           "url": "https://scholar.google.com/citations?user=o-jc0zYAAAAJ",
-          "scholarId": "o-jc0zYAAAAJ"
+          "scholarId": "o-jc0zYAAAAJ",
+          "institutions": [
+            "James Cook University"
+          ]
         },
         {
           "name": "Wayne Bennett",
@@ -181,18 +259,27 @@
       "people": [
         {
           "name": "Dr. Christine Couturier",
-          "affiliation": "University of Oslo, Norway"
+          "affiliation": "University of Oslo, Norway",
+          "institutions": [
+            "University of Oslo"
+          ]
         },
         {
           "name": "Dr. Gabrielle Miller",
           "affiliation": "James Cook University & University of Oldenburg, Germany",
-          "url": "https://scholar.google.com/citations?user=mvmRCecAAAAJ"
+          "url": "https://scholar.google.com/citations?user=mvmRCecAAAAJ",
+          "institutions": [
+            "James Cook University"
+          ]
         },
         {
           "name": "Dr. Johann Mourier",
           "affiliation": "Université de Montpellier, MARBEC",
           "url": "https://scholar.google.com/citations?user=0vsAZJIAAAAJ",
-          "scholarId": "0vsAZJIAAAAJ"
+          "scholarId": "0vsAZJIAAAAJ",
+          "institutions": [
+            "Université de Montpellier / MARBEC"
+          ]
         },
         {
           "name": "Dr. Michael Berenbrink",
@@ -202,7 +289,10 @@
           "name": "Dr. Rui Rosa",
           "affiliation": "Faculty of Sciences, University of Lisbon (FCUL)",
           "url": "https://scholar.google.com/citations?user=2HWZ6zEAAAAJ",
-          "scholarId": "2HWZ6zEAAAAJ"
+          "scholarId": "2HWZ6zEAAAAJ",
+          "institutions": [
+            "University of Lisbon (FCUL)"
+          ]
         },
         {
           "name": "Prof. Claudiu Supuran",
@@ -212,25 +302,37 @@
           "name": "Prof. David McKenzie",
           "affiliation": "CNRS Montpellier, UMR 9190 Marbec",
           "url": "https://scholar.google.com/citations?user=_HrIjR4AAAAJ",
-          "scholarId": "_HrIjR4AAAAJ"
+          "scholarId": "_HrIjR4AAAAJ",
+          "institutions": [
+            "Université de Montpellier / MARBEC"
+          ]
         },
         {
           "name": "Prof. Göran Nilsson",
           "affiliation": "Professor of Biology, Department of Biosciences, University of Oslo",
           "url": "https://scholar.google.com/citations?user=8MN1OdEAAAAJ",
-          "scholarId": "8MN1OdEAAAAJ"
+          "scholarId": "8MN1OdEAAAAJ",
+          "institutions": [
+            "University of Oslo"
+          ]
         },
         {
           "name": "Prof. John Steffensen",
           "affiliation": "Professor, Univer. of Copenhagen, Dept. of Biology, Marine Biology",
           "url": "https://scholar.google.com/citations?user=u5gepo8AAAAJ",
-          "scholarId": "u5gepo8AAAAJ"
+          "scholarId": "u5gepo8AAAAJ",
+          "institutions": [
+            "University of Copenhagen"
+          ]
         },
         {
           "name": "Prof. Shaun Killen",
           "affiliation": "Professor of Ecophysiology, SBOHVM, University of Glasgow",
           "url": "https://scholar.google.com/citations?user=gXBATE4AAAAJ",
-          "scholarId": "gXBATE4AAAAJ"
+          "scholarId": "gXBATE4AAAAJ",
+          "institutions": [
+            "University of Glasgow"
+          ]
         }
       ]
     },
@@ -242,19 +344,28 @@
           "name": "Andrew Esbaugh",
           "affiliation": "University of Texas at Austin, Marine Science Institute",
           "url": "https://scholar.google.com/citations?user=H73aVRAAAAAJ",
-          "scholarId": "H73aVRAAAAAJ"
+          "scholarId": "H73aVRAAAAAJ",
+          "institutions": [
+            "University of Texas at Austin"
+          ]
         },
         {
           "name": "Douglas Chivers",
           "affiliation": "Professor of Biology, University of Saskatchewan",
           "url": "https://scholar.google.com/citations?user=wvMZlxMAAAAJ",
-          "scholarId": "wvMZlxMAAAAJ"
+          "scholarId": "wvMZlxMAAAAJ",
+          "institutions": [
+            "University of Saskatchewan"
+          ]
         },
         {
           "name": "Dr. Danielle Dixson",
           "affiliation": "University of Delaware",
           "url": "https://scholar.google.com/citations?user=p9RD2kYAAAAJ",
-          "scholarId": "p9RD2kYAAAAJ"
+          "scholarId": "p9RD2kYAAAAJ",
+          "institutions": [
+            "University of Delaware"
+          ]
         },
         {
           "name": "Dr. Dominique Roche",
@@ -266,7 +377,10 @@
           "name": "Dr. Jacob Johansen",
           "affiliation": "Ass Research Professor, Hawaii Institute of Marine Biology, University of Hawaii Manoa",
           "url": "https://scholar.google.com/citations?user=BtTdd18AAAAJ",
-          "scholarId": "BtTdd18AAAAJ"
+          "scholarId": "BtTdd18AAAAJ",
+          "institutions": [
+            "Hawaii Institute of Marine Biology"
+          ]
         },
         {
           "name": "Dr. John Hyde",
@@ -274,13 +388,19 @@
         },
         {
           "name": "Dr. John Mandelman",
-          "affiliation": "New England Aquarium"
+          "affiliation": "New England Aquarium",
+          "institutions": [
+            "New England Aquarium"
+          ]
         },
         {
           "name": "Dr. Jonathan Stecyk",
           "affiliation": "Professor, University of Alaska Anchorage",
           "url": "https://scholar.google.com/citations?user=qdtQ5swAAAAJ",
-          "scholarId": "qdtQ5swAAAAJ"
+          "scholarId": "qdtQ5swAAAAJ",
+          "institutions": [
+            "University of Alaska Anchorage"
+          ]
         },
         {
           "name": "Dr. Jonathan Wilson",
@@ -298,37 +418,58 @@
           "name": "Dr. Sandra Binning",
           "affiliation": "Associate professor, University of Montreal, Canada",
           "url": "https://scholar.google.com/citations?user=SiXcv4kAAAAJ",
-          "scholarId": "SiXcv4kAAAAJ"
+          "scholarId": "SiXcv4kAAAAJ",
+          "institutions": [
+            "University of Montreal"
+          ]
         },
         {
           "name": "Patricia Schulte",
           "affiliation": "University of British Columbia",
           "url": "https://scholar.google.com/citations?user=FLlAjfcAAAAJ",
-          "scholarId": "FLlAjfcAAAAJ"
+          "scholarId": "FLlAjfcAAAAJ",
+          "institutions": [
+            "University of British Columbia"
+          ]
         },
         {
           "name": "Prof. Colin Brauner",
-          "affiliation": "University of British Columbia"
+          "affiliation": "University of British Columbia",
+          "institutions": [
+            "University of British Columbia"
+          ]
         },
         {
           "name": "Prof. David Randall",
-          "affiliation": "University of British Columbia; City University of Hong Kong"
+          "affiliation": "University of British Columbia; City University of Hong Kong",
+          "institutions": [
+            "University of British Columbia"
+          ]
         },
         {
           "name": "Prof. Maud Ferrari",
           "affiliation": "Professor, University of Saskatchewan",
           "url": "https://scholar.google.com/citations?user=ErD7jHAAAAAJ",
-          "scholarId": "ErD7jHAAAAAJ"
+          "scholarId": "ErD7jHAAAAAJ",
+          "institutions": [
+            "University of Saskatchewan"
+          ]
         },
         {
           "name": "Prof. Tony Farrell",
-          "affiliation": "University of British Columbia"
+          "affiliation": "University of British Columbia",
+          "institutions": [
+            "University of British Columbia"
+          ]
         },
         {
           "name": "Steven J. Cooke",
           "affiliation": "Canada Research Professor, Carleton University",
           "url": "https://scholar.google.com/citations?user=CAlipoMAAAAJ",
-          "scholarId": "CAlipoMAAAAJ"
+          "scholarId": "CAlipoMAAAAJ",
+          "institutions": [
+            "Carleton University"
+          ]
         }
       ]
     },
@@ -340,7 +481,10 @@
           "name": "Matthew Mitchell",
           "affiliation": "Postdoctoral Fellow, New York University Abu Dhabi",
           "url": "https://scholar.google.com/citations?user=wBajPoUAAAAJ",
-          "scholarId": "wBajPoUAAAAJ"
+          "scholarId": "wBajPoUAAAAJ",
+          "institutions": [
+            "New York University Abu Dhabi"
+          ]
         },
         {
           "name": "Prof. Shuhong Wang",
