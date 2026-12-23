@@ -5,16 +5,24 @@ import { SiBluesky, SiGooglescholar } from 'react-icons/si';
 import { MemberPortrait } from '@/components/MemberPortrait';
 import { ModalDialog } from '@/components/ui/ModalDialog';
 import { getBlueskyProfileUrl, toAbsoluteHttpUrl } from '@/lib/external-url';
+import { getMemberProfileLines } from '@/lib/team';
 import { type TeamMember } from '@/types/team';
 
 interface TeamMemberModalProps {
   member: TeamMember;
+  isPast?: boolean;
   isOpen: boolean;
   onClose: () => void;
 }
 
-export function TeamMemberModal({ member, isOpen, onClose }: TeamMemberModalProps) {
+export function TeamMemberModal({
+  member,
+  isPast = false,
+  isOpen,
+  onClose,
+}: TeamMemberModalProps) {
   const titleId = useId();
+  const { title, role, affiliations } = getMemberProfileLines(member, isPast);
 
   return (
     <ModalDialog
@@ -46,20 +54,17 @@ export function TeamMemberModal({ member, isOpen, onClose }: TeamMemberModalProp
           <h2 id={titleId} className="text-2xl font-bold text-gray-900 dark:text-white">
             {member.name}
           </h2>
-          {member.title &&
-            member.title.trim().toLowerCase() !== member.role.trim().toLowerCase() && (
-              <p className="mt-1 text-gray-700 dark:text-gray-300">{member.title}</p>
-            )}
-          <p className="mt-1 font-medium text-lagoon-600 dark:text-lagoon-400">{member.role}</p>
+          {title && <p className="mt-1 text-gray-700 dark:text-gray-300">{title}</p>}
+          <p className="mt-1 font-medium text-lagoon-600 dark:text-lagoon-400">{role}</p>
         </div>
 
         <div className="relative mt-6 h-40 w-40 overflow-hidden rounded-xl bg-gray-100 dark:bg-gray-900">
           <MemberPortrait member={member} sizes="160px" />
         </div>
 
-        {member.affiliations && member.affiliations.length > 0 && (
+        {affiliations.length > 0 && (
           <div className="mt-6 space-y-1 text-sm text-gray-600 dark:text-gray-400">
-            {member.affiliations.map((affiliation, index) => (
+            {affiliations.map((affiliation, index) => (
               <p key={index}>
                 {affiliation.role} at {affiliation.institution}
                 {affiliation.department && `, ${affiliation.department}`}

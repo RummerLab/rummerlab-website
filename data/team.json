@@ -683,6 +683,10 @@
     "email": "dennis.heinrich@my.jcu.edu.au",
     "startDate": null,
     "endDate": "2013",
+    "completed": {
+      "degree": "Honours",
+      "year": "2013"
+    },
     "description": "Dennis earned his Honours (1st class) at James Cook University under the supervision of Dr Jodie Rummer, Prof. Philip Munday, Prof. Colin Simpfendorfer, and Dr Michelle Heupel where he focused on understanding how near future ocean acidification conditions could affect a benthic coral reef associated shark, the epaulette shark. His research has been published in Conservation Physiology (\"A product of its environment: the epaulette shark (Hemiscyllium ocellatum) exhibits physiological tolerance to elevated environmental CO2\") and ICES Journal of Marine Science (\"Foraging behaviour of the epaulette shark (Hemiscyllium ocellatum) is not affected by elevated CO2\"). He started his PhD in March 2016 with Dr. Charlie Huveneers and the Southern Shark Ecology Group at Flinders University in Adelaide.",
     "image": "/images/team/dennis-heinrich.jpg",
     "alt": "Dennis Heinrich, Alumni",
@@ -987,6 +991,10 @@
     "email": "connor.gervais@my.jcu.edu.au",
     "startDate": null,
     "endDate": "2016",
+    "completed": {
+      "degree": "MSc",
+      "year": "2016"
+    },
     "description": "Originally from California, Connor earned his BSc in Marine Biology from the University of California, Santa Cruz. He earned his MSc (Distinction) at JCU with the RummerLab where he explored the impact of elevated temperatures on movement, behaviour, and growth in juvenile epaulette sharks (Hemiscyllium ocellatum). His research interests mainly relate to the impact climate change is having on marine organisms, especially elasmobranchs. He also has an ongoing collaboration with Dr Marianne Porter and her FAB Lab at Florida Atlantic University. His recent paper \"Developing in warm water: Irregular colouration and patterns of a neonate elasmobranch\" was published in Marine Biodiversity with Dr. Johann Mourier and Dr. Jodie Rummer.",
     "image": "/images/team/connor-gervais.png",
     "alt": "Connor Gervais, MSc Alumni",
@@ -1313,6 +1321,10 @@
     "email": "cdob0499@uni.sydney.edu.au",
     "startDate": "2023-01-30",
     "endDate": "2024-11-15",
+    "completed": {
+      "degree": "Master of Marine Biology",
+      "year": "2024"
+    },
     "description": "Carmen Dobszewicz is a former member of the RummerLab, having completed her Master of Marine Biology (MMB) degree in November of 2024. Her research project investigated the hypoxia tolerance of early juvenile epaulette sharks (Hemiscyllium ocellatum) under warming scenarios. This project incorporated techniques including respirometry and blood sampling to determine the physiological response to hypoxic and thermal stress in early ontogenies of this species and whether these tolerances compared to their adult counterparts. She also accompanied Dr. Rummer to Mo'orea, French Polynesia as a teaching assistant for the first Shark Conservation and Physiology field course run through PhysioShark, assisting with the conduction of field work at blacktip reef shark (Carcharhinus melanopterus) and sicklefin lemon shark (Negaprion acutidens) nurseries. Carmen is continuing the further her studies, incorporating physiology and social sciences, at the University of Sydney with the continued support of Dr. Jodie Rummer and her other supervisors at the University of Sydney including Dr. Michele Barnes and Dr. Christopher Pepin-Neff.",
     "image": "/images/team/carmen-dobszewicz.jpg",
     "alt": "Carmen Dobszewicz, Masters Student",

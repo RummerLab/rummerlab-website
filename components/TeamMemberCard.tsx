@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { MemberPortrait } from '@/components/MemberPortrait';
 import { MemberSocialLinks, TeamMemberModal } from '@/components/TeamMemberModal';
+import { getMemberProfileLines } from '@/lib/team';
 import { cn } from '@/lib/utils';
 import { type TeamMember } from '@/types/team';
 
@@ -12,6 +13,7 @@ interface TeamMemberCardProps {
   member: TeamMember;
   variant?: TeamMemberCardVariant;
   preload?: boolean;
+  isPast?: boolean;
 }
 
 const PORTRAIT_SIZES: Record<TeamMemberCardVariant, string> = {
@@ -24,13 +26,12 @@ export function TeamMemberCard({
   member,
   variant = 'default',
   preload = false,
+  isPast = false,
 }: TeamMemberCardProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const isCompact = variant === 'compact';
   const isFeatured = variant === 'featured';
-  const hasDistinctTitle =
-    Boolean(member.title) &&
-    member.title?.trim().toLowerCase() !== member.role.trim().toLowerCase();
+  const { title, role, affiliations } = getMemberProfileLines(member, isPast);
 
   const handleOpenModal = () => {
     setIsModalOpen(true);
@@ -91,12 +92,12 @@ export function TeamMemberCard({
               isFeatured ? 'mt-2 text-xl' : isCompact ? 'text-sm' : 'mt-1',
             )}
           >
-            {hasDistinctTitle && !isCompact ? `${member.title}, ${member.role}` : member.role}
+            {title && !isCompact ? `${title}, ${role}` : role}
           </p>
 
-          {!isCompact && member.affiliations && member.affiliations.length > 0 && (
+          {!isCompact && affiliations.length > 0 && (
             <ul className="mt-3 space-y-1 text-gray-600 dark:text-gray-400">
-              {member.affiliations.map((affiliation) => (
+              {affiliations.map((affiliation) => (
                 <li key={`${affiliation.institution}-${affiliation.role}`}>
                   {affiliation.role} at {affiliation.institution}
                   {affiliation.department && `, ${affiliation.department}`}
@@ -121,7 +122,12 @@ export function TeamMemberCard({
         </div>
       </article>
 
-      <TeamMemberModal member={member} isOpen={isModalOpen} onClose={handleCloseModal} />
+      <TeamMemberModal
+        member={member}
+        isPast={isPast}
+        isOpen={isModalOpen}
+        onClose={handleCloseModal}
+      />
     </>
   );
 }

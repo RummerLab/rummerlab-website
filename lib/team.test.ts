@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { partitionTeamMembers } from '@/lib/team';
+import { getMemberProfileLines, partitionTeamMembers } from '@/lib/team';
 import type { TeamMember } from '@/types/team';
 
 const makeMember = (
@@ -47,5 +47,73 @@ describe('partitionTeamMembers', () => {
     const snapshot = sampleMembers.map((m) => m.name);
     partitionTeamMembers(sampleMembers);
     expect(sampleMembers.map((m) => m.name)).toEqual(snapshot);
+  });
+});
+
+describe('getMemberProfileLines', () => {
+  const affiliation = (role: string) => ({
+    institution: 'James Cook University',
+    department: '',
+    role,
+    location: 'Australia',
+  });
+
+  it('keeps the title and role of someone who is still here', () => {
+    const member = makeMember({
+      name: 'Sam',
+      role: 'PhD Candidate',
+      title: 'Researcher',
+      completed: { degree: 'MSc', year: '2023' },
+    });
+
+    expect(getMemberProfileLines(member, false)).toMatchObject({
+      title: 'Researcher',
+      role: 'PhD Candidate',
+    });
+  });
+
+  it('drops a title that only repeats the role', () => {
+    const member = makeMember({ name: 'Sam', role: 'Volunteer' });
+    expect(getMemberProfileLines(member, false).title).toBeNull();
+  });
+
+  it.each([
+    ['PhD Candidate', 'Former PhD Candidate'],
+    ['Post-doc', 'Former Post-doc'],
+    ['Volunteer', 'Former Volunteer'],
+    ['Team Manager', 'Former Team Manager'],
+    ['Undergraduate Researcher & Volunteer', 'Former Undergraduate Researcher & Volunteer'],
+    ['Alumni', 'Former lab member'],
+  ])('labels a past %s as "%s"', (role, expected) => {
+    const member = makeMember({ name: 'Sam', role, title: 'Post-doctoral Researcher' });
+
+    expect(getMemberProfileLines(member, true)).toMatchObject({ title: null, role: expected });
+  });
+
+  it('shows what a past member completed, with or without a year', () => {
+    const withYear = makeMember({
+      name: 'Sam',
+      role: 'PhD Candidate',
+      completed: { degree: 'PhD', year: '2023' },
+    });
+    const withoutYear = makeMember({
+      name: 'Kim',
+      role: 'Alumni',
+      completed: { degree: 'MSc' },
+    });
+
+    expect(getMemberProfileLines(withYear, true).role).toBe('PhD, completed 2023');
+    expect(getMemberProfileLines(withoutYear, true).role).toBe('MSc, completed');
+  });
+
+  it('drops the affiliation line for the position a past member no longer holds', () => {
+    const member = makeMember({
+      name: 'Sam',
+      role: 'PhD Candidate',
+      affiliations: [affiliation('PhD Candidate'), affiliation('Researcher')],
+    });
+
+    expect(getMemberProfileLines(member, true).affiliations).toEqual([affiliation('Researcher')]);
+    expect(getMemberProfileLines(member, false).affiliations).toHaveLength(2);
   });
 });

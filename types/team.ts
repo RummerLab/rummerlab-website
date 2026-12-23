@@ -5,6 +5,11 @@ export interface TeamMember {
   email: string;
   startDate: string;
   endDate: string | null;
+  /** What a past member finished with the lab. Shown in place of their old role. */
+  completed?: {
+    degree: string;
+    year?: string;
+  };
   description: string;
   image: string;
   alt: string;
