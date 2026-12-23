@@ -79,12 +79,12 @@ Theme tokens and animation utilities live in `app/globals.css` (`@theme`, `@plug
 Shared layout primitives in `components/layout/`:
 
 - `PageShell` — page wrapper (`narrow`, `wide` variants)
-- `PageHeader` — left-aligned title, subtitle, and optional actions
+- `PageHeader` — left-aligned title and subtitle, with an optional logo, wide photo, and links or text under the subtitle (`children`)
 - `SectionHeading` — section title with optional supporting text
 - `PhotoFigure` — framed photo with caption; fills in the photographer credit from `app/gallery/galleryData.ts`
 - `ArticleCard` — blog/podcast listing rows
 - `PostArticle` — blog post and podcast episode pages
-- `ContentCard` — tinted panel for the few things that need one
+- `ContentCard` — bordered panel for the few things that need one
 - `ButtonLink` — button-styled links; use `buttonClasses()` for a real `<button>` or a download link
 - `ArrowLink` — inline text link with an arrow
 
