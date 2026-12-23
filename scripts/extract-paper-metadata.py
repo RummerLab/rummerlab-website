@@ -37,6 +37,15 @@ DOI_RE = re.compile(
 YEAR_RE = re.compile(r"\b((?:19|20)\d{2})\b")
 CROSSREF_MAILTO = "webmaster@rummerlab.com"
 USER_AGENT = f"RummerLabPaperCatalog/1.0 (mailto:{CROSSREF_MAILTO})"
+# Same rule as lib/paper-abstract.ts
+ABSTRACT_LABEL_RE = re.compile(
+    r"^(?:Abstract|ABSTRACT)(?:(?:[:.]\s*|\s+)(?=[A-Z0-9])|(?=[A-Z][a-z]|A\s))"
+)
+
+
+def clean_abstract(raw: str) -> str:
+    """Drop the "Abstract" heading Crossref often sends as part of the text."""
+    return ABSTRACT_LABEL_RE.sub("", raw.strip())
 
 
 def clean_doi(raw: str) -> str:
@@ -148,7 +157,7 @@ def crossref_lookup(doi: str) -> dict | None:
 
     abstract = msg.get("abstract")
     if isinstance(abstract, str):
-        abstract = re.sub(r"<[^>]+>", "", abstract).strip()
+        abstract = clean_abstract(re.sub(r"<[^>]+>", "", abstract))
         if not abstract:
             abstract = None
 
