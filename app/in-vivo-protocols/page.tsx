@@ -1,143 +1,70 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
-import { PageShell } from '@/components/layout/PageShell';
-import { PageHeader } from '@/components/layout/PageHeader';
-import { ContentCard } from '@/components/layout/ContentCard';
+import { TopicPage, TopicSection } from '@/components/research/TopicPage';
 
 export const metadata: Metadata = {
-    title: "In Vivo Research Protocols",
-    description: 'Advanced research protocols for studying marine organisms in their natural environment and laboratory settings.',
-}
+  title: 'In Vivo Research Protocols | RummerLab',
+  description:
+    'Advanced research protocols for studying marine organisms in their natural environment and laboratory settings.',
+  alternates: { canonical: '/in-vivo-protocols' },
+};
 
-export default function InVivoProtocols() {
-    return (
-        <PageShell>
-            <PageHeader
-                title="In Vivo Research Protocols"
-                subtitle="Advanced methodologies for studying marine organisms in their natural environment and controlled laboratory settings."
-            />
-
-            <div className="grid lg:grid-cols-3 gap-8">
-                {/* Main Content */}
-                <div className="lg:col-span-2 space-y-8">
-                    <ContentCard reveal>
-                        <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6">RESEARCH THEME - In Vivo Studies</h2>
-                        <div className="prose prose-lg max-w-none dark:prose-invert">
-                            <p className="text-gray-600 dark:text-gray-300">Our in vivo research protocols focus on understanding physiological responses of marine organisms in their natural environment. We employ cutting-edge techniques and technologies to study animal behavior, physiology, and adaptation mechanisms while minimizing environmental impact.</p>
-                            
-                            <div className="my-8 relative h-64 rounded-lg overflow-hidden">
-                                <Image
-                                    src="/images/gallery/dr-rummer-epaulette-shark-release-laine.jpg"
-                                    alt="Research protocols in action"
-                                    fill
-                                    className="object-cover"
-                                />
-                            </div>
-
-                            <h3 className="text-xl font-semibold text-gray-900 dark:text-gray-100 mt-8 mb-4">Research Methodologies</h3>
-                            <ul className="space-y-4">
-                                <li className="flex gap-2 text-gray-600 dark:text-gray-300">
-                                    <span className="text-blue-600 dark:text-blue-400">→</span>
-                                    Non-invasive physiological monitoring
-                                </li>
-                                <li className="flex gap-2 text-gray-600 dark:text-gray-300">
-                                    <span className="text-blue-600 dark:text-blue-400">→</span>
-                                    Environmental stress response studies
-                                </li>
-                                <li className="flex gap-2 text-gray-600 dark:text-gray-300">
-                                    <span className="text-blue-600 dark:text-blue-400">→</span>
-                                    Behavioral analysis in natural habitats
-                                </li>
-                            </ul>
-
-                            <div className="my-8 p-6 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
-                                <h3 className="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Protocol Development</h3>
-                                <p className="text-gray-600 dark:text-gray-300">We continuously develop and refine our research protocols to ensure the highest standards of scientific rigor while maintaining ethical considerations and animal welfare.</p>
-                            </div>
-                        </div>
-                    </ContentCard>
-
-                    <ContentCard reveal>
-                        <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6">Field Applications</h2>
-                        <div className="prose prose-lg max-w-none dark:prose-invert">
-                            <div className="my-8 relative h-64 rounded-lg overflow-hidden">
-                                <Image
-                                    src="/images/gallery/epaulette-shark-swimming-reef-flats-kristian-laine.jpg"
-                                    alt="Marine research in action"
-                                    fill
-                                    className="object-cover"
-                                />
-                            </div>
-                            <p className="text-gray-600 dark:text-gray-300">Our field protocols are designed to capture real-world data while minimizing disturbance to marine ecosystems. We utilize advanced telemetry and monitoring systems to track animal behavior and physiological responses in their natural habitat.</p>
-                        </div>
-                    </ContentCard>
-
-                    <ContentCard reveal>
-                        <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6">Pre-release Examination</h2>
-                        <div className="prose prose-lg max-w-none dark:prose-invert">
-                            <div className="my-8 relative h-64 rounded-lg overflow-hidden">
-                                <Image
-                                    src="/images/gallery/dr-rummer-epaulette-shark-pre-release-heron-island-laine.jpg"
-                                    alt="Pre-release examination"
-                                    fill
-                                    className="object-cover"
-                                />
-                            </div>
-                            <p className="text-gray-600 dark:text-gray-300">Our pre-release examination protocols are designed to ensure the health and well-being of marine organisms before their release back into the wild.</p>
-                        </div>
-                    </ContentCard>
-                </div>
-
-                {/* Sidebar */}
-                <div className="lg:col-span-1 space-y-8">
-                    <ContentCard reveal className="p-6">
-                        <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-4">Protocol Highlights</h3>
-                        <ul className="space-y-4">
-                            <li className="flex items-start gap-4">
-                                <div className="relative w-20 h-20 shrink-0">
-                                    <Image
-                                        src="/images/gallery/juvenile-epaulette-shark-feeding-session-gervais.jpg"
-                                        alt="Feeding protocols"
-                                        fill
-                                        className="object-cover rounded-lg"
-                                    />
-                                </div>
-                                <div>
-                                    <h4 className="font-semibold text-gray-900 dark:text-gray-100">Feeding Protocols</h4>
-                                    <p className="text-sm text-gray-600 dark:text-gray-300">Advanced techniques for studying marine life</p>
-                                </div>
-                            </li>
-                            <li className="flex items-start gap-4">
-                                <div className="relative w-20 h-20 shrink-0">
-                                    <Image
-                                        src="/images/gallery/epaulette-shark-eggs-early-stages-rummerlab.jpg"
-                                        alt="Early stage research"
-                                        fill
-                                        className="object-cover rounded-lg"
-                                    />
-                                </div>
-                                <div>
-                                    <h4 className="font-semibold text-gray-900 dark:text-gray-100">Early Stage Research</h4>
-                                    <p className="text-sm text-gray-600 dark:text-gray-300">Controlled environment research protocols</p>
-                                </div>
-                            </li>
-                        </ul>
-                    </ContentCard>
-
-                    <ContentCard reveal className="p-6">
-                        <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-4">Research Preparation</h3>
-                        <div className="relative h-40 mb-4 rounded-lg overflow-hidden">
-                            <Image
-                                src="/images/gallery/dr-rummer-diving-preparation-heron-island-gbr-grumpy-turtle.jpg"
-                                alt="Research preparation"
-                                fill
-                                className="object-cover"
-                            />
-                        </div>
-                        <p className="text-gray-600 dark:text-gray-300">Our protocols contribute to advancing marine science while ensuring sustainable and ethical research practices.</p>
-                    </ContentCard>
-                </div>
-            </div>
-        </PageShell>
-    );
+export default function InVivoProtocolsPage() {
+  return (
+    <TopicPage
+      topic="in-vivo-protocols"
+      title="In Vivo Research Protocols"
+      subtitle="Advanced methodologies for studying marine organisms in their natural environment and controlled laboratory settings."
+      photo={{ src: '/images/gallery/dr-rummer-wheeler-epaulette-shark-ultrasound-grumpy-turtle.jpg', alt: 'Two researchers performing an ultrasound on an epaulette shark', className: 'object-[50%_35%]' }}
+      highlightsTitle="Protocol Highlights"
+      highlights={[
+        {
+          title: 'Feeding Protocols',
+          text: 'Advanced techniques for studying marine life',
+          photo: { src: '/images/gallery/juvenile-epaulette-shark-feeding-session-gervais.jpg', alt: 'Juvenile epaulette shark during a feeding session' },
+        },
+        {
+          title: 'Early Stage Research',
+          text: 'Controlled environment research protocols',
+          photo: { src: '/images/gallery/epaulette-shark-eggs-early-stages-rummerlab.jpg', alt: 'Epaulette shark egg cases in a tray' },
+        },
+      ]}
+      impact={{
+          title: 'Research Preparation',
+          text: 'Our protocols contribute to advancing marine science while ensuring sustainable and ethical research practices.',
+          photo: { src: '/images/gallery/dr-rummer-diving-preparation-heron-island-gbr-grumpy-turtle.jpg', alt: 'Dr. Rummer preparing for a dive at Heron Island' },
+        }}
+    >
+      <TopicSection title="In Vivo Studies"
+        photo={{ src: '/images/gallery/dr-rummer-epaulette-shark-release-laine.jpg', alt: 'An epaulette shark being released in clear, shallow water' }}
+     >
+        <p>
+          Our in vivo research protocols focus on understanding physiological responses of marine organisms in their natural environment. We employ cutting-edge techniques and technologies to study animal behavior, physiology, and adaptation mechanisms while minimizing environmental impact.
+        </p>
+        <h3>Research Methodologies</h3>
+        <ul>
+          <li>Non-invasive physiological monitoring</li>
+          <li>Environmental stress response studies</li>
+          <li>Behavioral analysis in natural habitats</li>
+        </ul>
+        <h3>Protocol Development</h3>
+        <p>
+          We continuously develop and refine our research protocols to ensure the highest standards of scientific rigor while maintaining ethical considerations and animal welfare.
+        </p>
+      </TopicSection>
+      <TopicSection title="Field Applications"
+        photo={{ src: '/images/gallery/epaulette-shark-swimming-reef-flats-kristian-laine.jpg', alt: 'Epaulette shark moving across a reef flat' }}
+     >
+        <p>
+          Our field protocols are designed to capture real-world data while minimizing disturbance to marine ecosystems. We utilize advanced telemetry and monitoring systems to track animal behavior and physiological responses in their natural habitat.
+        </p>
+      </TopicSection>
+      <TopicSection title="Pre-release Examination"
+        photo={{ src: '/images/gallery/dr-rummer-epaulette-shark-pre-release-heron-island-laine.jpg', alt: 'Dr. Rummer checking an epaulette shark before release at Heron Island' }}
+     >
+        <p>
+          Our pre-release examination protocols are designed to ensure the health and well-being of marine organisms before their release back into the wild.
+        </p>
+      </TopicSection>
+    </TopicPage>
+  );
 }
