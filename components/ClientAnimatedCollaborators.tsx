@@ -16,7 +16,7 @@ interface Props {
 
 export function ClientAnimatedCollaborators({ people }: Props) {
   return (
-    <div className="flex flex-row items-center justify-center mb-10 w-full">
+    <div className="w-full">
       <AnimatedTooltip items={people} />
     </div>
   );

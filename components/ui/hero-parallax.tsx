@@ -1,261 +1,98 @@
-"use client";
+'use client';
 
-import React from "react";
-import Image from "next/image";
-import Link from "next/link";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { MotionConfig, motion, useScroll, useTransform, type MotionValue } from 'framer-motion';
+import { FiArrowRight } from 'react-icons/fi';
+import { cn } from '@/lib/utils';
 
-interface Product {
+/** How far each column drifts, in pixels, while the grid scrolls past. */
+const PARALLAX_TRAVEL = 40;
+
+export interface ParallaxProject {
   title: string;
   link: string;
   thumbnail: string;
+  alt: string;
+  credit: string;
+  /** Focal point, e.g. `object-[50%_30%]`. */
+  imageClassName?: string;
 }
 
-export const HeroParallax = ({
-  products,
-}: {
-  products: Product[];
-}) => {
-  const ref = React.useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start start", "end start"],
-  });
+interface HeroParallaxProps {
+  projects: ParallaxProject[];
+}
 
-  // Create parallax effects for each position
-  const y1 = useTransform(scrollYProgress, [0, 1], [0, 100]);
-  const y2 = useTransform(scrollYProgress, [0, 1], [0, -100]);
-  const y3 = useTransform(scrollYProgress, [0, 1], [0, 150]);
-  const y4 = useTransform(scrollYProgress, [0, 1], [0, -150]);
+interface ParallaxCardProps {
+  project: ParallaxProject;
+  y: MotionValue<string>;
+  className?: string;
+}
 
-  // Animation variants
-  const cardVariants = {
-    hidden: { opacity: 0, scale: 0.95 },
-    visible: { 
-      opacity: 1, 
-      scale: 1,
-      transition: { duration: 0.5 }
-    }
-  };
+const ParallaxCard = ({ project, y, className }: ParallaxCardProps) => (
+  // The offset is a CSS variable that only applies from md up, where there are two
+  // columns. In a single column, opposing offsets would push cards over each other.
+  // Reduced motion is handled in CSS too, so the server and browser markup match.
+  <motion.div
+    style={{ '--parallax-y': y } as never}
+    className={cn('motion-safe:md:translate-y-(--parallax-y)', className)}
+  >
+    <motion.div
+      initial={{ y: 32 }}
+      whileInView={{ y: 0 }}
+      viewport={{ once: true, margin: '-60px' }}
+      transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+    >
+      <Link
+        href={project.link}
+        className="group relative block aspect-4/5 overflow-hidden rounded-xl bg-gray-900 focus-visible:outline-2 focus-visible:outline-offset-4 sm:aspect-4/3"
+      >
+        <Image
+          src={project.thumbnail}
+          alt={project.alt}
+          fill
+          quality={85}
+          className={cn(
+            'object-cover transition-transform duration-1000 ease-out motion-safe:group-hover:scale-[1.03]',
+            project.imageClassName,
+          )}
+          sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw"
+        />
+        <div className="absolute inset-x-0 bottom-0 h-3/5 bg-linear-to-t from-gray-950/85 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-6 p-6 sm:p-8">
+          <h3 className="font-display text-2xl font-bold text-white lg:text-3xl">{project.title}</h3>
+          <FiArrowRight
+            className="mb-1 h-6 w-6 shrink-0 text-white transition-transform duration-300 ease-out motion-safe:group-hover:translate-x-1.5"
+            aria-hidden="true"
+          />
+        </div>
+      </Link>
+      <p className="mt-2.5 text-right text-sm text-gray-500 dark:text-gray-400">{project.credit}</p>
+    </motion.div>
+  </motion.div>
+);
+
+export const HeroParallax = ({ projects }: HeroParallaxProps) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
+
+  // Left column drifts down and right column drifts up, as before.
+  const leftY = useTransform(scrollYProgress, (progress) => `${(progress - 0.5) * 2 * PARALLAX_TRAVEL}px`);
+  const rightY = useTransform(scrollYProgress, (progress) => `${(0.5 - progress) * 2 * PARALLAX_TRAVEL}px`);
 
   return (
-    <div
-      ref={ref}
-      className="relative w-full"
-    >
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {/* Card 1 */}
-        <div className="mb-8 md:mb-0">
-          <motion.div
-            style={{ y: y1 }}
-            className="relative h-[400px] md:h-[500px] w-full"
-          >
-            <Link
-              href={products[0].link}
-              className="relative group h-full w-full block"
-            >
-              <motion.div 
-                className="relative h-full w-full overflow-hidden rounded-2xl shadow-xl"
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: "-100px" }}
-                variants={cardVariants}
-                transition={{ delay: 0 }}
-              >
-                <Image
-                  src={products[0].thumbnail}
-                  alt={products[0].title}
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-700"
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                />
-                <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/40 to-transparent group-hover:from-black/70 group-hover:via-black/30 transition-all duration-300" />
-                
-                <div className="absolute inset-0 flex flex-col items-center justify-end p-8">
-                  <div className="w-full">
-                    <motion.h3 
-                      className="text-white text-3xl md:text-4xl font-bold text-center px-4 drop-shadow-lg mb-3 tracking-tight"
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.7, delay: 0.3 }}
-                      viewport={{ once: true }}
-                    >
-                      {products[0].title}
-                    </motion.h3>
-                    
-                    <div className="h-1 w-16 bg-blue-500 mx-auto mb-4 transform scale-0 group-hover:scale-100 transition-transform duration-300 origin-center"></div>
-                    
-                    <div className="flex justify-center">
-                      <span className="px-6 py-2.5 bg-black/30 backdrop-blur-xs text-white text-sm rounded-full border border-white/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-4 group-hover:translate-y-0">
-                        Explore Project
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            </Link>
-          </motion.div>
-        </div>
-
-        {/* Card 2 */}
-        <div className="mb-8 md:mb-0">
-          <motion.div
-            style={{ y: y2 }}
-            className="relative h-[400px] md:h-[500px] w-full"
-          >
-            <Link
-              href={products[1].link}
-              className="relative group h-full w-full block"
-            >
-              <motion.div 
-                className="relative h-full w-full overflow-hidden rounded-2xl shadow-xl"
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: "-100px" }}
-                variants={cardVariants}
-                transition={{ delay: 0.15 }}
-              >
-                <Image
-                  src={products[1].thumbnail}
-                  alt={products[1].title}
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-700"
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                />
-                <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/40 to-transparent group-hover:from-black/70 group-hover:via-black/30 transition-all duration-300" />
-                
-                <div className="absolute inset-0 flex flex-col items-center justify-end p-8">
-                  <div className="w-full">
-                    <motion.h3 
-                      className="text-white text-3xl md:text-4xl font-bold text-center px-4 drop-shadow-lg mb-3 tracking-tight"
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.7, delay: 0.4 }}
-                      viewport={{ once: true }}
-                    >
-                      {products[1].title}
-                    </motion.h3>
-                    
-                    <div className="h-1 w-16 bg-blue-500 mx-auto mb-4 transform scale-0 group-hover:scale-100 transition-transform duration-300 origin-center"></div>
-                    
-                    <div className="flex justify-center">
-                      <span className="px-6 py-2.5 bg-black/30 backdrop-blur-xs text-white text-sm rounded-full border border-white/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-4 group-hover:translate-y-0">
-                        Explore Project
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            </Link>
-          </motion.div>
-        </div>
-
-        {/* Card 3 */}
-        <div className="mb-8 md:mb-0">
-          <motion.div
-            style={{ y: y3 }}
-            className="relative h-[400px] md:h-[500px] w-full"
-          >
-            <Link
-              href={products[2].link}
-              className="relative group h-full w-full block"
-            >
-              <motion.div 
-                className="relative h-full w-full overflow-hidden rounded-2xl shadow-xl"
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: "-100px" }}
-                variants={cardVariants}
-                transition={{ delay: 0.3 }}
-              >
-                <Image
-                  src={products[2].thumbnail}
-                  alt={products[2].title}
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-700"
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                />
-                <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/40 to-transparent group-hover:from-black/70 group-hover:via-black/30 transition-all duration-300" />
-                
-                <div className="absolute inset-0 flex flex-col items-center justify-end p-8">
-                  <div className="w-full">
-                    <motion.h3 
-                      className="text-white text-3xl md:text-4xl font-bold text-center px-4 drop-shadow-lg mb-3 tracking-tight"
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.7, delay: 0.5 }}
-                      viewport={{ once: true }}
-                    >
-                      {products[2].title}
-                    </motion.h3>
-                    
-                    <div className="h-1 w-16 bg-blue-500 mx-auto mb-4 transform scale-0 group-hover:scale-100 transition-transform duration-300 origin-center"></div>
-                    
-                    <div className="flex justify-center">
-                      <span className="px-6 py-2.5 bg-black/30 backdrop-blur-xs text-white text-sm rounded-full border border-white/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-4 group-hover:translate-y-0">
-                        Explore Project
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            </Link>
-          </motion.div>
-        </div>
-
-        {/* Card 4 */}
-        <div className="mb-8 md:mb-0">
-          <motion.div
-            style={{ y: y4 }}
-            className="relative h-[400px] md:h-[500px] w-full"
-          >
-            <Link
-              href={products[3].link}
-              className="relative group h-full w-full block"
-            >
-              <motion.div 
-                className="relative h-full w-full overflow-hidden rounded-2xl shadow-xl"
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: "-100px" }}
-                variants={cardVariants}
-                transition={{ delay: 0.45 }}
-              >
-                <Image
-                  src={products[3].thumbnail}
-                  alt={products[3].title}
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-700"
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                />
-                <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/40 to-transparent group-hover:from-black/70 group-hover:via-black/30 transition-all duration-300" />
-                
-                <div className="absolute inset-0 flex flex-col items-center justify-end p-8">
-                  <div className="w-full">
-                    <motion.h3 
-                      className="text-white text-3xl md:text-4xl font-bold text-center px-4 drop-shadow-lg mb-3 tracking-tight"
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.7, delay: 0.6 }}
-                      viewport={{ once: true }}
-                    >
-                      {products[3].title}
-                    </motion.h3>
-                    
-                    <div className="h-1 w-16 bg-blue-500 mx-auto mb-4 transform scale-0 group-hover:scale-100 transition-transform duration-300 origin-center"></div>
-                    
-                    <div className="flex justify-center">
-                      <span className="px-6 py-2.5 bg-black/30 backdrop-blur-xs text-white text-sm rounded-full border border-white/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-4 group-hover:translate-y-0">
-                        Explore Project
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            </Link>
-          </motion.div>
-        </div>
+    <MotionConfig reducedMotion="user">
+      <div ref={ref} className="grid gap-x-8 gap-y-10 md:grid-cols-2 md:gap-y-12 md:pt-10">
+        {projects.map((project, index) => (
+          <ParallaxCard
+            key={project.title}
+            project={project}
+            y={index % 2 === 0 ? leftY : rightY}
+            className={index % 2 === 1 ? 'md:mt-24' : index > 0 ? 'md:-mt-24' : undefined}
+          />
+        ))}
       </div>
-    </div>
+    </MotionConfig>
   );
-}; 
+};

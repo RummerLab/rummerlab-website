@@ -17,16 +17,16 @@ const ScrollDownArrow = () => {
   }, []);
 
   return (
-    <div className="absolute bottom-10 left-0 right-0 z-20 flex justify-center">
+    <div className="pointer-events-none absolute inset-x-0 bottom-3 z-20 hidden justify-center sm:flex">
       <button
         type="button"
-        className="motion-safe:animate-bounce rounded-full p-2 text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        className="pointer-events-auto motion-safe:animate-bounce rounded-full p-2 text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         onClick={handleClick}
         aria-label="Scroll to mission section"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
-          className="h-10 w-10"
+          className="h-8 w-8"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
