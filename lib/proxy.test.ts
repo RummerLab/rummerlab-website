@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { NextRequest } from 'next/server';
 import { proxy } from '@/proxy';
 
@@ -66,6 +66,45 @@ describe('proxy', () => {
     });
     const conditionalRes = proxy(conditionalReq);
     expect(conditionalRes.status).toBe(304);
+  });
+
+  describe('image ETags', () => {
+    afterEach(() => {
+      vi.unstubAllEnvs();
+    });
+
+    const url = `https://rummerlab.com/images/podcast/${'long-folder-name/'.repeat(5)}${'long-file-name-'.repeat(8)}.jpg`;
+    const getEtag = (address = url) => proxy(new NextRequest(address)).headers.get('ETag') ?? '';
+    const getStatus = (ifNoneMatch: string) =>
+      proxy(new NextRequest(url, { headers: { 'If-None-Match': ifNoneMatch } })).status;
+
+    it('stays short however long the path is, and differs between images', () => {
+      expect(getEtag()).toMatch(/^W\/"[\w-]{27}"$/);
+      expect(getEtag()).toBe(getEtag());
+      expect(getEtag()).not.toBe(getEtag(`${url}?v=2`));
+    });
+
+    it('changes with each Vercel deployment', () => {
+      vi.stubEnv('VERCEL_DEPLOYMENT_ID', 'dpl_first');
+      const first = getEtag();
+      vi.stubEnv('VERCEL_DEPLOYMENT_ID', 'dpl_second');
+      expect(getEtag()).not.toBe(first);
+      expect(getStatus(first)).toBe(200);
+    });
+
+    it('answers 304 for a matching tag in a list, with or without W/', () => {
+      const etag = getEtag();
+      expect(getStatus(`"other", ${etag}`)).toBe(304);
+      expect(getStatus(etag.slice(2))).toBe(304);
+    });
+
+    it('does not answer 304 for a different tag, a partial one or *', () => {
+      const etag = getEtag();
+      expect(getStatus('W/"other"')).toBe(200);
+      expect(getStatus(`W/"x${etag.slice(3)}`)).toBe(200);
+      expect(getStatus(`${etag.slice(0, -1)}x"`)).toBe(200);
+      expect(getStatus('*')).toBe(200);
+    });
   });
 
   it('preserves optimizer headers on valid /_next/image requests', () => {
