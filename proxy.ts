@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
@@ -52,9 +53,12 @@ const CORS_HEADERS_ALLOW_ALL: Record<string, string> = {
 const CACHE_CONTROL_API = 'public, max-age=86400, stale-while-revalidate=3600';
 
 function computeWeakEtag(pathname: string, search: string): string {
-  const value = pathname + search;
-  const encoded = btoa(encodeURIComponent(value));
-  return `W/"${encoded}"`;
+  // Keep it short: Next's image optimizer puts this ETag in its cache file name, which must stay
+  // under 255 characters. The deployment ID (Vercel) changes it when a photo is replaced under the
+  // same name; elsewhere it depends on the address alone.
+  const version = process.env.VERCEL_DEPLOYMENT_ID ?? '';
+  const hash = createHash('sha256').update(`${version}\n${pathname}${search}`).digest('base64url');
+  return `W/"${hash.slice(0, 27)}"`;
 }
 
 export function proxy(request: NextRequest) {
@@ -103,8 +107,13 @@ export function proxy(request: NextRequest) {
 
     // ETag and 304 for GET static images under /images/
     const etag = computeWeakEtag(pathname, search);
-    const ifNoneMatch = request.headers.get('If-None-Match');
-    const etagMatch = ifNoneMatch && (ifNoneMatch === etag || ifNoneMatch.includes(etag));
+    // If-None-Match may list several tags and compares them ignoring W/. `*` is left to the file
+    // server, which knows whether the file exists.
+    const opaqueTag = (tag: string) => tag.trim().replace(/^W\//, '');
+    const etagMatch = request.headers
+      .get('If-None-Match')
+      ?.split(',')
+      .some((tag) => opaqueTag(tag) === opaqueTag(etag));
     if (etagMatch) {
       return new NextResponse(null, {
         status: 304,
