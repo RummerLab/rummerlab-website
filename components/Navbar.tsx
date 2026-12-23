@@ -89,8 +89,8 @@ export default function Navbar() {
     }
   };
 
-  const handleMobileMenuKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.key === 'Escape') {
+  const handleNavKeyDown = (event: KeyboardEvent<HTMLElement>) => {
+    if (event.key === 'Escape' && isMenuOpen) {
       setIsMenuOpen(false);
       mobileToggleRef.current?.focus();
     }
@@ -113,7 +113,7 @@ export default function Navbar() {
         Skip to main content
       </a>
 
-      <nav ref={navRef} aria-label="Primary">
+      <nav ref={navRef} aria-label="Primary" onKeyDown={handleNavKeyDown}>
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex h-16 items-center justify-between gap-3">
             <div className="flex shrink-0 items-center">
@@ -204,7 +204,6 @@ export default function Navbar() {
           navItems={NAV_ITEMS}
           isMenuOpen={isMenuOpen}
           onLinkClick={handleLinkClick}
-          onKeyDown={handleMobileMenuKeyDown}
         />
       </nav>
     </header>

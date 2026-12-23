@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import type { KeyboardEvent } from 'react';
 import { isRouteActive, type NavItem } from './nav-config';
 import { SocialLinksGroup } from '../SocialLinksGroup';
 
@@ -8,7 +7,6 @@ interface MobileNavDrawerProps {
   navItems: NavItem[];
   isMenuOpen: boolean;
   onLinkClick: () => void;
-  onKeyDown: (event: KeyboardEvent<HTMLDivElement>) => void;
 }
 
 const MOBILE_LINK_BASE =
@@ -22,13 +20,11 @@ export function MobileNavDrawer({
   navItems,
   isMenuOpen,
   onLinkClick,
-  onKeyDown,
 }: MobileNavDrawerProps) {
   return (
     <div
       id="mobile-nav-menu"
       hidden={!isMenuOpen}
-      onKeyDown={onKeyDown}
       className={`${
         isMenuOpen ? 'block' : 'hidden'
       } max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-950 lg:hidden`}
