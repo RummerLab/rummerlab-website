@@ -39,12 +39,12 @@ CROSSREF_MAILTO = "webmaster@rummerlab.com"
 USER_AGENT = f"RummerLabPaperCatalog/1.0 (mailto:{CROSSREF_MAILTO})"
 # Same rule as lib/paper-abstract.ts
 ABSTRACT_LABEL_RE = re.compile(
-    r"^(?:Abstract|ABSTRACT)(?:(?:[:.]\s*|\s+)(?=[A-Z0-9])|(?=[A-Z][a-z]|A\s))"
+    r"^(?:Abstract|ABSTRACT|Summary|SUMMARY)(?:(?:[:.]\s*|\s+)(?=[A-Z0-9])|(?=[A-Z][a-z]|A\s))"
 )
 
 
 def clean_abstract(raw: str) -> str:
-    """Drop the "Abstract" heading Crossref often sends as part of the text."""
+    """Drop the "Abstract" or "Summary" heading Crossref often sends as part of the text."""
     return ABSTRACT_LABEL_RE.sub("", raw.strip())
 
 
