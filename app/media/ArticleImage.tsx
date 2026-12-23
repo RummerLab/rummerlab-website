@@ -3,78 +3,13 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import { ImageLightbox } from '@/components/ImageLightbox';
+import { isValidImageUrl } from '@/lib/article-image';
 
 interface ArticleImageProps {
   image: {
     url: string;
     alt: string;
   };
-}
-
-// Function to check if URL is a valid image
-function isValidImageUrl(url: string): boolean {
-  if (!url || typeof url !== 'string') {
-    return false;
-  }
-
-  // Check for tracking pixels and analytics
-  const trackingPatterns = [
-    /count\.gif$/,
-    /counter\.theconversation\.com/,
-    /pixel\.(wp\.com|gif|jpg|png)$/,
-    /tracking\.(gif|jpg|png)$/,
-    /beacon\./,
-    /analytics\./,
-    /1x1\.(gif|jpg|png)$/,
-    /pixel\.tracking\./,
-    /stats\.wp\.com/,
-    /placeholder\./,
-    /blank\./,
-    /transparent\./,
-    /facebook\.com\/tr\?/,
-    /doubleclick\./,
-    /googleusercontent\.com/,
-    /news\.google\.com/,
-    /google\.com/,
-  ];
-
-  // Check if it's a valid image URL
-  const imageExtensions = /\.(jpg|jpeg|png|gif|webp|svg)(\?.*)?$/i;
-  const hasValidExtension = imageExtensions.test(url);
-
-  // Allowlist hosts that often serve images without file extensions
-  const allowedHostsWithoutExtensions = [
-    'images.theconversation.com',
-    'media.guim.co.uk',
-    'imageio.forbes.com',
-    'live-production.wcms.abc-cdn.net.au',
-    'abc-cdn.net.au', // wildcard covered below
-    'googleusercontent.com',
-    'wp.com',
-    'wordpress.com',
-    'cloudfront.net',
-    'amazonaws.com',
-    'cosmosmagazine.com',
-    'forbesimg.com',
-    'oceanographicmagazine.com',
-  ];
-
-  // Check if it's not a tracking pixel
-  const isNotTracking = !trackingPatterns.some((pattern) => pattern.test(url));
-
-  // Additional check for Google News icons and other unwanted images
-  const unwantedPatterns = [/icon/, /logo/, /avatar/, /banner/, /button/, /ad/];
-  const isNotUnwanted = !unwantedPatterns.some((pattern) => pattern.test(url.toLowerCase()));
-
-  // Check if it's a valid URL
-  try {
-    const parsed = new URL(url);
-    const hostname = parsed.hostname.toLowerCase();
-    const isAllowedHost = allowedHostsWithoutExtensions.some((h) => hostname.endsWith(h));
-    return (hasValidExtension && isNotTracking && isNotUnwanted) || isAllowedHost;
-  } catch {
-    return false;
-  }
 }
 
 export function ArticleImage({ image }: ArticleImageProps) {
