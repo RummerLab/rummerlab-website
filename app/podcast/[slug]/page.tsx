@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getBlogPostBySlug, getAllBlogSlugs } from '@/lib/blog';
+import { podcastEpisodes } from '@/lib/post-source';
 import { PostArticle } from '@/components/layout/PostArticle';
 import { sanitizeSlugForUrl } from '@/lib/utils';
 
@@ -9,7 +9,7 @@ interface PodcastEpisodePageProps {
 }
 
 export async function generateStaticParams() {
-  const slugs = getAllBlogSlugs();
+  const slugs = podcastEpisodes.getAllSlugs();
   return slugs.map((slug) => ({
     slug,
   }));
@@ -19,7 +19,7 @@ export async function generateMetadata({
   params,
 }: PodcastEpisodePageProps): Promise<Metadata> {
   const { slug } = await params;
-  const post = getBlogPostBySlug(slug);
+  const post = podcastEpisodes.getBySlug(slug);
 
   if (!post) {
     return {
@@ -94,7 +94,7 @@ export async function generateMetadata({
 
 export default async function PodcastEpisodePage({ params }: PodcastEpisodePageProps) {
   const { slug } = await params;
-  const post = getBlogPostBySlug(slug);
+  const post = podcastEpisodes.getBySlug(slug);
 
   if (!post) {
     notFound();

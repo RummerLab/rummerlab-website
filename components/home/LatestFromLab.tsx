@@ -4,7 +4,7 @@ import { ArrowLink } from '@/components/layout/ArrowLink';
 import { SectionHeading } from '@/components/layout/SectionHeading';
 import { PaperList } from '@/components/publications/PaperList';
 import { getFeaturedMedia } from '@/data/media';
-import { getAllBlogPosts } from '@/lib/blog';
+import { podcastEpisodes } from '@/lib/post-source';
 import { toAbsoluteHttpUrl } from '@/lib/external-url';
 import { formatDate } from '@/lib/format-date';
 import { getFeaturedPapersPage } from '@/lib/papers';
@@ -17,7 +17,7 @@ const subheadingClass = 'font-display text-xl font-bold text-gray-900 dark:text-
 /** Newest papers, podcast episode and press, read from the same data as their own pages. */
 export function LatestFromLab() {
   const { papers, total } = getFeaturedPapersPage(4);
-  const [episode] = getAllBlogPosts();
+  const [episode] = podcastEpisodes.getAll();
   const media = getFeaturedMedia(3, 'rummerlab');
 
   return (

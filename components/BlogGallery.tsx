@@ -3,10 +3,10 @@
 import Image from 'next/image';
 import { ImageLightbox } from '@/components/ImageLightbox';
 import { useLightbox } from '@/hooks/use-lightbox';
-import type { BlogGalleryImage } from '@/lib/blog';
+import type { PostGalleryImage } from '@/lib/post-source';
 
 interface BlogGalleryProps {
-  images: BlogGalleryImage[];
+  images: PostGalleryImage[];
 }
 
 export default function BlogGallery({ images }: BlogGalleryProps) {
