@@ -22,75 +22,52 @@ const isNoRecord = async (response: Response): Promise<boolean> => {
   return ['not_found', 'author_not_allowed'].includes(body?.last_fetched_result ?? '');
 };
 
-/** Null when there is no record. Throws when the lookup failed. */
-const fetchJson = async (url: string): Promise<unknown | null> => {
-  const response = await fetch(url, {
-    next: { revalidate: PAPER_METRICS_REVALIDATE_SECONDS },
-    signal: AbortSignal.timeout(20_000),
-    headers: { Accept: 'application/json' },
-  });
-  if (response.ok) return response.json();
-  if (await isNoRecord(response)) return null;
-  throw new Error(`${url} returned ${response.status}`);
+type MetricSource = 'crossref' | 'altmetric' | 'gscholar';
+
+const lookupUrl: Record<MetricSource, (doi: string) => string> = {
+  crossref: (doi) => `https://api.crossref.org/works/${doi}`,
+  altmetric: (doi) => `${API_BASE}/altmetric/${doi}`,
+  gscholar: (doi) => `${API_BASE}/google-citations/${doi}`,
 };
 
-/** Carries the counts from the lookups that did work. */
-class PaperMetricsError extends Error {
-  constructor(
-    readonly partial: PaperMetrics,
-    cause: unknown,
-  ) {
-    super(`Could not fetch all metrics for ${partial.doi}`, { cause });
-  }
-}
-
-const parsePaperMetrics = (doi: string, bodies: [unknown, unknown, unknown]): PaperMetrics => {
-  const [crossrefBody, altmetricBody, gscholarBody] = bodies;
-
-  const crossref =
-    typeof (crossrefBody as { message?: { 'is-referenced-by-count'?: number } } | null)?.message?.[
+const readCount: Record<MetricSource, (body: unknown) => number> = {
+  crossref: (body) => {
+    const count = (body as { message?: { 'is-referenced-by-count'?: unknown } } | null)?.message?.[
       'is-referenced-by-count'
-    ] === 'number'
-      ? (crossrefBody as { message: { 'is-referenced-by-count': number } }).message[
-          'is-referenced-by-count'
-        ]
-      : 0;
-
-  const altmetricRaw = (altmetricBody as { score?: number } | null)?.score;
-  const altmetric = typeof altmetricRaw === 'number' ? Math.round(altmetricRaw) : 0;
-
-  const gscholarRaw = (gscholarBody as { citations?: number } | null)?.citations;
-  const gscholar = typeof gscholarRaw === 'number' ? gscholarRaw : 0;
-
-  return { doi, crossref, altmetric, gscholar };
+    ];
+    return typeof count === 'number' ? count : 0;
+  },
+  altmetric: (body) => {
+    const score = (body as { score?: unknown } | null)?.score;
+    return typeof score === 'number' ? Math.round(score) : 0;
+  },
+  gscholar: (body) => {
+    const citations = (body as { citations?: unknown } | null)?.citations;
+    return typeof citations === 'number' ? citations : 0;
+  },
 };
 
-const emptyMetrics = (doi: string): PaperMetrics => ({
-  doi,
-  crossref: 0,
-  altmetric: 0,
-  gscholar: 0,
-});
-
-// Throws if any lookup failed, so that unstable_cache never stores it as zero.
-const loadPaperMetrics = async (doi: string): Promise<PaperMetrics> => {
-  const encoded = encodeURIComponent(doi);
-
-  const results = await Promise.allSettled([
-    fetchJson(`https://api.crossref.org/works/${encoded}`),
-    fetchJson(`${API_BASE}/altmetric/${encoded}`),
-    fetchJson(`${API_BASE}/google-citations/${encoded}`),
-  ]);
-
-  const [crossref, altmetric, gscholar] = results.map((result) =>
-    result.status === 'fulfilled' ? result.value : null,
-  );
-  const metrics = parsePaperMetrics(doi, [crossref, altmetric, gscholar]);
-
-  const failure = results.find((result) => result.status === 'rejected');
-  if (failure) throw new PaperMetricsError(metrics, failure.reason);
-
-  return metrics;
+/**
+ * One count, zero when the service has no record. A failed lookup throws, so
+ * unstable_cache never stores it and keeps any earlier count. Each source has
+ * its own entry, so one that is down does not take the others with it.
+ */
+const lookUpCount = async (source: MetricSource, doi: string): Promise<number> => {
+  const url = lookupUrl[source](encodeURIComponent(doi));
+  return unstable_cache(
+    async () => {
+      const response = await fetch(url, {
+        next: { revalidate: PAPER_METRICS_REVALIDATE_SECONDS },
+        signal: AbortSignal.timeout(20_000),
+        headers: { Accept: 'application/json' },
+      });
+      if (response.ok) return readCount[source](await response.json());
+      if (await isNoRecord(response)) return 0;
+      throw new Error(`${url} returned ${response.status}`);
+    },
+    ['paper-metric', source, doi],
+    { revalidate: PAPER_METRICS_REVALIDATE_SECONDS },
+  )();
 };
 
 /** `failed` means some counts are missing and the answer should not be kept for long. */
@@ -98,22 +75,23 @@ export const getPaperMetricsResult = async (
   doi: string,
 ): Promise<{ metrics: PaperMetrics; failed: boolean }> => {
   const trimmed = doi.trim();
+  const metrics: PaperMetrics = { doi: trimmed, crossref: 0, altmetric: 0, gscholar: 0 };
   if (!trimmed) {
-    return { metrics: emptyMetrics(''), failed: false };
+    return { metrics, failed: false };
   }
 
-  try {
-    const metrics = await unstable_cache(
-      () => loadPaperMetrics(trimmed),
-      ['paper-metrics', trimmed],
-      { revalidate: PAPER_METRICS_REVALIDATE_SECONDS },
-    )();
-    return { metrics, failed: false };
-  } catch (error) {
-    console.error('Error fetching paper metrics:', error);
-    const metrics = error instanceof PaperMetricsError ? error.partial : emptyMetrics(trimmed);
-    return { metrics, failed: true };
-  }
+  let failed = false;
+  await Promise.all(
+    (['crossref', 'altmetric', 'gscholar'] as const).map(async (source) => {
+      try {
+        metrics[source] = await lookUpCount(source, trimmed);
+      } catch (error) {
+        console.error('Error fetching paper metrics:', error);
+        failed = true;
+      }
+    }),
+  );
+  return { metrics, failed };
 };
 
 // Reading this lowers the revalidate time of the page that renders it.

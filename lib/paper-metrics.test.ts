@@ -8,7 +8,7 @@ vi.mock('next/cache', () => ({
       ? retryMock
       : async () => {
           const value = await load();
-          storeMock(value); // Only reached when the lookup did not throw.
+          storeMock(keys[1], value); // Only reached when the lookup did not throw.
           return value;
         },
 }));
@@ -42,7 +42,7 @@ describe('paper metrics', () => {
       metrics: { doi: '10.1/a', crossref: 7, altmetric: 0, gscholar: 0 },
       failed: true,
     });
-    expect(storeMock).not.toHaveBeenCalled();
+    expect(storeMock.mock.calls).toEqual([['crossref', 7]]);
     await getPaperMetrics('10.1/a');
     expect(retryMock).toHaveBeenCalledOnce();
   });
@@ -54,7 +54,8 @@ describe('paper metrics', () => {
   ])('stores %s as having no record', async (_label, reply) => {
     stubLabApi(reply);
     await expect(getPaperMetricsResult('10.1/a')).resolves.toMatchObject({ failed: false });
-    expect(storeMock).toHaveBeenCalledOnce();
+    expect(storeMock).toHaveBeenCalledTimes(3);
+    expect(storeMock).toHaveBeenCalledWith('altmetric', 0);
     expect(retryMock).not.toHaveBeenCalled();
   });
 
