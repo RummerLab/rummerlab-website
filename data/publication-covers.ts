@@ -5,13 +5,20 @@ export interface PublicationCover {
   description: string;
   year: number;
   url: string;
+  /** Public page showing that this paper was on the issue's cover. */
+  coverSource?: string;
   /** Optional local cover image under /public. */
   image?: string;
 }
 
+/** The page may only call an entry a cover if this is true. */
+export const isJournalCover = ({ coverSource, image }: PublicationCover): boolean =>
+  Boolean(coverSource || image);
+
 /**
- * Featured journal covers. Add `image` paths under public/images/covers/
- * when cover artwork is available for display.
+ * Featured papers. Set `coverSource` once a public page shows the paper was on
+ * the issue's cover, or `image` (under public/images/covers/) once the lab
+ * supplies cover artwork it may publish. Appearing in an issue is not enough.
  */
 export const publicationCovers: PublicationCover[] = [
   {
@@ -40,7 +47,7 @@ export const publicationCovers: PublicationCover[] = [
   },
   {
     journal: 'Global Change Biology',
-    issue: 'Vol 20, Issue 7',
+    issue: 'Vol 20, Issue 4',
     description:
       'Life on the edge: thermal optima for aerobic scope of equatorial reef fishes are close to current day temperatures',
     year: 2014,
