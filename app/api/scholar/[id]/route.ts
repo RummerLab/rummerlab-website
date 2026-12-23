@@ -1,5 +1,11 @@
 import { NextResponse } from 'next/server';
-import { getAllowedScholarIds, getScholarById, isAllowedScholarId } from '@/lib/scholarly';
+import { scholarCacheHeaders } from '@/lib/api-cache';
+import {
+  getAllowedScholarIds,
+  getScholarById,
+  isAllowedScholarId,
+  isEmptyScholar,
+} from '@/lib/scholarly';
 
 export async function GET(request: Request, props: { params: Promise<{ id: string }> }) {
   const params = await props.params;
@@ -14,7 +20,8 @@ export async function GET(request: Request, props: { params: Promise<{ id: strin
         {
           status: 400,
           headers: {
-            'Content-Type': 'application/json'
+            'Content-Type': 'application/json',
+            ...scholarCacheHeaders(false)
           }
         }
       );
@@ -27,7 +34,8 @@ export async function GET(request: Request, props: { params: Promise<{ id: strin
       {
         status: 200,
         headers: {
-          'Content-Type': 'application/json'
+          'Content-Type': 'application/json',
+          ...scholarCacheHeaders(!isEmptyScholar(scholar))
         }
       }
     );
@@ -38,7 +46,8 @@ export async function GET(request: Request, props: { params: Promise<{ id: strin
       {
         status: 500,
         headers: {
-          'Content-Type': 'application/json'
+          'Content-Type': 'application/json',
+          ...scholarCacheHeaders(false)
         }
       }
     );

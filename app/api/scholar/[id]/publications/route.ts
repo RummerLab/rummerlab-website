@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { scholarCacheHeaders } from '@/lib/api-cache';
 import { getAllowedScholarIds, getPublicationsPage, isAllowedScholarId } from "@/lib/scholarly";
 
 export async function GET(req: NextRequest, props: { params: Promise<{ id: string }> }) {
@@ -9,7 +10,10 @@ export async function GET(req: NextRequest, props: { params: Promise<{ id: strin
     const allowedIds = await getAllowedScholarIds();
 
     if (!isAllowedScholarId(id, allowedIds)) {
-      return NextResponse.json({ message: "Invalid scholar id" }, { status: 400 });
+      return NextResponse.json({ message: "Invalid scholar id" }, {
+        status: 400,
+        headers: scholarCacheHeaders(false),
+      });
     }
 
     const limitParam = req.nextUrl.searchParams.get("limit");
@@ -23,10 +27,15 @@ export async function GET(req: NextRequest, props: { params: Promise<{ id: strin
       offset: Number.isFinite(offset) ? offset : 0,
     });
 
-    return NextResponse.json(page);
+    return NextResponse.json(page, {
+      headers: scholarCacheHeaders(page.publications.length > 0),
+    });
   } catch (error) {
     console.error(error);
-    return NextResponse.json({ message: "Error fetching data" }, { status: 500 });
+    return NextResponse.json(
+      { message: "Error fetching data" },
+      { status: 500, headers: scholarCacheHeaders(false) },
+    );
   }
 }
 

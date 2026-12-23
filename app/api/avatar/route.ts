@@ -4,6 +4,7 @@ import {
   isAllowedAvatarImageUrl,
   validateScholarId,
 } from '@/lib/avatar-utils';
+import { scholarCacheHeaders } from '@/lib/api-cache';
 import { DEFAULT_SCHOLAR_ID, fetchCoAuthors, fetchScholarProfile } from '@/lib/scholarly';
 
 interface AvatarAPIResponse {
@@ -13,9 +14,6 @@ interface AvatarAPIResponse {
 }
 
 const UPSTREAM_TIMEOUT_MS = 8_000;
-const AVATAR_CACHE_HEADER = 'public, max-age=86400';
-// For a stand-in image served because the Scholar service failed.
-const AVATAR_RETRY_CACHE_HEADER = 'public, max-age=300';
 
 async function fetchValidatedImage(url: string): Promise<Response | null> {
   const safeUrl = isAllowedAvatarImageUrl(url);
@@ -120,14 +118,20 @@ export async function GET(request: NextRequest) {
     const scholarId = searchParams.get('scholarId');
 
     if (!name || !name.trim()) {
-      return new NextResponse('Name is required', { status: 400 });
+      return new NextResponse('Name is required', {
+        status: 400,
+        headers: scholarCacheHeaders(false),
+      });
     }
 
     const validatedScholarId = validateScholarId(scholarId);
     const scholarAvatar = await tryGetScholarAvatar(validatedScholarId, name);
     const imageResponse = scholarAvatar.image ?? (await getFallbackImage(email, name));
     if (!imageResponse || !imageResponse.body) {
-      return new NextResponse('Avatar unavailable', { status: 502 });
+      return new NextResponse('Avatar unavailable', {
+        status: 502,
+        headers: scholarCacheHeaders(false),
+      });
     }
 
     const headers = new Headers();
@@ -135,10 +139,8 @@ export async function GET(request: NextRequest) {
     if (contentType) {
       headers.set('Content-Type', contentType);
     }
-    headers.set(
-      'Cache-Control',
-      scholarAvatar.failed ? AVATAR_RETRY_CACHE_HEADER : AVATAR_CACHE_HEADER,
-    );
+    // A stand-in served because the Scholar service failed is only kept briefly.
+    headers.set('Cache-Control', scholarCacheHeaders(!scholarAvatar.failed)['Cache-Control']);
     headers.set('X-Content-Type-Options', 'nosniff');
 
     return new NextResponse(imageResponse.body, {
@@ -147,6 +149,9 @@ export async function GET(request: NextRequest) {
     });
   } catch (error) {
     console.error('Error serving avatar:', error);
-    return new NextResponse('Internal Server Error', { status: 500 });
+    return new NextResponse('Internal Server Error', {
+      status: 500,
+      headers: scholarCacheHeaders(false),
+    });
   }
 }

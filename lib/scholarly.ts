@@ -134,6 +134,9 @@ export async function fetchCoAuthors(id: string): Promise<CoAuthor[]> {
   return coauthors;
 }
 
+/** True when the Scholar service gave nothing and the empty stand-in was returned. */
+export const isEmptyScholar = (scholar: Partial<Author>): boolean => scholar === EMPTY_SCHOLAR;
+
 /** New split endpoint: profile only (no publications, no media). Empty on failure. */
 export async function getScholarProfileById(id: string): Promise<Partial<Author>> {
   try {
