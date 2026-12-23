@@ -10,19 +10,19 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <PageShell narrow>
+    <PageShell>
       <PageHeader
         title="Page Not Found"
         subtitle="The page you're looking for may have moved or no longer exists."
       />
 
-      <div className="mx-auto flex max-w-xl flex-col items-center gap-6 text-center">
-        <p className="text-gray-600 dark:text-gray-300">
+      <div className="max-w-2xl space-y-8">
+        <p className="text-lg text-muted">
           Explore our latest marine biology research, scientific publications, or meet the
           RummerLab team at James Cook University.
         </p>
 
-        <div className="flex flex-wrap justify-center gap-3">
+        <div className="flex flex-wrap gap-3">
           <ButtonLink href="/" variant="primary">
             Return Home
           </ButtonLink>

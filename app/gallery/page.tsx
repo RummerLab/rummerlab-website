@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import GalleryItem from './GalleryItem';
+import { SectionHeading } from '@/components/layout/SectionHeading';
+import { GalleryGrid } from './GalleryGrid';
 import { gallerySections } from './galleryData';
 import { PageShell } from '@/components/layout/PageShell';
 import { PageHeader } from '@/components/layout/PageHeader';
@@ -8,36 +9,21 @@ export const metadata: Metadata = {
   title: 'Gallery | RummerLab',
   description:
     'Photo gallery showcasing marine research, conservation efforts, and life in the RummerLab.',
+  alternates: { canonical: '/gallery' },
 };
 
 export default function GalleryPage() {
   return (
-    <PageShell wide>
-      <PageHeader
-        title="Photo Gallery"
-        subtitle="Exploring marine life through our lens"
-      />
+    <PageShell>
+      <PageHeader title="Photo Gallery" subtitle="Exploring marine life through our lens" />
 
-      <div className="space-y-16">
+      <div className="space-y-28">
         {gallerySections.map((section, sectionIndex) => (
-          <section
-            key={`section-${sectionIndex}`}
-            className="view-reveal space-y-8"
-            style={{ animationDelay: `${sectionIndex * 100}ms` }}
-          >
-            <div className="mx-auto max-w-3xl text-center">
-              <h2 className="mb-2 text-3xl font-bold text-gray-900 dark:text-gray-100">
-                {section.title}
-              </h2>
-              <div className="mx-auto mb-4 h-1 w-20 rounded-full bg-blue-500" />
-              <p className="text-muted">{section.description}</p>
-            </div>
-
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:gap-8 lg:grid-cols-3 xl:grid-cols-4">
-              {section.images.map((image) => (
-                <GalleryItem key={`gallery-item-${image.src}`} image={image} />
-              ))}
-            </div>
+          <section key={section.title}>
+            <SectionHeading title={section.title}>
+              <p>{section.description}</p>
+            </SectionHeading>
+            <GalleryGrid images={section.images} preloadLead={sectionIndex === 0} />
           </section>
         ))}
       </div>

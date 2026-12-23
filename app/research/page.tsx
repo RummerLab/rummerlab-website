@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
-import React from 'react';
-import Image from 'next/image';
-import { PaperCitation } from '@/components/PaperCitation';
-import { getFeaturedPapers } from '@/lib/papers';
-import { PageShell } from '@/components/layout/PageShell';
-import { PageHeader } from '@/components/layout/PageHeader';
-import { ContentCard } from '@/components/layout/ContentCard';
+import { ArrowLink } from '@/components/layout/ArrowLink';
 import { ButtonLink } from '@/components/layout/ButtonLink';
+import { PageHeader } from '@/components/layout/PageHeader';
+import { PageShell } from '@/components/layout/PageShell';
+import { PhotoFigure } from '@/components/layout/PhotoFigure';
+import { PaperList } from '@/components/publications/PaperList';
+import { RESEARCH_TOPICS } from '@/data/research-themes';
+import { getFeaturedPapers } from '@/lib/papers';
+import { cn } from '@/lib/utils';
 
 export const metadata: Metadata = {
   title: 'Research | RummerLab',
@@ -15,156 +16,157 @@ export const metadata: Metadata = {
   alternates: { canonical: '/research' },
 };
 
-const researchAreas = [
+const RESEARCH_AREAS = [
   {
-    title: "Marine Conservation Physiology",
-    description: "Understanding how marine organisms function in their environment and respond to environmental change.",
-    image: "/images/gallery/healthy-reef-great-barrier-reef-rummer.jpg",
-    alt: "Healthy coral reef ecosystem on the Great Barrier Reef",
+    title: 'Marine Conservation Physiology',
+    description: 'Understanding how marine organisms function in their environment and respond to environmental change.',
+    image: '/images/gallery/healthy-reef-great-barrier-reef-rummer.jpg',
+    alt: 'Healthy coral reef ecosystem on the Great Barrier Reef',
     projects: [
-      "Physiological responses to climate change",
-      "Adaptation mechanisms in marine species",
-      "Conservation strategies for threatened species"
+      'Physiological responses to climate change',
+      'Adaptation mechanisms in marine species',
+      'Conservation strategies for threatened species'
     ]
   },
   {
-    title: "Shark Research",
-    description: "Investigating shark nursery habitats and the impact of environmental changes on shark populations.",
-    image: "/images/gallery/blacktip-reef-shark-nursery-habitat-french-polynesia-huertas.jpg",
-    alt: "Blacktip reef shark in its nursery habitat in French Polynesia",
+    title: 'Shark Research',
+    description: 'Investigating shark nursery habitats and the impact of environmental changes on shark populations.',
+    image: '/images/gallery/blacktip-reef-shark-nursery-habitat-french-polynesia-huertas.jpg',
+    alt: 'Shallow coral reef below green mountains, shark nursery habitat in French Polynesia',
     projects: [
-      "Shark nursery habitat mapping",
-      "Environmental impacts on shark development",
-      "Conservation of shark populations"
+      'Shark nursery habitat mapping',
+      'Environmental impacts on shark development',
+      'Conservation of shark populations'
     ]
   },
   {
-    title: "Coral Reef Ecosystems",
-    description: "Studying the complex interactions between reef fish and their changing environment.",
-    image: "/images/gallery/outer-great-barrier-reef-healthy-corals-rummer.jpg",
-    alt: "Pristine coral formations on the outer Great Barrier Reef",
+    title: 'Coral Reef Ecosystems',
+    description: 'Studying the complex interactions between reef fish and their changing environment.',
+    image: '/images/gallery/outer-great-barrier-reef-healthy-corals-rummer.jpg',
+    alt: 'Pristine coral formations on the outer Great Barrier Reef',
     projects: [
-      "Reef fish physiology",
-      "Climate change impacts on reef ecosystems",
-      "Coral reef conservation"
+      'Reef fish physiology',
+      'Climate change impacts on reef ecosystems',
+      'Coral reef conservation'
     ]
   }
 ];
 
+const AIMS = [
+  'Inform marine conservation policies',
+  'Develop strategies for protecting vulnerable species',
+  'Advance our understanding of marine ecosystem responses to climate change',
+  'Train the next generation of marine scientists',
+];
+
+const PARTNERS = [
+  { title: 'Academic Partners', text: 'Leading universities and research institutions' },
+  {
+    title: 'Conservation Organizations',
+    text: 'Environmental and marine conservation groups',
+  },
+  {
+    title: 'Government Agencies',
+    text: 'Environmental protection and marine resource management',
+  },
+];
+
+const headingClass = 'text-3xl font-bold text-gray-900 dark:text-white';
+
 export default function ResearchPage() {
   const featuredPublications = getFeaturedPapers(4);
+
   return (
     <PageShell>
       <PageHeader
         title="Our Research"
         subtitle="The RummerLab focuses on understanding marine ecosystems and their response to environmental changes, with particular emphasis on fish physiology and conservation."
-      />
+      >
+        <nav aria-label="Research areas" className="pt-3">
+          <ul className="flex flex-wrap gap-x-7 gap-y-3">
+            {RESEARCH_TOPICS.map((topic) => (
+              <li key={topic.href}>
+                <ArrowLink href={topic.href}>{topic.title}</ArrowLink>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </PageHeader>
 
-      <div className="space-y-12">
-        {researchAreas.map((area, index) => (
-          <ContentCard key={index} reveal className="overflow-hidden p-0" style={{ animationDelay: `${index * 100}ms` }}>
-            <div className="grid md:grid-cols-2 gap-8">
-              <div className="relative h-64 md:h-auto">
-                <Image
-                  src={area.image}
-                  alt={area.alt}
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                />
-              </div>
-              <div className="p-8">
-                <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-4">{area.title}</h2>
-                <p className="text-gray-600 dark:text-gray-300 mb-6">{area.description}</p>
-                <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-3">Current Projects:</h3>
-                <ul className="list-disc pl-5 space-y-2">
-                  {area.projects.map((project, projectIndex) => (
-                    <li key={projectIndex} className="text-gray-600 dark:text-gray-300">{project}</li>
-                  ))}
-                </ul>
-              </div>
+      <div className="space-y-20 lg:space-y-28">
+        {RESEARCH_AREAS.map((area, index) => (
+          <section
+            key={area.title}
+            className="grid items-center gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]"
+          >
+            <PhotoFigure
+              src={area.image}
+              alt={area.alt}
+              preload={index === 0}
+              sizes="(min-width: 1280px) 680px, (min-width: 1024px) 55vw, 100vw"
+              className={cn(index % 2 === 1 && 'lg:order-last')}
+            />
+            <div>
+              <h2 className={headingClass}>{area.title}</h2>
+              <p className="mt-4 text-lg text-muted">{area.description}</p>
+              <h3 className="mt-8 font-semibold text-gray-900 dark:text-white">Current Projects</h3>
+              <ul className="mt-2 divide-y divide-gray-200 dark:divide-gray-800">
+                {area.projects.map((project) => (
+                  <li key={project} className="py-3 text-muted">
+                    {project}
+                  </li>
+                ))}
+              </ul>
             </div>
-          </ContentCard>
+          </section>
         ))}
       </div>
 
       {featuredPublications.length > 0 && (
-        <ContentCard reveal className="mt-12">
-          <h2 className="mb-2 text-3xl font-bold text-gray-900 dark:text-gray-100">Featured Publications</h2>
-          <div className="mx-auto mb-8 h-1 w-20 rounded-full bg-blue-500" />
-          <div className="grid gap-8 md:grid-cols-2">
-            {featuredPublications.map((pub) => (
-              <div
-                key={pub.filename}
-                className="rounded-xl border border-gray-200/60 bg-gray-50/50 p-6 dark:border-gray-800/60 dark:bg-gray-800/50"
-              >
-                {pub.title ? (
-                  <PaperCitation
-                    paper={pub}
-                    headingLevel="h3"
-                    linkClassName="font-semibold text-lg text-gray-900 dark:text-gray-100 mb-2"
-                  />
-                ) : (
-                  <>
-                    <h3 className="font-semibold text-lg text-gray-900 dark:text-gray-100 mb-2">
-                      <a
-                        href={pub.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="hover:text-blue-600 dark:hover:text-blue-400"
-                      >
-                        {pub.name}
-                      </a>
-                    </h3>
-                    {pub.year ? (
-                      <p className="text-sm text-gray-500 dark:text-gray-400">{pub.year}</p>
-                    ) : null}
-                  </>
-                )}
-              </div>
-            ))}
+        <section className="mt-28 grid gap-x-16 gap-y-6 border-t border-gray-200 pt-14 lg:grid-cols-[minmax(0,3fr)_minmax(0,5fr)] dark:border-gray-800">
+          <div>
+            <h2 className={headingClass}>Featured Publications</h2>
+            <ButtonLink href="/publications" className="mt-6">
+              View All Publications
+            </ButtonLink>
           </div>
-          <div className="mt-8 text-center">
-            <ButtonLink href="/publications">View All Publications</ButtonLink>
-          </div>
-        </ContentCard>
+          <PaperList papers={featuredPublications} className="lg:-mt-5" />
+        </section>
       )}
 
-      <ContentCard reveal className="mt-12">
-        <h2 className="mb-2 text-3xl font-bold text-gray-900 dark:text-gray-100">Research Impact</h2>
-        <div className="mx-auto mb-6 h-1 w-20 rounded-full bg-blue-500" />
-        <div className="prose prose-lg max-w-none dark:prose-invert">
-          <p className="text-gray-800 dark:text-gray-300">
-            Our research contributes to understanding and protecting marine ecosystems in the face of environmental change.
-            Through our work, we aim to:
+      <section className="mt-20 grid gap-x-16 gap-y-6 border-t border-gray-200 pt-14 lg:grid-cols-[minmax(0,3fr)_minmax(0,5fr)] dark:border-gray-800">
+        <h2 className={headingClass}>Research Impact</h2>
+        <div className="prose prose-lg max-w-[68ch] dark:prose-invert">
+          <p className="mt-0">
+            Our research contributes to understanding and protecting marine ecosystems in the face of
+            environmental change. Through our work, we aim to:
           </p>
-          <ul className="list-disc pl-5 space-y-2">
-            <li className="text-gray-800 dark:text-gray-300">Inform marine conservation policies</li>
-            <li className="text-gray-800 dark:text-gray-300">Develop strategies for protecting vulnerable species</li>
-            <li className="text-gray-800 dark:text-gray-300">Advance our understanding of marine ecosystem responses to climate change</li>
-            <li className="text-gray-800 dark:text-gray-300">Train the next generation of marine scientists</li>
+          <ul>
+            {AIMS.map((aim) => (
+              <li key={aim}>{aim}</li>
+            ))}
           </ul>
         </div>
-      </ContentCard>
+      </section>
 
-      <ContentCard reveal className="mt-12">
-        <h2 className="mb-2 text-3xl font-bold text-gray-900 dark:text-gray-100">Research Collaborations</h2>
-        <div className="mx-auto mb-8 h-1 w-20 rounded-full bg-blue-500" />
-        <div className="grid gap-6">
-          <div className="rounded-xl border border-gray-200/60 bg-gray-50/50 p-4 dark:border-gray-800/60 dark:bg-gray-800/50">
-            <h3 className="mb-2 font-semibold text-gray-900 dark:text-gray-100">Academic Partners</h3>
-            <p className="text-muted">Leading universities and research institutions</p>
-          </div>
-          <div className="rounded-xl border border-gray-200/60 bg-gray-50/50 p-4 dark:border-gray-800/60 dark:bg-gray-800/50">
-            <h3 className="mb-2 font-semibold text-gray-900 dark:text-gray-100">Conservation Organizations</h3>
-            <p className="text-muted">Environmental and marine conservation groups</p>
-          </div>
-          <div className="rounded-xl border border-gray-200/60 bg-gray-50/50 p-4 dark:border-gray-800/60 dark:bg-gray-800/50">
-            <h3 className="mb-2 font-semibold text-gray-900 dark:text-gray-100">Government Agencies</h3>
-            <p className="text-muted">Environmental protection and marine resource management</p>
-          </div>
+      <section className="mt-20 grid gap-x-16 gap-y-6 border-t border-gray-200 pt-14 lg:grid-cols-[minmax(0,3fr)_minmax(0,5fr)] dark:border-gray-800">
+        <div>
+          <h2 className={headingClass}>Research Collaborations</h2>
+          <ArrowLink href="/collaborators" className="mt-5">
+            Our collaborators
+          </ArrowLink>
         </div>
-      </ContentCard>
+        <dl className="divide-y divide-gray-200 lg:-mt-5 dark:divide-gray-800">
+          {PARTNERS.map((partner) => (
+            <div key={partner.title} className="py-5">
+              <dt className="text-lg font-semibold text-gray-900 dark:text-white">
+                {partner.title}
+              </dt>
+              <dd className="mt-1 text-lg text-muted">{partner.text}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
     </PageShell>
   );
 }

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { PageShell } from '@/components/layout/PageShell';
+import { buttonClasses } from '@/components/layout/ButtonLink';
 import { PageHeader } from '@/components/layout/PageHeader';
 import {
   MEDIA_KIT_ZIP_PATH,
@@ -19,22 +20,24 @@ export const metadata: Metadata = {
 };
 
 const downloadButtonClass =
-  'inline-flex items-center justify-center rounded-lg border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-900 transition-colors hover:bg-gray-100 dark:border-gray-600 dark:text-white dark:hover:bg-white/10';
+  'inline-flex min-h-10 items-center justify-center rounded-lg border border-gray-300 px-3.5 py-1.5 text-sm font-semibold text-gray-900 transition-colors hover:border-gray-400 hover:bg-gray-100 dark:border-gray-700 dark:text-white dark:hover:bg-white/10';
+const inlineLinkClass =
+  'text-lagoon-700 underline decoration-lagoon-600/30 underline-offset-4 hover:decoration-lagoon-600 dark:text-lagoon-300 dark:decoration-lagoon-300/40';
 
 function AssetCard({ asset }: { asset: MediaKitAsset }) {
   return (
-    <li className="view-reveal overflow-hidden rounded-xl border border-gray-200/60 bg-surface-elevated shadow-lg dark:border-gray-800/60">
+    <li className="overflow-hidden rounded-xl border border-gray-200 dark:border-gray-800">
       <div
         className={cn(
-          'relative h-48 border-b border-gray-200/60 dark:border-gray-800/60',
-          asset.background === 'dark' ? 'bg-[#0b2a44]' : 'bg-white',
+          'relative h-48 border-b border-gray-200 dark:border-gray-800',
+          asset.background === 'dark' ? 'bg-gray-950' : 'bg-white',
         )}
       >
         <Image
           src={getMediaKitFileUrl(asset.previewFilename)}
           alt={`${asset.name} preview`}
           fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
+          sizes="(min-width: 1024px) 384px, (min-width: 640px) 50vw, 100vw"
           quality={85}
           className="object-contain p-6"
         />
@@ -74,25 +77,25 @@ export default function MediaKitPage() {
         <a
           href={MEDIA_KIT_ZIP_PATH}
           download="rummerlab-media-kit.zip"
-          className="inline-flex items-center justify-center rounded-lg bg-blue-600/90 px-8 py-3 font-medium text-white shadow-lg transition-all duration-200 hover:bg-blue-600 hover:shadow-blue-500/30"
+          className={buttonClasses('primary')}
         >
           Download all logos (.zip)
         </a>
       </PageHeader>
 
-      <div className="mx-auto max-w-5xl space-y-16">
+      <div className="space-y-20">
         {mediaKitBrands.map((brand) => (
           <section key={brand.id} id={brand.id} aria-labelledby={`${brand.id}-heading`} className="scroll-mt-24">
             <div className="mb-6">
-              <h2 id={`${brand.id}-heading`} className="text-2xl font-semibold text-gray-900 dark:text-gray-100">
+              <h2 id={`${brand.id}-heading`} className="text-3xl font-bold text-gray-900 dark:text-white">
                 {brand.name}
               </h2>
-              <p className="mt-1 text-muted">
+              <p className="mt-2 max-w-[68ch] text-lg text-muted">
                 {brand.description}
                 {brand.website && (
                   <>
                     {' '}
-                    <a href={brand.website} className="link-underline text-blue-600 dark:text-blue-400">
+                    <a href={brand.website} className={inlineLinkClass}>
                       {brand.website.replace('https://', '')}
                     </a>
                   </>
@@ -107,16 +110,16 @@ export default function MediaKitPage() {
           </section>
         ))}
 
-        <section aria-labelledby="usage-heading" className="rounded-xl border border-gray-200/60 p-6 dark:border-gray-800/60">
-          <h2 id="usage-heading" className="text-lg font-semibold text-gray-900 dark:text-gray-100">
+        <section aria-labelledby="usage-heading" className="border-t border-gray-200 pt-12 dark:border-gray-800">
+          <h2 id="usage-heading" className="text-2xl font-bold text-gray-900 dark:text-white">
             Using the logos
           </h2>
-          <ul className="mt-3 list-disc space-y-1 pl-5 text-muted">
+          <ul className="mt-4 max-w-[68ch] list-disc space-y-2 pl-5 text-lg text-muted">
             <li>Use the colour logos on light backgrounds and the white versions on dark backgrounds or photos.</li>
             <li>Please don&apos;t recolour, stretch, or alter the logos.</li>
             <li>
               Prefer SVG for print and web; PNGs have transparent backgrounds. For other formats or questions,{' '}
-              <Link href="/contact" className="link-underline text-blue-600 dark:text-blue-400">
+              <Link href="/contact" className={inlineLinkClass}>
                 get in touch
               </Link>
               .

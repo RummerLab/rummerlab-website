@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import {
   AttributionControl,
   GlobeControl,
@@ -27,6 +27,18 @@ const ROTATION_DEGREES = 40;
 const DEFAULT_CENTER: [number, number] = [20, 10];
 const DEFAULT_ZOOM = 1.35;
 const DEFAULT_PROJECTION = { type: 'mercator' as const };
+
+let webGl2Support: boolean | undefined;
+
+/**
+ * MapLibre throws without WebGL2, and an uncaught throw replaces the whole page with the
+ * error screen. The answer cannot change while the page is open, so ask once.
+ */
+const getWebGl2Support = (): boolean => {
+  webGl2Support ??= Boolean(document.createElement('canvas').getContext('webgl2'));
+  return webGl2Support;
+};
+const subscribeToNothing = () => () => {};
 
 const buildPopupContent = (university: string, country: string, count: number): HTMLDivElement => {
   const container = document.createElement('div');
@@ -59,6 +71,7 @@ export const CollaboratorsMap = () => {
   const clearRotationHandlerRef = useRef<(() => void) | null>(null);
   const scheduleRotationRef = useRef<(() => void) | null>(null);
   const [selectedLocation, setSelectedLocation] = useState<CollaboratorLocation | null>(null);
+  const isMapSupported = useSyncExternalStore(subscribeToNothing, getWebGl2Support, () => true);
 
   const totalCollaborators = useMemo(
     () => collaboratorLocations.reduce((sum, location) => sum + location.n, 0),
@@ -74,7 +87,7 @@ export const CollaboratorsMap = () => {
     // Re-enable after React Strict Mode remounts (cleanup sets this to false).
     rotationEnabledRef.current = true;
 
-    if (!mapContainerRef.current) return;
+    if (!mapContainerRef.current || !getWebGl2Support()) return;
 
     const prefersReducedMotion =
       typeof window !== 'undefined' &&
@@ -349,39 +362,44 @@ export const CollaboratorsMap = () => {
   };
 
   return (
-    <div className="rounded-2xl border border-gray-200/60 bg-surface-elevated p-4 shadow-sm dark:border-gray-800/60 sm:p-6">
+    <div>
       <div className="relative">
         <div
           ref={mapContainerRef}
-          className="h-[420px] w-full overflow-hidden rounded-2xl sm:h-[480px]"
-          role="img"
+          className="h-[420px] w-full overflow-hidden rounded-xl bg-gray-900 sm:h-[560px]"
+          role="region"
           aria-label="Interactive map showing RummerLab collaborator institutions"
         />
-        <button
-          type="button"
-          onClick={handleResetView}
-          className="absolute left-4 top-4 z-10 rounded-md bg-white/90 px-3 py-2 text-sm font-medium text-gray-900 shadow-md backdrop-blur transition hover:bg-white dark:bg-gray-900/90 dark:text-gray-100 dark:hover:bg-gray-900"
-          aria-label="Reset map view"
-        >
-          Reset View
-        </button>
+        {!isMapSupported ? (
+          <p className="absolute inset-0 flex items-center justify-center rounded-xl bg-gray-900 p-8 text-center text-lg text-gray-100">
+            The map can&apos;t be shown because this browser doesn&apos;t support WebGL.
+          </p>
+        ) : (
+          <button
+            type="button"
+            onClick={handleResetView}
+            className="absolute left-4 top-4 z-10 rounded-md bg-white/90 px-3 py-2 text-sm font-medium text-gray-900 shadow-md backdrop-blur transition hover:bg-white dark:bg-gray-900/90 dark:text-gray-100 dark:hover:bg-gray-900"
+            aria-label="Reset map view"
+          >
+            Reset View
+          </button>
+        )}
       </div>
 
-      <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <dl className="mt-6 flex flex-wrap gap-x-14 gap-y-5">
         {[
           { label: 'Collaborators', value: totalCollaborators },
           { label: 'Institutions', value: totalInstitutions },
           { label: 'Countries', value: totalCountries },
         ].map((item) => (
-          <div
-            key={item.label}
-            className="rounded-xl border border-gray-200/60 bg-blue-50/40 p-4 text-center dark:border-gray-800/60 dark:bg-blue-950/20"
-          >
-            <p className="text-3xl font-semibold text-blue-600 dark:text-blue-400">{item.value}</p>
-            <p className="mt-1 text-sm text-muted">{item.label}</p>
+          <div key={item.label} className="flex flex-col-reverse">
+            <dt className="text-muted">{item.label}</dt>
+            <dd className="font-display text-4xl font-bold text-gray-900 dark:text-white">
+              {item.value}
+            </dd>
           </div>
         ))}
-      </div>
+      </dl>
 
       {selectedLocation && (
         <CollaboratorLocationModal
