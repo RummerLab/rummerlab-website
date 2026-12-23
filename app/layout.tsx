@@ -4,10 +4,15 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import { Analytics } from "@vercel/analytics/react"
 import { SpeedInsights } from "@vercel/speed-insights/next"
-import { Inter } from "next/font/google"
+import { Archivo } from "next/font/google"
 import { GoogleAnalytics } from '@next/third-parties/google'
 
-const inter = Inter({ subsets: ["latin"] })
+const archivo = Archivo({
+  subsets: ["latin"],
+  axes: ["wdth"],
+  style: ["normal", "italic"],
+  variable: "--font-archivo",
+})
 
 export const viewport: Viewport = {
   colorScheme: 'light dark',
@@ -15,8 +20,9 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://rummerlab.com'),
-  title: "RummerLab",
-  description: 'Dr Jodie Rummer\'s lab',
+  title: "RummerLab | Marine physiology and conservation research",
+  description:
+    "RummerLab, led by Professor Jodie Rummer at James Cook University, studies how sharks and reef fishes cope with warming, acidification and other stressors in a changing ocean.",
   openGraph: {
     title: "RummerLab - Dr Jodie Rummer's Marine Science Lab",
     description: "Researching fish physiology, marine conservation, and environmental stressors on the Great Barrier Reef and beyond.",
@@ -54,9 +60,9 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
+    <html lang="en" className={archivo.variable}>
       <body 
-        className={`${inter.className} min-h-screen bg-white dark:bg-gray-950 transition-colors duration-200`}
+        className="min-h-screen bg-white font-sans antialiased dark:bg-gray-950"
         suppressHydrationWarning
       >
         <Navbar />

@@ -22,9 +22,9 @@ interface DesktopNavProps {
 }
 
 const DESKTOP_LINK_BASE =
-  'link-underline rounded-md px-2.5 py-2 text-sm font-medium transition-colors duration-200 hover:bg-blue-50 hover:text-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 dark:hover:bg-blue-900/20 dark:hover:text-blue-400 xl:px-3';
+  'inline-flex items-center rounded-md px-3 py-2 text-[0.9375rem] font-medium transition-colors duration-200 hover:bg-lagoon-50 hover:text-lagoon-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lagoon-500 dark:hover:bg-white/10 dark:hover:text-white group-data-[surface=dark]/surface:text-white group-data-[surface=dark]/surface:hover:bg-white/15';
 const ACTIVE_TEXT_CLASS =
-  'font-semibold text-blue-700 dark:text-blue-300 underline decoration-2 underline-offset-4';
+  'text-lagoon-700 dark:text-lagoon-300 underline decoration-2 underline-offset-8';
 const INACTIVE_DESKTOP_TEXT_CLASS = 'text-gray-700 dark:text-gray-200';
 
 export function DesktopNav({
@@ -40,18 +40,7 @@ export function DesktopNav({
   onKeyDownDropdown,
 }: DesktopNavProps) {
   return (
-    <ul className="hidden min-w-0 flex-1 items-center justify-end gap-x-1 lg:flex xl:gap-x-3">
-      <li>
-        <Link
-          href="/"
-          aria-current={isRouteActive(pathname, '/') ? 'page' : undefined}
-          className={`${DESKTOP_LINK_BASE} ${
-            isRouteActive(pathname, '/') ? ACTIVE_TEXT_CLASS : INACTIVE_DESKTOP_TEXT_CLASS
-          }`}
-        >
-          Home
-        </Link>
-      </li>
+    <ul className="hidden min-w-0 flex-1 items-center justify-end gap-x-1 lg:flex">
       {navItems.map((item) => {
         if (item.type === 'dropdown') {
           const submenuId = getSubmenuId(item.label);
@@ -74,7 +63,7 @@ export function DesktopNav({
                   triggerRefs.current[item.label] = el;
                 }}
                 type="button"
-                className={`flex cursor-pointer items-center rounded-md px-2.5 py-2 text-sm font-medium transition-colors duration-200 hover:bg-blue-50 hover:text-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 dark:hover:bg-blue-900/20 dark:hover:text-blue-400 xl:px-3 ${
+                className={`${DESKTOP_LINK_BASE} cursor-pointer ${
                   hasActiveChild ? ACTIVE_TEXT_CLASS : INACTIVE_DESKTOP_TEXT_CLASS
                 }`}
                 onClick={() => onToggleDropdown(isOpen ? null : item.label)}
@@ -91,13 +80,13 @@ export function DesktopNav({
               </button>
               <div
                 id={submenuId}
-                className={`absolute left-0 top-full z-50 w-52 origin-top-left pt-2 transition-all duration-200 ${
+                className={`absolute left-0 top-full z-50 w-56 origin-top-left pt-2 transition-all duration-200 ${
                   isOpen
                     ? 'visible translate-y-0 scale-100 opacity-100'
                     : 'invisible pointer-events-none -translate-y-1 scale-95 opacity-0'
                 }`}
               >
-                <ul className="rounded-md border border-gray-200/70 bg-white py-1 shadow-lg dark:border-gray-800 dark:bg-gray-900">
+                <ul className="rounded-lg border border-gray-200 bg-white py-1.5 shadow-card dark:border-gray-800 dark:bg-gray-900">
                   {item.items.map((subItem) => {
                     const isChildActive = isRouteActive(pathname, subItem.href);
                     return (
@@ -105,9 +94,9 @@ export function DesktopNav({
                         <Link
                           href={subItem.href}
                           aria-current={isChildActive ? 'page' : undefined}
-                          className={`block px-4 py-2 text-sm transition-colors duration-200 hover:bg-blue-50 hover:text-blue-600 focus-visible:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-blue-500 dark:hover:bg-blue-900/20 dark:hover:text-blue-400 ${
+                          className={`block px-4 py-2 text-sm transition-colors duration-200 hover:bg-lagoon-50 hover:text-lagoon-600 focus-visible:bg-lagoon-50 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-lagoon-500 dark:hover:bg-lagoon-900/20 dark:hover:text-lagoon-400 ${
                             isChildActive
-                              ? 'bg-blue-50/70 font-semibold text-blue-700 underline decoration-2 underline-offset-4 dark:bg-blue-950/40 dark:text-blue-300'
+                              ? 'bg-lagoon-50/70 font-semibold text-lagoon-700 underline decoration-2 underline-offset-4 dark:bg-lagoon-950/40 dark:text-lagoon-300'
                               : 'text-gray-700 dark:text-gray-200'
                           }`}
                           onClick={onLinkClick}

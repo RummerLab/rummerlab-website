@@ -1,3 +1,5 @@
+import { RESEARCH_TOPICS } from '@/data/research-themes';
+
 export interface NavDropdownItem {
   href: string;
   label: string;
@@ -23,19 +25,15 @@ export const NAV_ITEMS: NavItem[] = [
     type: 'dropdown',
     items: [
       { href: '/research', label: 'Overview' },
-      { href: '/environmental-stressors', label: 'Environmental Stressors' },
-      { href: '/future-environments', label: 'Future Environments' },
-      { href: '/in-vivo-protocols', label: 'In Vivo Protocols' },
-      { href: '/climate-change', label: 'Climate Change' },
-      { href: '/conservation', label: 'Conservation' },
+      ...RESEARCH_TOPICS.map((topic) => ({ href: topic.href, label: topic.title })),
       { href: '/donations', label: 'Donations' },
     ],
   },
   {
-    label: 'RummerLab',
+    label: 'About',
     type: 'dropdown',
     items: [
-      { href: '/about', label: 'About' },
+      { href: '/about', label: 'About the Lab' },
       { href: '/team', label: 'Team' },
       { href: '/collaborators', label: 'Collaborators' },
       { href: '/join', label: 'Join Us' },
@@ -46,11 +44,11 @@ export const NAV_ITEMS: NavItem[] = [
     label: 'Media',
     type: 'dropdown',
     items: [
-      { href: '/media', label: 'Media' },
-      { href: '/media-kit', label: 'Media Kit' },
-      { href: '/gallery', label: 'Gallery' },
+      { href: '/media', label: 'Media Coverage' },
       { href: '/podcast', label: 'Podcast' },
       { href: '/blog', label: 'Blog' },
+      { href: '/gallery', label: 'Gallery' },
+      { href: '/media-kit', label: 'Media Kit' },
     ],
   },
   { href: '/physioshark-project', label: 'Physioshark' },
