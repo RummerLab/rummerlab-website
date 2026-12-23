@@ -5,7 +5,7 @@ import {
   BROCK_BERGESETH_SCHOLAR_ID,
   DEFAULT_SCHOLAR_ID,
 } from '@/lib/news';
-import { getCoAuthors } from '@/lib/scholarly';
+import { fetchCoAuthors, keepLastPage } from '@/lib/scholarly';
 import { CoAuthor } from '@/types/scholarly';
 
 export const metadata: Metadata = {
@@ -20,7 +20,10 @@ const JODIE_SCHOLAR_ID = DEFAULT_SCHOLAR_ID;
 const STATIC_COAUTHORS_FALLBACK = [`${BROCK_BERGESETH_SCHOLAR_ID} - Brock Bergseth`];
 
 export default async function Embed() {
-  const coAuthors = await getCoAuthors(JODIE_SCHOLAR_ID);
+  const coAuthors = await keepLastPage<CoAuthor[]>(
+    () => fetchCoAuthors(JODIE_SCHOLAR_ID),
+    [],
+  );
   const coAuthorDetails = coAuthors.map(
     (author: CoAuthor) => `${author.scholar_id} - ${author.name}`,
   );
