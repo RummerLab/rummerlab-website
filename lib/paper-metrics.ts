@@ -28,7 +28,8 @@ const isNoRecord = async (response: Response): Promise<boolean> => {
 // A comma separates filters, so a DOI containing one is looked up on its own.
 const BATCHABLE_DOI = /^10\.\d{4,9}\/[^\s,]+$/;
 const CROSSREF_URL_LIMIT = 4000;
-const CROSSREF_ATTEMPTS = 4;
+const CROSSREF_ATTEMPTS = 6;
+const CROSSREF_BUILD_SPREAD_MS = 5_000;
 
 let catalogue: Set<string> | null = null;
 
@@ -58,8 +59,13 @@ export const crossrefBatchUrls = (dois: string[], limit = CROSSREF_URL_LIMIT): s
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-// Build workers can ask at the same moment, so a "too many requests" is retried.
+// Build workers start together and do not share memory. They spread out, so that
+// later ones find the answer in the data cache, and retry a "too many requests".
 const fetchCrossrefBatch = async (url: string): Promise<Response> => {
+  if (process.env.NEXT_PHASE === 'phase-production-build') {
+    await wait(Math.random() * CROSSREF_BUILD_SPREAD_MS);
+  }
+
   for (let attempt = 1; ; attempt += 1) {
     const response = await fetch(url, {
       next: { revalidate: PAPER_METRICS_REVALIDATE_SECONDS },
