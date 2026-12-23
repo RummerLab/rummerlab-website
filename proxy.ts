@@ -85,7 +85,12 @@ export function proxy(request: NextRequest) {
   // Hotlink protection for assets: block if Referer/Origin present and not allowed
   if (isAssetRoute && request.method === 'GET') {
     if (origin && !isAllowedOrigin(origin) && !isSameHost(origin, request)) {
-      return new NextResponse('Forbidden', { status: 403 });
+      // Never cacheable: next.config.ts gives /images/* a year, and a CDN that stores this refusal
+      // would then serve it to the site's own visitors in place of the photo.
+      return new NextResponse('Forbidden', {
+        status: 403,
+        headers: { 'Cache-Control': 'private, no-store' },
+      });
     }
 
     // Do not override Cache-Control / ETag on Next.js image optimizer (dev cache + warnings).

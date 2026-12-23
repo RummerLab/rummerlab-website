@@ -32,6 +32,18 @@ describe('proxy', () => {
     expect(proxy(optReq).status).toBe(403);
   });
 
+  it('marks refused images as uncacheable, so a CDN cannot serve the refusal to visitors', () => {
+    for (const path of ['/images/test.png', '/_next/image?url=%2Fimages%2Ftest.png&w=640&q=75']) {
+      const res = proxy(
+        new NextRequest(`https://rummerlab.com${path}`, {
+          headers: { Referer: 'https://untrusted.example/page' },
+        }),
+      );
+      expect(res.status).toBe(403);
+      expect(res.headers.get('Cache-Control')).toBe('private, no-store');
+    }
+  });
+
   it('lets a preview deployment load its own images, but not another site its images', () => {
     const previewUrl =
       'https://rummerlab-git-branch.vercel.app/_next/image?url=%2Fimages%2Ftest.png&w=640&q=75';
