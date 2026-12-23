@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { useCallback, useState, type MouseEvent } from 'react';
+import { useState, type MouseEvent } from 'react';
 import {
   AnimatePresence,
   MotionConfig,
@@ -22,39 +22,30 @@ interface TooltipPerson {
 const avatarClass =
   'relative h-16 w-16 rounded-full border-3 border-white transition-transform duration-300 ease-out motion-safe:group-hover:scale-110 dark:border-gray-950';
 
+// Google Scholar has no photo for some coauthors. The initials sit underneath, and
+// the photo stays invisible until it has loaded, so a failed request never shows a
+// broken-image icon, even one that fails before React has loaded.
 const PersonAvatar = ({ person }: { person: TooltipPerson }) => {
-  const [hasFailed, setHasFailed] = useState(false);
-
-  // Google Scholar has no photo for some coauthors. A request can fail before React
-  // attaches `onError`, so also check images that had already finished on mount.
-  const checkAlreadyFailed = useCallback((node: HTMLImageElement | null) => {
-    if (node?.complete && node.naturalWidth === 0) setHasFailed(true);
-  }, []);
-
-  if (hasFailed) {
-    return (
-      <span
-        role="img"
-        aria-label={person.name}
-        className={`${avatarClass} flex items-center justify-center bg-lagoon-100 font-semibold text-lagoon-800 dark:bg-lagoon-900 dark:text-lagoon-100`}
-      >
-        {getInitials(person.name)}
-      </span>
-    );
-  }
+  const [hasLoaded, setHasLoaded] = useState(false);
 
   return (
-    <Image
-      ref={checkAlreadyFailed}
-      height={100}
-      width={100}
-      src={person.image}
-      alt={person.name}
-      // Bypass /_next/image: Vercel optimizer gets 502 from scholar.googleusercontent.com
-      unoptimized
-      onError={() => setHasFailed(true)}
-      className={`${avatarClass} bg-gray-100 object-cover object-top dark:bg-gray-800`}
-    />
+    <span
+      role="img"
+      aria-label={person.name}
+      className={`${avatarClass} flex items-center justify-center overflow-hidden bg-lagoon-100 font-semibold text-lagoon-800 dark:bg-lagoon-900 dark:text-lagoon-100`}
+    >
+      {getInitials(person.name)}
+      <Image
+        height={100}
+        width={100}
+        src={person.image}
+        alt=""
+        // Bypass /_next/image: Vercel optimizer gets 502 from scholar.googleusercontent.com
+        unoptimized
+        onLoad={(event) => setHasLoaded(event.currentTarget.naturalWidth > 0)}
+        className={`absolute inset-0 h-full w-full object-cover object-top ${hasLoaded ? '' : 'opacity-0'}`}
+      />
+    </span>
   );
 };
 

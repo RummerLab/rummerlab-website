@@ -16,7 +16,8 @@ export const metadata: Metadata = {
   alternates: { canonical: '/collaborators' },
 };
 
-export const dynamic = 'force-dynamic';
+// Coauthors come from the Scholar service and change rarely.
+export const revalidate = 86400;
 
 const CollaboratorList = ({ people }: { people: CollaboratorPerson[] }) => (
   <ul className="gap-x-12 sm:columns-2">
