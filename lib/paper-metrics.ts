@@ -1,3 +1,4 @@
+import paperMetadata from '@/data/papers.json';
 import { unstable_cache } from 'next/cache';
 
 export const PAPER_METRICS_REVALIDATE_SECONDS = 86400;
@@ -21,6 +22,90 @@ const isNoRecord = async (response: Response): Promise<boolean> => {
   const body = (await response.json().catch(() => null)) as { last_fetched_result?: string } | null;
   return ['not_found', 'author_not_allowed'].includes(body?.last_fetched_result ?? '');
 };
+
+// Crossref limits how often it can be asked (one list query a second, one at a
+// time), so the whole catalogue is asked for in as few requests as possible.
+// A comma separates filters, so a DOI containing one is looked up on its own.
+const BATCHABLE_DOI = /^10\.\d{4,9}\/[^\s,]+$/;
+const CROSSREF_URL_LIMIT = 4000;
+const CROSSREF_ATTEMPTS = 4;
+
+let catalogue: Set<string> | null = null;
+
+// Worked out on first use: PublicationsBrowser imports this module too, and
+// top-level code here would put papers.json in the browser bundle.
+const getCatalogue = (): Set<string> =>
+  (catalogue ??= new Set(
+    Object.values(paperMetadata as Record<string, { doi?: string }>)
+      .map((paper) => paper.doi?.trim().toLowerCase() ?? '')
+      .filter((doi) => BATCHABLE_DOI.test(doi))
+      .sort(),
+  ));
+
+/** Batch query URLs covering the DOIs, each no longer than the limit. */
+export const crossrefBatchUrls = (dois: string[], limit = CROSSREF_URL_LIMIT): string[] => {
+  const toUrl = (filters: string[]) =>
+    `https://api.crossref.org/works?filter=${filters.join(',')}&select=DOI,is-referenced-by-count&rows=${filters.length}`;
+  const batches: string[][] = [];
+  for (const doi of dois) {
+    const filter = `doi:${encodeURIComponent(doi)}`;
+    const last = batches.at(-1);
+    if (last && toUrl([...last, filter]).length <= limit) last.push(filter);
+    else batches.push([filter]);
+  }
+  return batches.map(toUrl);
+};
+
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+// Build workers can ask at the same moment, so a "too many requests" is retried.
+const fetchCrossrefBatch = async (url: string): Promise<Response> => {
+  for (let attempt = 1; ; attempt += 1) {
+    const response = await fetch(url, {
+      next: { revalidate: PAPER_METRICS_REVALIDATE_SECONDS },
+      signal: AbortSignal.timeout(20_000),
+      headers: { Accept: 'application/json' },
+    });
+    if (response.status !== 429 || attempt === CROSSREF_ATTEMPTS) return response;
+    await wait(attempt * 1500 + Math.random() * 2000);
+  }
+};
+
+/** Citation counts by lowercase DOI. Throws unless every batch answered. */
+const loadCatalogueCounts = async (): Promise<Record<string, number>> => {
+  const counts: Record<string, number> = {};
+  for (const [index, url] of crossrefBatchUrls([...getCatalogue()]).entries()) {
+    if (index > 0) await wait(1000);
+    const response = await fetchCrossrefBatch(url);
+    if (!response.ok) throw new Error(`Crossref batch returned ${response.status}`);
+    const body = (await response.json()) as {
+      message?: { items?: { DOI: string; 'is-referenced-by-count'?: number }[] };
+    };
+    const items = body.message?.items;
+    if (!Array.isArray(items)) throw new Error('Crossref batch returned no items');
+    for (const item of items) {
+      counts[item.DOI.toLowerCase()] = item['is-referenced-by-count'] ?? 0;
+    }
+  }
+  return counts;
+};
+
+let pendingCounts: Promise<Record<string, number>> | null = null;
+
+/** One cached map for the list page, the paper pages and the API route. */
+const getCatalogueCounts = (): Promise<Record<string, number>> =>
+  unstable_cache(
+    () => {
+      // Pages rendered side by side share the request.
+      pendingCounts ??= loadCatalogueCounts().finally(() => {
+        pendingCounts = null;
+      });
+      return pendingCounts;
+    },
+    // The DOIs are in the key, so adding a paper asks again.
+    ['crossref-counts', [...getCatalogue()].join(',')],
+    { revalidate: PAPER_METRICS_REVALIDATE_SECONDS },
+  )();
 
 type MetricSource = 'crossref' | 'altmetric' | 'gscholar';
 
@@ -53,6 +138,11 @@ const readCount: Record<MetricSource, (body: unknown) => number> = {
  * its own entry, so one that is down does not take the others with it.
  */
 const lookUpCount = async (source: MetricSource, doi: string): Promise<number> => {
+  if (source === 'crossref' && getCatalogue().has(doi.toLowerCase())) {
+    // Missing from a successful answer means Crossref has no record.
+    return (await getCatalogueCounts())[doi.toLowerCase()] ?? 0;
+  }
+
   const url = lookupUrl[source](encodeURIComponent(doi));
   return unstable_cache(
     async () => {
@@ -94,12 +184,13 @@ export const getPaperMetricsResult = async (
   return { metrics, failed };
 };
 
-// Reading this lowers the revalidate time of the page that renders it.
+// Reading this lowers the revalidate time of the page that renders it. Only small
+// badges are affected, so an hour is soon enough.
 const retrySoon = unstable_cache(async () => true, ['paper-metrics-retry'], {
-  revalidate: 300,
+  revalidate: 3600,
 });
 
-/** For pages: after a failed lookup the page is regenerated again within minutes. */
+/** For pages: after a failed lookup the page is regenerated again within the hour. */
 export const getPaperMetrics = async (doi: string): Promise<PaperMetrics> => {
   const { metrics, failed } = await getPaperMetricsResult(doi);
   if (failed) await retrySoon();
