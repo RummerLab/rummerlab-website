@@ -25,6 +25,19 @@ export const REMOTE_IMAGE_HOSTNAMES = [
   'images.theconversation.com',
 ] as const;
 
+export type RemoteImageHostname = (typeof REMOTE_IMAGE_HOSTNAMES)[number];
+
+/**
+ * Whether a host name matches an entry in the list above. As in Next.js and the
+ * policy, `**.example.com` covers subdomains but not `example.com` itself.
+ */
+export function matchesImageHost(hostname: string, pattern: string): boolean {
+  if (pattern.startsWith('**.')) {
+    return hostname.endsWith(pattern.slice(2));
+  }
+  return hostname === pattern;
+}
+
 export const REMOTE_IMAGE_PATTERNS: RemotePattern[] = REMOTE_IMAGE_HOSTNAMES.map(
   (hostname) => ({
     protocol: 'https',
