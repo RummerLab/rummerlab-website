@@ -1,4 +1,5 @@
-import type { Author } from '@/types/scholarly';
+import type { Author, CoAuthor } from '@/types/scholarly';
+import { unstable_cache } from 'next/cache';
 import * as https from 'node:https';
 import { URL } from 'node:url';
 import {
@@ -32,7 +33,9 @@ const getFetchOptions = () =>
     signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
   }) as const;
 
-const GSCHOLAR_TIMEOUT_MS = 15_000;
+const GSCHOLAR_IDLE_TIMEOUT_MS = 15_000;
+/** Limit for the whole request, body included (the profile response is several MB). */
+export const GSCHOLAR_DEADLINE_MS = 30_000;
 
 /**
  * GET JSON without Next.js `fetch` Data Cache (avoids 2MB limit on /scholar/.../gscholar).
@@ -44,6 +47,11 @@ function fetchGscholarJson(urlString: string): Promise<{
 }> {
   return new Promise((resolve, reject) => {
     const u = new URL(urlString);
+    const fail = (error: Error) => {
+      clearTimeout(deadline);
+      reject(error);
+      req.destroy();
+    };
     const req = https.request(
       {
         hostname: u.hostname,
@@ -54,13 +62,16 @@ function fetchGscholarJson(urlString: string): Promise<{
           Accept: 'application/json',
           'User-Agent': 'rummerlab-site/1.0',
         },
-        timeout: GSCHOLAR_TIMEOUT_MS,
+        timeout: GSCHOLAR_IDLE_TIMEOUT_MS,
       },
       (res) => {
         const status = res.statusCode ?? 500;
         const chunks: Buffer[] = [];
         res.on('data', (chunk) => chunks.push(chunk));
+        res.on('error', fail);
+        res.on('aborted', () => fail(new Error('Scholar response aborted')));
         res.on('end', () => {
+          clearTimeout(deadline);
           const text = Buffer.concat(chunks).toString('utf8');
           let body: unknown;
           try {
@@ -73,11 +84,12 @@ function fetchGscholarJson(urlString: string): Promise<{
         });
       }
     );
-    req.on('error', reject);
-    req.on('timeout', () => {
-      req.destroy();
-      reject(new Error('Scholar gscholar request timeout'));
-    });
+    const deadline = setTimeout(
+      () => fail(new Error('Scholar request took too long')),
+      GSCHOLAR_DEADLINE_MS,
+    );
+    req.on('error', fail);
+    req.on('timeout', () => fail(new Error('Scholar gscholar request timeout')));
     req.end();
   });
 }
@@ -92,30 +104,71 @@ export async function getScholarById(id: string) {
   return getScholarProfileById(id);
 }
 
-/** New split endpoint: profile only (no publications, no media). */
+/** Profile from the Scholar service. Throws when the service does not give one. */
+export async function fetchScholarProfile(id: string): Promise<Partial<Author>> {
+  if (!id) {
+    throw new Error('Id is empty.');
+  }
+  const url = `${API_BASE}/scholar/${encodeURIComponent(id)}/gscholar`;
+  const { ok, status, body } = await fetchGscholarJson(url);
+
+  if (!ok) {
+    const errMsg = (body as { error?: string } | null)?.error;
+    throw new Error(`Scholarly API returned ${status} for ${url}: ${errMsg ?? 'non-OK response'}`);
+  }
+  if (!body || typeof body !== 'object') {
+    throw new Error(`Scholarly API returned no data for ${url}`);
+  }
+  return body as Partial<Author>;
+}
+
+/**
+ * Co-authors of a lab member. Throws on failure, and on an empty list too: the
+ * lab's profiles have co-authors, so an empty list means the data is wrong.
+ */
+export async function fetchCoAuthors(id: string): Promise<CoAuthor[]> {
+  const { coauthors } = await fetchScholarProfile(id);
+  if (!Array.isArray(coauthors) || coauthors.length === 0) {
+    throw new Error(`Scholarly API returned no co-authors for ${id}`);
+  }
+  return coauthors;
+}
+
+/** True when the Scholar service gave nothing and the empty stand-in was returned. */
+export const isEmptyScholar = (scholar: Partial<Author>): boolean => scholar === EMPTY_SCHOLAR;
+
+/** New split endpoint: profile only (no publications, no media). Empty on failure. */
 export async function getScholarProfileById(id: string): Promise<Partial<Author>> {
   try {
-    if (!id) {
-      throw new Error('Id is empty.');
-    }
-    const url = `${API_BASE}/scholar/${encodeURIComponent(id)}/gscholar`;
-    const { ok, status, body } = await fetchGscholarJson(url);
-
-    if (!ok) {
-      const errMsg = (body as { error?: string } | null)?.error;
-      // Use %s placeholders so user-controlled values are never treated as format strings.
-      console.error(
-        'Scholarly API returned %s for %s: %s',
-        status,
-        url,
-        errMsg ?? 'non-OK response'
-      );
-      return EMPTY_SCHOLAR;
-    }
-    return (body && typeof body === 'object' ? body : EMPTY_SCHOLAR) as Partial<Author>;
+    return await fetchScholarProfile(id);
   } catch (error) {
     console.error('Error fetching scholar data:', error);
     return EMPTY_SCHOLAR;
+  }
+}
+
+// Reading this lowers the revalidate time of the page that renders it.
+const retrySoon = unstable_cache(async () => true, ['scholar-retry'], {
+  revalidate: 300,
+});
+
+/**
+ * For prerendered (ISR) pages only. A failure while Next.js regenerates the page
+ * is thrown, so the last good page keeps being served. A build has no earlier
+ * page, so it gets the fallback and tries again in 5 minutes. A dynamic page
+ * must not use this: it would show an error page.
+ */
+export async function keepLastPage<T>(load: () => Promise<T>, fallback: T): Promise<T> {
+  try {
+    return await load();
+  } catch (error) {
+    const isRegeneration =
+      process.env.NODE_ENV === 'production' &&
+      process.env.NEXT_PHASE !== 'phase-production-build';
+    if (isRegeneration) throw error;
+    console.error('Scholar data unavailable:', error);
+    await retrySoon();
+    return fallback;
   }
 }
 

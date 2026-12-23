@@ -4,7 +4,8 @@ import {
   isAllowedAvatarImageUrl,
   validateScholarId,
 } from '@/lib/avatar-utils';
-import { DEFAULT_SCHOLAR_ID, getCoAuthors, getScholarById } from '@/lib/scholarly';
+import { scholarCacheHeaders } from '@/lib/api-cache';
+import { DEFAULT_SCHOLAR_ID, fetchCoAuthors, fetchScholarProfile } from '@/lib/scholarly';
 
 interface AvatarAPIResponse {
   Image?: string;
@@ -13,7 +14,6 @@ interface AvatarAPIResponse {
 }
 
 const UPSTREAM_TIMEOUT_MS = 8_000;
-const AVATAR_CACHE_HEADER = 'public, max-age=86400';
 
 async function fetchValidatedImage(url: string): Promise<Response | null> {
   const safeUrl = isAllowedAvatarImageUrl(url);
@@ -34,42 +34,36 @@ async function fetchValidatedImage(url: string): Promise<Response | null> {
   }
 }
 
+/** Throws when the Scholar service fails. */
 async function findCoauthorScholarId(name: string): Promise<string | null> {
-  try {
-    const coauthors = await getCoAuthors(DEFAULT_SCHOLAR_ID);
-    if (!coauthors.length) return null;
+  const cleanedSearchName = cleanName(name).toLowerCase();
+  if (!cleanedSearchName) return null;
 
-    const cleanedSearchName = cleanName(name).toLowerCase();
-    if (!cleanedSearchName) return null;
-
-    const coauthor = coauthors.find(
-      (author) => cleanName(author.name).toLowerCase() === cleanedSearchName,
-    );
-    return coauthor?.scholar_id ?? null;
-  } catch (error) {
-    console.error('Error searching coauthors:', error);
-    return null;
-  }
+  const coauthors = await fetchCoAuthors(DEFAULT_SCHOLAR_ID);
+  const coauthor = coauthors.find(
+    (author) => cleanName(author.name).toLowerCase() === cleanedSearchName,
+  );
+  return coauthor?.scholar_id ?? null;
 }
 
 async function tryGetScholarAvatar(
   scholarId: string | null,
   name: string,
-): Promise<Response | null> {
+): Promise<{ image: Response | null; failed: boolean }> {
   try {
     const finalScholarId = scholarId || (await findCoauthorScholarId(name));
     const validatedScholarId = validateScholarId(finalScholarId);
-    if (!validatedScholarId) return null;
+    if (!validatedScholarId) return { image: null, failed: false };
 
-    const scholar = await getScholarById(validatedScholarId);
+    const scholar = await fetchScholarProfile(validatedScholarId);
     const avatarUrl =
       scholar.url_picture ?? (scholar as { avatar?: string }).avatar ?? null;
-    if (!avatarUrl) return null;
+    if (!avatarUrl) return { image: null, failed: false };
 
-    return await fetchValidatedImage(avatarUrl);
+    return { image: await fetchValidatedImage(avatarUrl), failed: false };
   } catch (error) {
     console.error('Error fetching scholar avatar:', error);
-    return null;
+    return { image: null, failed: true };
   }
 }
 
@@ -103,14 +97,7 @@ async function tryGetAvatarApiImage(email: string): Promise<Response | null> {
   }
 }
 
-async function getAvatarImage(
-  email: string,
-  name: string,
-  scholarId: string | null,
-): Promise<Response | null> {
-  const scholarAvatar = await tryGetScholarAvatar(scholarId, name);
-  if (scholarAvatar) return scholarAvatar;
-
+async function getFallbackImage(email: string, name: string): Promise<Response | null> {
   const avatarApiImage = await tryGetAvatarApiImage(email);
   if (avatarApiImage) return avatarApiImage;
 
@@ -131,13 +118,20 @@ export async function GET(request: NextRequest) {
     const scholarId = searchParams.get('scholarId');
 
     if (!name || !name.trim()) {
-      return new NextResponse('Name is required', { status: 400 });
+      return new NextResponse('Name is required', {
+        status: 400,
+        headers: scholarCacheHeaders(false),
+      });
     }
 
     const validatedScholarId = validateScholarId(scholarId);
-    const imageResponse = await getAvatarImage(email, name, validatedScholarId);
+    const scholarAvatar = await tryGetScholarAvatar(validatedScholarId, name);
+    const imageResponse = scholarAvatar.image ?? (await getFallbackImage(email, name));
     if (!imageResponse || !imageResponse.body) {
-      return new NextResponse('Avatar unavailable', { status: 502 });
+      return new NextResponse('Avatar unavailable', {
+        status: 502,
+        headers: scholarCacheHeaders(false),
+      });
     }
 
     const headers = new Headers();
@@ -145,7 +139,8 @@ export async function GET(request: NextRequest) {
     if (contentType) {
       headers.set('Content-Type', contentType);
     }
-    headers.set('Cache-Control', AVATAR_CACHE_HEADER);
+    // A stand-in served because the Scholar service failed is only kept briefly.
+    headers.set('Cache-Control', scholarCacheHeaders(!scholarAvatar.failed)['Cache-Control']);
     headers.set('X-Content-Type-Options', 'nosniff');
 
     return new NextResponse(imageResponse.body, {
@@ -154,6 +149,9 @@ export async function GET(request: NextRequest) {
     });
   } catch (error) {
     console.error('Error serving avatar:', error);
-    return new NextResponse('Internal Server Error', { status: 500 });
+    return new NextResponse('Internal Server Error', {
+      status: 500,
+      headers: scholarCacheHeaders(false),
+    });
   }
 }

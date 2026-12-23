@@ -1,19 +1,13 @@
 import React from "react";
-import { unstable_cache } from "next/cache";
-import { getCoAuthors } from "@/lib/scholarly";
+import { DEFAULT_SCHOLAR_ID, fetchCoAuthors, keepLastPage } from "@/lib/scholarly";
 import { ClientAnimatedCollaborators } from "./ClientAnimatedCollaborators";
 import { CoAuthor } from "@/types/scholarly";
 
-// Reading this lowers the revalidate time of the page that renders it.
-const retrySoon = unstable_cache(async () => true, ["coauthors-retry"], {
-  revalidate: 300,
-});
-
 export async function AnimatedCollaborators() {
-  const coauthors: CoAuthor[] = await getCoAuthors("ynWS968AAAAJ");
-
-  // An empty list means the Scholar service failed, so don't keep that page for long.
-  if (coauthors.length === 0) await retrySoon();
+  const coauthors = await keepLastPage<CoAuthor[]>(
+    () => fetchCoAuthors(DEFAULT_SCHOLAR_ID),
+    [],
+  );
 
   const people = coauthors.map((author, index: number) => ({
     id: index + 1,

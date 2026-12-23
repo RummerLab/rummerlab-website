@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
+import { API_CACHE_CONTROL, setsOwnCacheControl } from './lib/api-cache';
 
 const ALLOWED_ORIGINS = [
   'https://rummerlab.com',
@@ -49,8 +50,6 @@ const CORS_HEADERS_ALLOW_ALL: Record<string, string> = {
   'Access-Control-Allow-Methods': 'GET, OPTIONS',
   'Access-Control-Allow-Headers': 'Content-Type, Authorization, Accept',
 };
-
-const CACHE_CONTROL_API = 'public, max-age=86400, stale-while-revalidate=3600';
 
 function computeWeakEtag(pathname: string, search: string): string {
   // Keep it short: Next's image optimizer puts this ETag in its cache file name, which must stay
@@ -142,8 +141,8 @@ export function proxy(request: NextRequest) {
       return res;
     }
     Object.entries(CORS_HEADERS_ALLOW_ALL).forEach(([k, v]) => res.headers.set(k, v));
-    if (request.method === 'GET') {
-      res.headers.set('Cache-Control', CACHE_CONTROL_API);
+    if (request.method === 'GET' && !setsOwnCacheControl(pathname)) {
+      res.headers.set('Cache-Control', API_CACHE_CONTROL);
     }
     return res;
   }
