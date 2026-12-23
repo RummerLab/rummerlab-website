@@ -32,6 +32,18 @@ describe('proxy', () => {
     expect(proxy(optReq).status).toBe(403);
   });
 
+  it('lets a preview deployment load its own images, but not another site its images', () => {
+    const previewUrl =
+      'https://rummerlab-git-branch.vercel.app/_next/image?url=%2Fimages%2Ftest.png&w=640&q=75';
+    const requestFrom = (referer: string) =>
+      new NextRequest(previewUrl, {
+        headers: { Host: 'rummerlab-git-branch.vercel.app', Referer: referer },
+      });
+
+    expect(proxy(requestFrom('https://rummerlab-git-branch.vercel.app/gallery')).status).toBe(200);
+    expect(proxy(requestFrom('https://other-project.vercel.app/')).status).toBe(403);
+  });
+
   it('returns 304 when If-None-Match matches weak ETag on /images/*', () => {
     const firstRes = proxy(new NextRequest('https://rummerlab.com/images/logo.png'));
     const etag = firstRes.headers.get('ETag');
