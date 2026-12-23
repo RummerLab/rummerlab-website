@@ -25,8 +25,7 @@ describe('paper search', () => {
     expect(matches('epaulette salmon')).toBe(false);
   });
 
-  it('does not match markup', () => {
-    expect(matches('<i>')).toBe(true);
+  it('leaves title markup out of the searchable text', () => {
     expect(getPaperSearchText(paper)).not.toContain('<');
   });
 

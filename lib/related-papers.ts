@@ -1,4 +1,5 @@
 import { getPaperDisplayName, type Paper } from '@/lib/paper-shared';
+import { getPaperPlainTitle } from '@/lib/paper-title';
 
 export type ResearchTopic =
   | 'environmental-stressors'
@@ -18,12 +19,6 @@ const TOPIC_TITLE_PATTERNS: Record<ResearchTopic, RegExp> = {
     /transgeneration|\bacclimation\b|end-of-century|\bfuture\b|developmental|early life|embryo/i,
 };
 
-const plainTitle = (paper: Paper): string =>
-  (paper.title ?? getPaperDisplayName(paper))
-    .replace(/<[^>]*>/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
-
 /** Newest papers whose title names the topic. Keeps the order of `papers`; drops repeats. */
 export const getPapersForTopic = (
   papers: Paper[],
@@ -34,7 +29,7 @@ export const getPapersForTopic = (
 
   return papers
     .filter((paper) => {
-      const title = plainTitle(paper);
+      const title = getPaperPlainTitle(paper.title ?? getPaperDisplayName(paper));
       const key = title.toLowerCase();
       if (seen.has(key) || !TOPIC_TITLE_PATTERNS[topic].test(title)) return false;
       seen.add(key);
