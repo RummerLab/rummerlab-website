@@ -57,20 +57,5 @@
         "vite": "^8.4.0",
         "vitest": "^5.1.2"
     },
-    "packageManager": "pnpm@10.33.0",
-    "pnpm": {
-        "overrides": {
-            "brace-expansion@1": "1.1.21",
-            "brace-expansion@5": "5.0.12",
-            "cross-spawn": ">=7.1.1 <8",
-            "domutils": ">=4.1.0",
-            "undici": "^7.30.1",
-            "minimatch": ">=11.0.10",
-            "postcss-selector-parser": ">=6.1.5",
-            "vite": ">=7.3.7"
-        },
-        "patchedDependencies": {
-            "braces@3.0.3": "patches/braces@3.0.3.patch"
-        }
-    }
+    "packageManager": "pnpm@10.33.0"
 }
