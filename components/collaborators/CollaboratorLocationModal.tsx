@@ -35,7 +35,7 @@ export function CollaboratorLocationModal({
           type="button"
           autoFocus
           onClick={onClose}
-          className="absolute -right-2 -top-2 rounded-lg p-2 text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lagoon-500 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-100"
+          className="absolute -right-3 -top-3 rounded-lg p-3 text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lagoon-500 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-100"
           aria-label={`Close ${location.university} details`}
         >
           <svg
@@ -50,12 +50,12 @@ export function CollaboratorLocationModal({
         </button>
 
         <div className="pr-8">
-          <h1
+          <h2
             id={titleId}
             className="text-xl font-bold text-gray-900 dark:text-gray-100 sm:text-2xl"
           >
             {location.university}
-          </h1>
+          </h2>
           <p className="mt-1 text-lagoon-600 dark:text-lagoon-400">{location.country}</p>
           <p className="mt-3 text-sm text-muted">
             {location.n} mapped collaborator{location.n === 1 ? '' : 's'} at this institution
@@ -64,9 +64,9 @@ export function CollaboratorLocationModal({
 
         {people.length > 0 ? (
           <div className="mt-6 border-t border-gray-200 pt-4 dark:border-gray-700">
-            <h2 className="mb-3 text-sm font-semibold text-gray-900 dark:text-gray-100">
+            <h3 className="mb-3 text-sm font-semibold text-gray-900 dark:text-gray-100">
               Collaborators
-            </h2>
+            </h3>
             <ul className="divide-y divide-gray-200 dark:divide-gray-800">
               {people.map((person) => (
                 <CollaboratorModalPerson key={`${person.name}-${person.affiliation}`} person={person} />

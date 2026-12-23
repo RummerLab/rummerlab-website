@@ -14,6 +14,7 @@ import {
 import 'maplibre-gl/dist/maplibre-gl.css';
 import './collaborators-map.css';
 import { CollaboratorLocationModal } from '@/components/collaborators/CollaboratorLocationModal';
+import { InstitutionList } from '@/components/collaborators/InstitutionList';
 import {
   collaboratorLocations,
   type CollaboratorLocation,
@@ -71,6 +72,7 @@ export const CollaboratorsMap = () => {
   const clearRotationHandlerRef = useRef<(() => void) | null>(null);
   const scheduleRotationRef = useRef<(() => void) | null>(null);
   const [selectedLocation, setSelectedLocation] = useState<CollaboratorLocation | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const isMapSupported = useSyncExternalStore(subscribeToNothing, getWebGl2Support, () => true);
 
   const totalCollaborators = useMemo(
@@ -259,6 +261,7 @@ export const CollaboratorsMap = () => {
           lon,
           lat,
         });
+        setIsModalOpen(true);
       };
       handlePointClickRef.current = handlePointClick;
 
@@ -357,8 +360,15 @@ export const CollaboratorsMap = () => {
     });
   };
 
+  const handleSelectLocation = (location: CollaboratorLocation) => {
+    setSelectedLocation(location);
+    setIsModalOpen(true);
+  };
+
+  // The dialog stays mounted while it closes: the browser then returns focus to whatever
+  // opened it. Removing an open dialog from the page would drop focus instead.
   const handleCloseModal = () => {
-    setSelectedLocation(null);
+    setIsModalOpen(false);
   };
 
   return (
@@ -373,6 +383,7 @@ export const CollaboratorsMap = () => {
         {!isMapSupported ? (
           <p className="absolute inset-0 flex items-center justify-center rounded-xl bg-gray-900 p-8 text-center text-lg text-gray-100">
             The map can&apos;t be shown because this browser doesn&apos;t support WebGL.
+            The institutions are listed below.
           </p>
         ) : (
           <button
@@ -401,10 +412,16 @@ export const CollaboratorsMap = () => {
         ))}
       </dl>
 
+      <InstitutionList
+        locations={collaboratorLocations}
+        onSelect={handleSelectLocation}
+        defaultOpen={!isMapSupported}
+      />
+
       {selectedLocation && (
         <CollaboratorLocationModal
           location={selectedLocation}
-          isOpen
+          isOpen={isModalOpen}
           onClose={handleCloseModal}
         />
       )}
