@@ -34,7 +34,7 @@ export interface Post {
 export interface PostSource {
   /** Every post, newest first. */
   getAll: () => Post[];
-  /** `null` if there is no such post. Throws on a slug containing `..`. */
+  /** `null` if there is no such post, or the slug is not a plain file name. */
   getBySlug: (slug: string) => Post | null;
   getAllSlugs: () => string[];
 }
@@ -85,8 +85,9 @@ export const createPostSource = (folder: string): PostSource => {
   };
 
   const getBySlug = (slug: string): Post | null => {
-    if (slug.includes('..')) {
-      throw new Error('Invalid slug format');
+    // Anything that could point outside the folder is not a post.
+    if (slug.includes('..') || /[/\\]/.test(slug)) {
+      return null;
     }
 
     const fullPath = path.join(directory, `${slug}.md`);

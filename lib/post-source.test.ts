@@ -43,13 +43,20 @@ describe.each(sources)('$name', ({ source, knownSlug, otherSlug, otherFolder }) 
     expect(source.getBySlug(otherSlug)).toBeNull();
   });
 
-  it('refuses slugs that climb out of its folder', () => {
-    expect(() => source.getBySlug('../package')).toThrow('Invalid slug format');
-    // These files exist, so only the guard stops them being read.
-    expect(() => source.getBySlug('../README')).toThrow('Invalid slug format');
-    expect(() => source.getBySlug(`../${otherFolder}/${otherSlug}`)).toThrow(
-      'Invalid slug format',
-    );
+  it('returns null for slugs that are not a plain file name in its folder', () => {
+    // The README and the other folder's post exist, so only the guard stops them being read.
+    for (const slug of [
+      '../package',
+      '../README',
+      `../${otherFolder}/${otherSlug}`,
+      path.join(process.cwd(), 'README'),
+      `./${knownSlug}`,
+      `..\\${otherFolder}\\${otherSlug}`,
+      `..%2F${otherFolder}%2F${otherSlug}`,
+      'a..b',
+    ]) {
+      expect(source.getBySlug(slug)).toBeNull();
+    }
   });
 });
 
