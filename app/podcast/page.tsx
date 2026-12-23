@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { getAllBlogPosts } from '@/lib/blog';
+import { podcastEpisodes } from '@/lib/post-source';
 import { sanitizeSlugForUrl } from '@/lib/utils';
 import { PageShell } from '@/components/layout/PageShell';
 import { PageHeader } from '@/components/layout/PageHeader';
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 export default function PodcastPage() {
-  const posts = getAllBlogPosts();
+  const posts = podcastEpisodes.getAll();
 
   return (
     <PageShell>

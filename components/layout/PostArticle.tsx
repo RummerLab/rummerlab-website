@@ -5,12 +5,12 @@ import { SiSpotify, SiYoutube } from 'react-icons/si';
 import BlogGallery from '@/components/BlogGallery';
 import { ButtonLink } from '@/components/layout/ButtonLink';
 import { PageShell } from '@/components/layout/PageShell';
-import type { BlogPost } from '@/lib/blog';
+import type { Post } from '@/lib/post-source';
 import { formatDate } from '@/lib/format-date';
 import { sanitizeHtml } from '@/lib/sanitize';
 
 interface PostArticleProps {
-  post: BlogPost;
+  post: Post;
   backHref: string;
   backLabel: string;
 }

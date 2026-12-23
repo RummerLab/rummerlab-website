@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getAllSiteBlogSlugs, getSiteBlogPostBySlug } from '@/lib/site-blog';
+import { labBlogPosts } from '@/lib/post-source';
 import { PostArticle } from '@/components/layout/PostArticle';
 import { sanitizeSlugForUrl } from '@/lib/utils';
 
@@ -9,7 +9,7 @@ interface BlogPostPageProps {
 }
 
 export async function generateStaticParams() {
-  const slugs = getAllSiteBlogSlugs();
+  const slugs = labBlogPosts.getAllSlugs();
   return slugs.map((slug) => ({
     slug,
   }));
@@ -19,7 +19,7 @@ export async function generateMetadata({
   params,
 }: BlogPostPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const post = getSiteBlogPostBySlug(slug);
+  const post = labBlogPosts.getBySlug(slug);
 
   if (!post) {
     return {
@@ -83,7 +83,7 @@ export async function generateMetadata({
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const { slug } = await params;
-  const post = getSiteBlogPostBySlug(slug);
+  const post = labBlogPosts.getBySlug(slug);
 
   if (!post) {
     notFound();
