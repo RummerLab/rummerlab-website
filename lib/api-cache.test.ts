@@ -11,6 +11,9 @@ describe('API cache headers', () => {
       '/api/scholar/abc/collaborators',
       '/api/scholar/abc/publications',
       '/api/publication/abc',
+      '/api/papers/metrics',
+      '/api/scholar/abc/altmetric/10.1000/xyz',
+      '/api/scholar/abc/google-citations/10.1000/xyz',
     ]) {
       expect(setsOwnCacheControl(path)).toBe(true);
       const res = proxy(new NextRequest(`https://rummerlab.com${path}`));
@@ -20,7 +23,7 @@ describe('API cache headers', () => {
   });
 
   it('keeps the daily cache on other API routes', () => {
-    for (const path of ['/api/papers', '/api/media', '/api/scholar/abc/news']) {
+    for (const path of ['/api/papers', '/api/papers/featured', '/api/media', '/api/scholar/abc/news']) {
       const res = proxy(new NextRequest(`https://rummerlab.com${path}`));
       expect(res.headers.get('Cache-Control')).toBe(API_CACHE_CONTROL);
     }

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getPaperMetrics, PAPER_METRICS_REVALIDATE_SECONDS } from '@/lib/paper-metrics';
+import { scholarCacheHeaders } from '@/lib/api-cache';
+import { getPaperMetricsResult } from '@/lib/paper-metrics';
 
 export const revalidate = 86400;
 
@@ -8,14 +9,13 @@ export async function GET(request: NextRequest) {
   const doi = doiParam?.trim() ?? '';
 
   if (!doi) {
-    return NextResponse.json({ message: 'Missing doi' }, { status: 400 });
+    return NextResponse.json(
+      { message: 'Missing doi' },
+      { status: 400, headers: scholarCacheHeaders(false) },
+    );
   }
 
-  const payload = await getPaperMetrics(doi);
+  const { metrics, failed } = await getPaperMetricsResult(doi);
 
-  return NextResponse.json(payload, {
-    headers: {
-      'Cache-Control': `public, s-maxage=${PAPER_METRICS_REVALIDATE_SECONDS}, stale-while-revalidate=${PAPER_METRICS_REVALIDATE_SECONDS}`,
-    },
-  });
+  return NextResponse.json(metrics, { headers: scholarCacheHeaders(!failed) });
 }

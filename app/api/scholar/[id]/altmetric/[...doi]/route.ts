@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { scholarCacheHeaders } from '@/lib/api-cache';
 import { getAllowedScholarIds, isAllowedScholarId } from '@/lib/scholarly';
 
 const CACHE_SECONDS = 86400; // 1 day
@@ -17,10 +18,16 @@ export async function GET(
 
     const allowedIds = await getAllowedScholarIds();
     if (!isAllowedScholarId(id, allowedIds)) {
-      return NextResponse.json({ message: 'Invalid scholar id' }, { status: 400 });
+      return NextResponse.json(
+        { message: 'Invalid scholar id' },
+        { status: 400, headers: scholarCacheHeaders(false) },
+      );
     }
     if (!doi) {
-      return NextResponse.json({ message: 'Missing doi' }, { status: 400 });
+      return NextResponse.json(
+        { message: 'Missing doi' },
+        { status: 400, headers: scholarCacheHeaders(false) },
+      );
     }
 
     const url = `https://api.rummerlab.com/altmetric/${encodeURIComponent(doi)}`;
@@ -31,18 +38,17 @@ export async function GET(
     if (!response.ok) {
       return NextResponse.json(
         { message: 'Upstream request failed', status: response.status },
-        { status: response.status }
+        { status: response.status, headers: scholarCacheHeaders(false) }
       );
     }
 
     const data = await response.json();
-    return NextResponse.json(data, {
-      headers: {
-        'Cache-Control': `public, s-maxage=${CACHE_SECONDS}, stale-while-revalidate=${CACHE_SECONDS}`,
-      },
-    });
+    return NextResponse.json(data, { headers: scholarCacheHeaders(true) });
   } catch (error) {
     console.error(error);
-    return NextResponse.json({ message: 'Error fetching data' }, { status: 500 });
+    return NextResponse.json(
+      { message: 'Error fetching data' },
+      { status: 500, headers: scholarCacheHeaders(false) },
+    );
   }
 }

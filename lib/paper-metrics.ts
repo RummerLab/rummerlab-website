@@ -11,19 +11,38 @@ export interface PaperMetrics {
 
 const API_BASE = 'https://api.rummerlab.com';
 
-const fetchJson = async (url: string): Promise<unknown | null> => {
-  try {
-    const response = await fetch(url, {
-      next: { revalidate: PAPER_METRICS_REVALIDATE_SECONDS },
-      signal: AbortSignal.timeout(20_000),
-      headers: { Accept: 'application/json' },
-    });
-    if (!response.ok) return null;
-    return response.json();
-  } catch {
-    return null;
-  }
+/**
+ * A service's answer that it has no record of a DOI: a 404, or the lab API's
+ * 401 saying the paper was not found or its authors are not on the allowlist.
+ */
+const isNoRecord = async (response: Response): Promise<boolean> => {
+  if (response.status === 404) return true;
+  if (response.status !== 401) return false;
+  const body = (await response.json().catch(() => null)) as { last_fetched_result?: string } | null;
+  return ['not_found', 'author_not_allowed'].includes(body?.last_fetched_result ?? '');
 };
+
+/** Null when there is no record. Throws when the lookup failed. */
+const fetchJson = async (url: string): Promise<unknown | null> => {
+  const response = await fetch(url, {
+    next: { revalidate: PAPER_METRICS_REVALIDATE_SECONDS },
+    signal: AbortSignal.timeout(20_000),
+    headers: { Accept: 'application/json' },
+  });
+  if (response.ok) return response.json();
+  if (await isNoRecord(response)) return null;
+  throw new Error(`${url} returned ${response.status}`);
+};
+
+/** Carries the counts from the lookups that did work. */
+class PaperMetricsError extends Error {
+  constructor(
+    readonly partial: PaperMetrics,
+    cause: unknown,
+  ) {
+    super(`Could not fetch all metrics for ${partial.doi}`, { cause });
+  }
+}
 
 const parsePaperMetrics = (doi: string, bodies: [unknown, unknown, unknown]): PaperMetrics => {
   const [crossrefBody, altmetricBody, gscholarBody] = bodies;
@@ -46,32 +65,67 @@ const parsePaperMetrics = (doi: string, bodies: [unknown, unknown, unknown]): Pa
   return { doi, crossref, altmetric, gscholar };
 };
 
+const emptyMetrics = (doi: string): PaperMetrics => ({
+  doi,
+  crossref: 0,
+  altmetric: 0,
+  gscholar: 0,
+});
+
+// Throws if any lookup failed, so that unstable_cache never stores it as zero.
 const loadPaperMetrics = async (doi: string): Promise<PaperMetrics> => {
-  const trimmed = doi.trim();
-  if (!trimmed) {
-    return { doi: '', crossref: 0, altmetric: 0, gscholar: 0 };
-  }
+  const encoded = encodeURIComponent(doi);
 
-  const encoded = encodeURIComponent(trimmed);
-
-  const bodies = await Promise.all([
+  const results = await Promise.allSettled([
     fetchJson(`https://api.crossref.org/works/${encoded}`),
     fetchJson(`${API_BASE}/altmetric/${encoded}`),
     fetchJson(`${API_BASE}/google-citations/${encoded}`),
   ]);
 
-  return parsePaperMetrics(trimmed, bodies);
+  const [crossref, altmetric, gscholar] = results.map((result) =>
+    result.status === 'fulfilled' ? result.value : null,
+  );
+  const metrics = parsePaperMetrics(doi, [crossref, altmetric, gscholar]);
+
+  const failure = results.find((result) => result.status === 'rejected');
+  if (failure) throw new PaperMetricsError(metrics, failure.reason);
+
+  return metrics;
 };
 
-export const getPaperMetrics = (doi: string): Promise<PaperMetrics> => {
+/** `failed` means some counts are missing and the answer should not be kept for long. */
+export const getPaperMetricsResult = async (
+  doi: string,
+): Promise<{ metrics: PaperMetrics; failed: boolean }> => {
   const trimmed = doi.trim();
   if (!trimmed) {
-    return Promise.resolve({ doi: '', crossref: 0, altmetric: 0, gscholar: 0 });
+    return { metrics: emptyMetrics(''), failed: false };
   }
 
-  return unstable_cache(() => loadPaperMetrics(trimmed), ['paper-metrics', trimmed], {
-    revalidate: PAPER_METRICS_REVALIDATE_SECONDS,
-  })();
+  try {
+    const metrics = await unstable_cache(
+      () => loadPaperMetrics(trimmed),
+      ['paper-metrics', trimmed],
+      { revalidate: PAPER_METRICS_REVALIDATE_SECONDS },
+    )();
+    return { metrics, failed: false };
+  } catch (error) {
+    console.error('Error fetching paper metrics:', error);
+    const metrics = error instanceof PaperMetricsError ? error.partial : emptyMetrics(trimmed);
+    return { metrics, failed: true };
+  }
+};
+
+// Reading this lowers the revalidate time of the page that renders it.
+const retrySoon = unstable_cache(async () => true, ['paper-metrics-retry'], {
+  revalidate: 300,
+});
+
+/** For pages: after a failed lookup the page is regenerated again within minutes. */
+export const getPaperMetrics = async (doi: string): Promise<PaperMetrics> => {
+  const { metrics, failed } = await getPaperMetricsResult(doi);
+  if (failed) await retrySoon();
+  return metrics;
 };
 
 const METRICS_CONCURRENCY = 8;
