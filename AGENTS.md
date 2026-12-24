@@ -100,12 +100,13 @@ Use `cn()` from `lib/utils.ts` only.
 
 ## Images
 
-Use `next/image`. Prefer WebP via the optimizer.
+Use `next/image`. `prebuild` runs `scripts/build-image-sizes.mjs`, which makes every size of the photos in `public/images/` and `public/media-kit/` as WebP (git-ignored `public/images/sized/`), and `lib/image-loader.ts` points to them. Vercel's own image resizing is not used in production, because its allowance can run out and leave photos broken; `next dev` still uses Next's optimizer.
 
 - `preload` only for above-the-fold images (hero, first 1–2 key photos). It replaces the deprecated `priority`.
 - Prefer `fill` with a constrained `sizes` over large fixed dimensions.
-- `quality={85}` unless there is a strong reason for higher.
-- Do not add `deviceSizes` / `imageSizes` in `next.config.ts` without need.
+- Production always uses quality 85, set in the script. Keep `quality={85}` so `next dev` matches.
+- Widths live in `data/image-sizes.json`. Do not add any without need: each one makes a file per photo.
+- Images from other sites load unresized, so keep them small.
 - Files under `public/images/` are stored by browsers and Cloudflare for a year, so give a changed photo a new filename. `next.config.ts` lists them one by one (`lib/image-files.ts`); do not go back to an `/images/:path*` pattern, which also stores "not found" for a year.
 - Gallery/lightbox: lazy thumbnails, bounded `sizes`, no `preload` (except the gallery's first photo).
 
@@ -166,7 +167,7 @@ Before merging any pull request:
 
 <!-- BEGIN:nextjs-agent-rules -->
 
-# This is NOT the Next.js you know
+## This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
 

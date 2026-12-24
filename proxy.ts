@@ -1,7 +1,9 @@
 import { createHash } from 'node:crypto';
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
+import imageSizes from './data/image-sizes.json';
 import { API_CACHE_CONTROL, setsOwnCacheControl } from './lib/api-cache';
+import imageLoader from './lib/image-loader';
 
 const ALLOWED_ORIGINS = [
   'https://rummerlab.com',
@@ -60,6 +62,17 @@ function computeWeakEtag(pathname: string, search: string): string {
   return `W/"${hash.slice(0, 27)}"`;
 }
 
+const IMAGE_WIDTHS = [...imageSizes.imageSizes, ...imageSizes.deviceSizes];
+
+/** Where a photo now lives if its address is an old `/_next/image` one, or null if it has no copy. */
+function getSizedImagePath(params: URLSearchParams): string | null {
+  const src = params.get('url') ?? '';
+  const width = Number(params.get('w'));
+  if (!IMAGE_WIDTHS.includes(width)) return null;
+  const sized = imageLoader({ src, width });
+  return sized === src ? null : sized;
+}
+
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   const origin = request.headers.get('Origin') ?? getOriginFromReferer(request.headers.get('Referer'));
@@ -98,6 +111,12 @@ export function proxy(request: NextRequest) {
 
     // Do not override Cache-Control / ETag on Next.js image optimizer (dev cache + warnings).
     if (isNextImage) {
+      // Production makes its own sizes, but pages opened before that change, and other sites, still
+      // ask for the old addresses.
+      const sizedPath =
+        process.env.NODE_ENV === 'production' ? getSizedImagePath(request.nextUrl.searchParams) : null;
+      if (sizedPath) return NextResponse.redirect(new URL(sizedPath, request.url));
+
       const res = NextResponse.next();
       const cors = getCorsHeaders(request.headers.get('Origin'));
       Object.entries(cors).forEach(([k, v]) => res.headers.set(k, v));

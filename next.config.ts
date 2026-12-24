@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next'
+import imageSizes from './data/image-sizes.json'
 import { getImageSources } from './lib/image-files'
 import { REMOTE_IMAGE_PATTERNS } from './lib/image-hosts'
 import { SECURITY_HEADERS } from './lib/security-headers'
@@ -6,8 +7,12 @@ import { SECURITY_HEADERS } from './lib/security-headers'
 const config: NextConfig = {
   images: {
     qualities: [75, 85],
-    deviceSizes: [640, 828, 1080, 1200, 1920],
-    imageSizes: [16, 32, 64, 128, 256, 384],
+    ...imageSizes,
+    // Photos are resized by `prebuild`, not by Vercel, which limits how many it will make.
+    // `next dev` has no such limit and keeps Next's own optimizer.
+    ...(process.env.NODE_ENV === 'development'
+      ? {}
+      : { loader: 'custom' as const, loaderFile: './lib/image-loader.ts' }),
     remotePatterns: REMOTE_IMAGE_PATTERNS,
   },
   async redirects() {
