@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { NextRequest } from 'next/server';
 import { proxy } from '@/proxy';
 
@@ -119,6 +119,34 @@ describe('proxy', () => {
     expect(res.status).toBe(200);
     expect(res.headers.get('Access-Control-Allow-Origin')).toBe('https://jodierummer.com');
     expect(res.headers.get('Cache-Control')).toBeNull();
+  });
+
+  describe('old /_next/image addresses in production', () => {
+    beforeEach(() => {
+      vi.stubEnv('NODE_ENV', 'production');
+    });
+
+    afterEach(() => {
+      vi.unstubAllEnvs();
+    });
+
+    const getLocation = (url: string, w = '640') => {
+      const query = new URLSearchParams({ url, w, q: '85' });
+      return proxy(new NextRequest(`https://rummerlab.com/_next/image?${query}`)).headers.get('Location');
+    };
+
+    it('redirects to the copy made by the build', () => {
+      expect(getLocation('/images/gallery/shark.jpg')).toBe(
+        'https://rummerlab.com/images/sized/640/images/gallery/shark.jpg.webp',
+      );
+    });
+
+    it('never redirects to another site, an unknown width or a file without copies', () => {
+      expect(getLocation('https://evil.example/images/a.png')).toBeNull();
+      expect(getLocation('//evil.example/images/a.png')).toBeNull();
+      expect(getLocation('/images/gallery/shark.jpg', '641')).toBeNull();
+      expect(getLocation('/images/icon.svg')).toBeNull();
+    });
   });
 
   it('sets permissive CORS headers on public read-only /api/papers endpoints', () => {
