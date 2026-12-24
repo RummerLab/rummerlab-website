@@ -95,10 +95,8 @@ export default function AboutPage() {
         <div className="prose prose-xl max-w-[65ch] dark:prose-invert prose-p:first:mt-0">
             <p>
               RummerLab is a marine science research group led by{' '}
-              <strong>Professor Jodie Rummer</strong> at the{' '}
-              <strong>
-                ARC Centre of Excellence for Coral Reef Studies, James Cook University
-              </strong>
+              <strong>Professor Jodie Rummer</strong> at{' '}
+              <strong>James Cook University</strong>
               , Townsville, Australia. Our team spans PhD students, postdoctoral researchers,
               honours students, and international collaborators united by a shared fascination
               with how aquatic animals function — and how they might (or might not) cope with

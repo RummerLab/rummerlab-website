@@ -38,7 +38,7 @@ export default function EnvironmentalStressorsPage() {
         photo={{ src: '/images/gallery/blacktip-shark-temperature-tolerance-research-french-polynesia-vierus.jpg', alt: 'Checking a blacktip shark during a temperature tolerance trial' }}
      >
         <p>
-          Early in my research career, I conducted a rigorous assessment of the physiological responses to decompression stress caused by fishing, injuries resulting from swim bladder overexpansion and gas embolisms. This seminal research has been well cited and is utilized as a model for fisheries management surrounding catch-and-release protocols and conservation organizations worldwide.
+          Early in her research career, Professor Jodie Rummer conducted a rigorous assessment of the physiological responses to decompression stress caused by fishing, injuries resulting from swim bladder overexpansion and gas embolisms. This seminal research has been well cited and is utilized as a model for fisheries management surrounding catch-and-release protocols and conservation organizations worldwide.
         </p>
         <h2>Key Publications</h2>
         <ul>
@@ -52,21 +52,21 @@ export default function EnvironmentalStressorsPage() {
         </ul>
         <h2>Recent Research Focus</h2>
         <p>
-          More recently, I have standardized techniques for estimating whole animal resting and maximum metabolic rates during exposure to various types of environmental (temperature, hypoxia, and elevated CO2 to simulate ocean acidification) or exercise-induced stress.
+          More recently, Professor Rummer has standardized techniques for estimating whole animal resting and maximum metabolic rates during exposure to various types of environmental (temperature, hypoxia, and elevated CO2 to simulate ocean acidification) or exercise-induced stress.
         </p>
       </TopicSection>
       <TopicSection title="Thermal Acclimation Studies"
         photo={{ src: '/images/gallery/dr-rummer-epaulette-shark-measurement-grumpy-turtle.jpg', alt: 'Measuring an epaulette shark' }}
      >
         <p>
-          I have also made conclusions as to the temporal scale of thermal acclimation and metabolic performance in coral reef fishes and how this relates to temperature preference, a link crucial to developing management strategies for the conservation of marine biodiversity and the sustainable use of marine fisheries, especially in the advent of climate change.
+          Professor Rummer has also made conclusions as to the temporal scale of thermal acclimation and metabolic performance in coral reef fishes and how this relates to temperature preference, a link crucial to developing management strategies for the conservation of marine biodiversity and the sustainable use of marine fisheries, especially in the advent of climate change.
         </p>
       </TopicSection>
       <TopicSection title="Larval Fish Research"
         photo={{ src: '/images/gallery/epaulette-shark-research-specimen-heron-island-grumpy-turtle.jpg', alt: 'Epaulette shark in a net at Heron Island' }}
      >
         <p>
-          While much of my whole-animal work has been done on adult fishes, I have integrated several studies on larval fishes into my program. I recently collaborated with Dr. Shaun Killen to understand the tradeoffs between dominant behaviours and aerobic metabolic scope in larval coral reef damselfish.
+          While much of her whole-animal work has been done on adult fishes, Professor Rummer has integrated several studies on larval fishes into her program. She recently collaborated with Dr. Shaun Killen to understand the tradeoffs between dominant behaviours and aerobic metabolic scope in larval coral reef damselfish.
         </p>
       </TopicSection>
     </TopicPage>
