@@ -3,7 +3,7 @@ import { NextRequest } from 'next/server';
 import { proxy } from '@/proxy';
 
 describe('proxy', () => {
-  it('allows trusted origins on /images/* and returns ETag and Cache-Control headers', () => {
+  it('allows trusted origins on /images/* and returns an ETag', () => {
     const req = new NextRequest('https://rummerlab.com/images/test.png', {
       method: 'GET',
       headers: {
@@ -14,7 +14,8 @@ describe('proxy', () => {
     const res = proxy(req);
     expect(res.status).toBe(200);
     expect(res.headers.get('ETag')).toMatch(/^W\/".+"$/);
-    expect(res.headers.get('Cache-Control')).toContain('max-age=31536000');
+    // The proxy cannot tell whether the file exists, so it must not ask for it to be stored.
+    expect(res.headers.get('Cache-Control')).toBeNull();
     expect(res.headers.get('Access-Control-Allow-Origin')).toBe('https://physioshark.org');
   });
 
