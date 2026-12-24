@@ -14,6 +14,6 @@ export const getImageSources = (publicDir = path.join(process.cwd(), 'public')):
       const file = path.relative(publicDir, path.join(entry.parentPath, entry.name));
       const url = file.split(path.sep).map(encodeURIComponent).join('/');
       // These characters have a meaning in a `source` pattern.
-      return `/${url.replace(/[()*!']/g, '\\$&')}`;
+      return `/${url.replace(/[\\()*!']/g, '\\$&')}`;
     })
     .sort();
