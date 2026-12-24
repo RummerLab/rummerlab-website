@@ -80,7 +80,10 @@
         },
         {
           "name": "Dr. Andrea Morash",
-          "affiliation": "Mount Allison University (formerly CSIRO / University of Tasmania)"
+          "affiliation": "Mount Allison University (formerly CSIRO / University of Tasmania)",
+          "institutions": [
+            "Mount Allison University"
+          ]
         },
         {
           "name": "Dr. Andy Hoey",
@@ -143,7 +146,10 @@
         },
         {
           "name": "Kevin Hultine",
-          "affiliation": "Department of Research, Conservation and Collections",
+          "affiliation": "Director of Research, Desert Botanical Garden",
+          "institutions": [
+            "Desert Botanical Garden"
+          ],
           "url": "https://scholar.google.com/citations?user=04hEUKIAAAAJ",
           "scholarId": "04hEUKIAAAAJ"
         },
@@ -174,7 +180,10 @@
         },
         {
           "name": "Nann Fangue",
-          "affiliation": "Professor of Physiological Ecology",
+          "affiliation": "Professor of Physiological Ecology, University of California, Davis",
+          "institutions": [
+            "University of California Davis"
+          ],
           "url": "https://scholar.google.com/citations?user=PboAGsMAAAAJ",
           "scholarId": "PboAGsMAAAAJ"
         },
@@ -247,7 +256,10 @@
         },
         {
           "name": "Wayne Bennett",
-          "affiliation": "Professor of Physiology",
+          "affiliation": "Professor of Physiology, University of West Florida",
+          "institutions": [
+            "University of West Florida"
+          ],
           "url": "https://scholar.google.com/citations?user=RsyJKNQAAAAJ",
           "scholarId": "RsyJKNQAAAAJ"
         }
@@ -283,7 +295,10 @@
         },
         {
           "name": "Dr. Michael Berenbrink",
-          "affiliation": "University of Liverpool, UK"
+          "affiliation": "University of Liverpool, UK",
+          "institutions": [
+            "University of Liverpool"
+          ]
         },
         {
           "name": "Dr. Rui Rosa",
@@ -296,7 +311,10 @@
         },
         {
           "name": "Prof. Claudiu Supuran",
-          "affiliation": "Università degli Studi di Firenze"
+          "affiliation": "Università degli Studi di Firenze",
+          "institutions": [
+            "Università degli Studi di Firenze"
+          ]
         },
         {
           "name": "Prof. David McKenzie",
@@ -384,7 +402,10 @@
         },
         {
           "name": "Dr. John Hyde",
-          "affiliation": "NOAA Southwest Fisheries Science Center, USA"
+          "affiliation": "NOAA Southwest Fisheries Science Center, USA",
+          "institutions": [
+            "NOAA Southwest Fisheries Science Center"
+          ]
         },
         {
           "name": "Dr. John Mandelman",
@@ -404,15 +425,24 @@
         },
         {
           "name": "Dr. Jonathan Wilson",
-          "affiliation": "Wilfrid Laurier University, Canada"
+          "affiliation": "Wilfrid Laurier University, Canada",
+          "institutions": [
+            "Wilfrid Laurier University"
+          ]
         },
         {
           "name": "Dr. Martin Tresguerres",
-          "affiliation": "Scripps Institution of Oceanography, UC San Diego"
+          "affiliation": "Scripps Institution of Oceanography, UC San Diego",
+          "institutions": [
+            "Scripps Institution of Oceanography"
+          ]
         },
         {
           "name": "Dr. Rich Brill",
-          "affiliation": "Virginia Institute of Marine Science / NOAA"
+          "affiliation": "Virginia Institute of Marine Science / NOAA",
+          "institutions": [
+            "Virginia Institute of Marine Science"
+          ]
         },
         {
           "name": "Dr. Sandra Binning",
@@ -488,7 +518,10 @@
         },
         {
           "name": "Prof. Shuhong Wang",
-          "affiliation": "Jimei University, China"
+          "affiliation": "Jimei University, China",
+          "institutions": [
+            "Jimei University"
+          ]
         }
       ]
     }

@@ -43,6 +43,8 @@ export const collaboratorLocations: CollaboratorLocation[] = [
   { university: 'University of Montreal', country: 'Canada', lon: -73.612, lat: 45.503, n: 1 },
   { university: 'University of Saskatchewan', country: 'Canada', lon: -106.635, lat: 52.133, n: 2 },
   { university: 'Dalhousie University', country: 'Canada', lon: -63.591, lat: 44.636, n: 1 },
+  { university: 'Mount Allison University', country: 'Canada', lon: -64.373, lat: 45.899, n: 1 },
+  { university: 'Wilfrid Laurier University', country: 'Canada', lon: -80.528, lat: 43.474, n: 1 },
   { university: 'University of Miami', country: 'USA', lon: -80.2746, lat: 25.7179, n: 2 },
   { university: 'University of Massachusetts Boston', country: 'USA', lon: -71.039, lat: 42.314, n: 1 },
   { university: 'New England Aquarium', country: 'USA', lon: -71.05, lat: 42.359, n: 1 },
@@ -56,6 +58,9 @@ export const collaboratorLocations: CollaboratorLocation[] = [
   { university: 'University of Alaska Anchorage', country: 'USA', lon: -149.867, lat: 61.19, n: 1 },
   { university: 'University of West Florida', country: 'USA', lon: -87.216, lat: 30.549, n: 1 },
   { university: 'Desert Botanical Garden', country: 'USA', lon: -111.944, lat: 33.461, n: 1 },
+  { university: 'Scripps Institution of Oceanography', country: 'USA', lon: -117.254, lat: 32.866, n: 1 },
+  { university: 'NOAA Southwest Fisheries Science Center', country: 'USA', lon: -117.253, lat: 32.87, n: 1 },
+  { university: 'Virginia Institute of Marine Science', country: 'USA', lon: -76.5, lat: 37.248, n: 1 },
   // Brazil — paper coauthors / Brazilian network (Camilo M. Ferreira at UFBA;
   // Ana Barbosa Martins trained at UFMA and coauthored with RummerLab)
   {
@@ -76,11 +81,13 @@ export const collaboratorLocations: CollaboratorLocation[] = [
   // Europe
   { university: 'University of Glasgow', country: 'UK', lon: -4.2899, lat: 55.8728, n: 2 },
   { university: 'University of Exeter', country: 'UK', lon: -3.5351, lat: 50.7371, n: 1 },
+  { university: 'University of Liverpool', country: 'UK', lon: -2.966, lat: 53.406, n: 1 },
   { university: 'University of Oslo', country: 'Norway', lon: 10.7207, lat: 59.9399, n: 2 },
   { university: 'University of Antwerp', country: 'Belgium', lon: 4.401, lat: 51.222, n: 1 },
   { university: 'Université de Perpignan / CNRS', country: 'France', lon: 2.898, lat: 42.683, n: 2 },
   { university: 'Université de Montpellier / MARBEC', country: 'France', lon: 3.876, lat: 43.611, n: 2 },
   { university: 'University of Copenhagen', country: 'Denmark', lon: 12.572, lat: 55.703, n: 1 },
+  { university: 'Università degli Studi di Firenze', country: 'Italy', lon: 11.26, lat: 43.778, n: 1 },
   { university: 'University of Lisbon (FCUL)', country: 'Portugal', lon: -9.156, lat: 38.756, n: 2 },
 
   // Middle East / Asia
@@ -93,4 +100,5 @@ export const collaboratorLocations: CollaboratorLocation[] = [
   },
   { university: 'New York University Abu Dhabi', country: 'United Arab Emirates', lon: 54.434, lat: 24.524, n: 1 },
   { university: 'University of Hong Kong', country: 'Hong Kong', lon: 114.1366, lat: 22.2831, n: 1 },
+  { university: 'Jimei University', country: 'China', lon: 118.097, lat: 24.58, n: 1 },
 ];
