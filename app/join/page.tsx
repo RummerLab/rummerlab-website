@@ -20,7 +20,7 @@ const POSITIONS = [
   },
   {
     title: 'Postdoctoral Fellows',
-    text: 'We welcome inquiries from potential postdoctoral fellows. We encourage candidates to contact us with their research interests and to explore funding opportunities through NSERC and other agencies.',
+    text: "We welcome inquiries from potential postdoctoral fellows. We encourage candidates to contact us with their research interests and to explore funding opportunities, such as the Australian Research Council's early career fellowships or, for eligible Canadian applicants, the Canada Postdoctoral Research Award.",
   },
   {
     title: 'Undergraduate Students',
