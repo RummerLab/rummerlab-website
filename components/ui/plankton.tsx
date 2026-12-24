@@ -67,22 +67,33 @@ export const PlanktonCore = ({
     let isTabHidden = document.hidden;
     let prefersReducedMotion = reducedMotionQuery.matches;
 
+    // Particles, edges and the mouse all work in CSS pixels. Only the drawing buffer
+    // is scaled, so that edges stay crisp on high-resolution screens.
+    let width = 0;
+    let height = 0;
+    let pixelRatioQuery: MediaQueryList | null = null;
+
     const updateCanvasSize = () => {
-      canvas.width = canvas.clientWidth;
-      canvas.height = canvas.clientHeight;
+      width = canvas.clientWidth;
+      height = canvas.clientHeight;
+      const pixelRatio = Math.max(1, Math.min(window.devicePixelRatio, 2));
+      canvas.width = Math.round(width * pixelRatio);
+      canvas.height = Math.round(height * pixelRatio);
+      // Sets the scale outright, so repeated resizes cannot compound it.
+      ctx.setTransform(canvas.width / width || 1, 0, 0, canvas.height / height || 1, 0, 0);
     };
 
     const initParticles = () => {
       particles.current = [];
       const particleCount = Math.min(
-        Math.floor((canvas.width * canvas.height) / 10000) * particleDensity,
+        Math.floor((width * height) / 10000) * particleDensity,
         500,
       );
 
       for (let i = 0; i < particleCount; i++) {
         particles.current.push({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height,
+          x: Math.random() * width,
+          y: Math.random() * height,
           size: Math.random() * (maxSize - minSize) + minSize,
           speedX: Math.random() * 0.3 - 0.15,
           speedY: Math.random() * 0.3 - 0.15,
@@ -115,9 +126,9 @@ export const PlanktonCore = ({
       }
       const time = timeRef.current;
 
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.clearRect(0, 0, width, height);
       ctx.fillStyle = background;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillRect(0, 0, width, height);
 
       const { x: mouseX, y: mouseY } = mouseRef.current;
 
@@ -166,10 +177,10 @@ export const PlanktonCore = ({
           particle.x += particle.speedX + wobble * 0.05;
           particle.y += particle.speedY;
 
-          if (particle.x < 0) particle.x = canvas.width;
-          if (particle.x > canvas.width) particle.x = 0;
-          if (particle.y < 0) particle.y = canvas.height;
-          if (particle.y > canvas.height) particle.y = 0;
+          if (particle.x < 0) particle.x = width;
+          if (particle.x > width) particle.x = 0;
+          if (particle.y < 0) particle.y = height;
+          if (particle.y > height) particle.y = 0;
 
           particle.speedX *= 0.98;
           particle.speedY *= 0.98;
@@ -242,6 +253,20 @@ export const PlanktonCore = ({
       }
     };
 
+    // Moving to another screen can change the pixel ratio without a resize event.
+    // Redraw the same particles into a buffer of the new size.
+    const handlePixelRatioChange = () => {
+      updateCanvasSize();
+      drawFrame(0, false);
+      watchPixelRatio();
+    };
+
+    // A resolution query only reports leaving one ratio, so make a new one each time.
+    const watchPixelRatio = () => {
+      pixelRatioQuery = window.matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`);
+      pixelRatioQuery.addEventListener("change", handlePixelRatioChange, { once: true });
+    };
+
     const handleVisibilityChange = () => {
       isTabHidden = document.hidden;
       if (isTabHidden) {
@@ -299,6 +324,7 @@ export const PlanktonCore = ({
     reducedMotionQuery.addEventListener("change", handleReducedMotionChange);
 
     updateCanvasSize();
+    watchPixelRatio();
     initParticles();
     if (prefersReducedMotion) {
       drawFrame(0, false);
@@ -312,6 +338,7 @@ export const PlanktonCore = ({
       window.removeEventListener("resize", handleResize);
       document.removeEventListener("visibilitychange", handleVisibilityChange);
       reducedMotionQuery.removeEventListener("change", handleReducedMotionChange);
+      pixelRatioQuery?.removeEventListener("change", handlePixelRatioChange);
       if (supportsContentVisibility) {
         canvas.removeEventListener(
           "contentvisibilityautostatechange",
