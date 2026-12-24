@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next'
+import { getImageSources } from './lib/image-files'
 import { REMOTE_IMAGE_PATTERNS } from './lib/image-hosts'
 import { SECURITY_HEADERS } from './lib/security-headers'
 
@@ -71,10 +72,8 @@ const config: NextConfig = {
         source: '/:path*',
         headers: [...SECURITY_HEADERS],
       },
-      {
-        source: '/images/:path*',
-        headers: staticImageHeaders,
-      },
+      // One rule per file, so that a missing image is never stored for a year.
+      ...getImageSources().map((source) => ({ source, headers: staticImageHeaders })),
     ];
   },
 }

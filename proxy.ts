@@ -88,7 +88,7 @@ export function proxy(request: NextRequest) {
   // Hotlink protection for assets: block if Referer/Origin present and not allowed
   if (isAssetRoute && request.method === 'GET') {
     if (origin && !isAllowedOrigin(origin) && !isSameHost(origin, request)) {
-      // Never cacheable: next.config.ts gives /images/* a year, and a CDN that stores this refusal
+      // Never cacheable: next.config.ts gives images a year, and a CDN that stores this refusal
       // would then serve it to the site's own visitors in place of the photo.
       return new NextResponse('Forbidden', {
         status: 403,
@@ -124,8 +124,9 @@ export function proxy(request: NextRequest) {
     }
 
     const res = NextResponse.next();
+    // Cache-Control comes from next.config.ts: only images that exist may be stored for long, and
+    // this runs before anyone knows whether the file is there.
     res.headers.set('ETag', etag);
-    res.headers.set('Cache-Control', CACHE_CONTROL_ASSETS);
     const cors = getCorsHeaders(request.headers.get('Origin'));
     Object.entries(cors).forEach(([k, v]) => res.headers.set(k, v));
     return res;

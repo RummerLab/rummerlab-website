@@ -106,6 +106,7 @@ Use `next/image`. Prefer WebP via the optimizer.
 - Prefer `fill` with a constrained `sizes` over large fixed dimensions.
 - `quality={85}` unless there is a strong reason for higher.
 - Do not add `deviceSizes` / `imageSizes` in `next.config.ts` without need.
+- Files under `public/images/` are stored by browsers and Cloudflare for a year, so give a changed photo a new filename. `next.config.ts` lists them one by one (`lib/image-files.ts`); do not go back to an `/images/:path*` pattern, which also stores "not found" for a year.
 - Gallery/lightbox: lazy thumbnails, bounded `sizes`, no `preload` (except the gallery's first photo).
 
 ## Security
