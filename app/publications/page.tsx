@@ -1,4 +1,4 @@
-import { FeaturedCoverImages } from '@/components/publications/FeaturedCoverImages';
+import { FeaturedPapers } from '@/components/publications/FeaturedPapers';
 import { OtherPublications } from '@/components/publications/OtherPublications';
 import { PublicationsBrowser } from '@/components/publications/PublicationsBrowser';
 import { PublicationsLinks } from '@/components/publications/PublicationsLinks';
@@ -65,7 +65,7 @@ export default async function Publications() {
 
       <PublicationsBrowser papers={journalPapers} metricsByDoi={metricsByDoi} />
       <OtherPublications papers={otherPapers} />
-      <FeaturedCoverImages />
+      <FeaturedPapers />
     </PageShell>
   );
 }
