@@ -10,6 +10,11 @@ export interface CollaboratorPerson {
   name: string;
   affiliation: string;
   /**
+   * Public page the affiliation was checked against. The Scholar sync leaves the
+   * affiliation alone when this is set.
+   */
+  affiliationSource?: string;
+  /**
    * Map institutions this person is listed under: exact `university` values from
    * `data/collaborator-locations.ts`, taken only from what `affiliation` says.
    * Leave unset if it names no institution on the map.

@@ -88,6 +88,7 @@ export const collaboratorLocations: CollaboratorLocation[] = [
   { university: 'Université de Montpellier / MARBEC', country: 'France', lon: 3.876, lat: 43.611, n: 2 },
   { university: 'University of Copenhagen', country: 'Denmark', lon: 12.572, lat: 55.703, n: 1 },
   { university: 'Università degli Studi di Firenze', country: 'Italy', lon: 11.26, lat: 43.778, n: 1 },
+  { university: 'University of Oldenburg', country: 'Germany', lon: 8.18, lat: 53.147, n: 1 },
   { university: 'University of Lisbon (FCUL)', country: 'Portugal', lon: -9.156, lat: 38.756, n: 2 },
 
   // Middle East / Asia
