@@ -5,7 +5,7 @@ import Footer from '@/components/Footer'
 import { Analytics } from "@vercel/analytics/react"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import { Archivo } from "next/font/google"
-import { GoogleAnalytics } from '@next/third-parties/google'
+import { SiteAnalytics } from '@/components/SiteAnalytics'
 
 const archivo = Archivo({
   subsets: ["latin"],
@@ -72,9 +72,7 @@ export default function RootLayout({
         <Footer />
         <Analytics />
         <SpeedInsights />
-        {process.env.NEXT_PUBLIC_GA_PROPERTY_ID && (
-          <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_PROPERTY_ID} />
-        )}
+        <SiteAnalytics gaId={process.env.NEXT_PUBLIC_GA_PROPERTY_ID} />
       </body>
     </html>
   )
