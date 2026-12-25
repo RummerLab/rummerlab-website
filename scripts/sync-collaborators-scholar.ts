@@ -2,6 +2,7 @@
  * Refresh curated collaborators.json from Google Scholar coauthors.
  *
  * Updates matching people (affiliation, scholarId, Scholar URL).
+ * Leaves the affiliation alone for anyone with an `affiliationSource`.
  * Prints Scholar coauthors not yet in the list.
  * Pass --add to append unmatched coauthors into a region by affiliation.
  * Never sets `institutions` (the map assignment); it prints who to check by hand.
@@ -20,6 +21,7 @@ const CATALOG_PATH = path.join(process.cwd(), 'data', 'collaborators.json');
 interface CollaboratorPerson {
   name: string;
   affiliation: string;
+  affiliationSource?: string;
   institutions?: string[];
   url?: string;
   scholarId?: string;
@@ -59,7 +61,8 @@ const nameKey = (name: string): string => {
   return `${parts[parts.length - 1]}|${parts[0][0]}`;
 };
 
-const regionForAffiliation = (affiliation: string): string => {
+/** Undefined when the affiliation does not say where it is, such as a bare job title. */
+const regionForAffiliation = (affiliation: string): string | undefined => {
   const a = affiliation.toLowerCase();
   if (
     /hawaii|french polynesia|auckland|otago|james cook|queensland|sydney|macquarie|tasmania|griffith|deakin|aims|australian institute|unsw|new south wales|sardi|south australian|csiro|moorea|criobe|australia|new zealand/.test(
@@ -85,7 +88,7 @@ const regionForAffiliation = (affiliation: string): string => {
   if (/hong kong|china|jimei|abu dhabi|kaust|saudi|asia|japan|singapore/.test(a)) {
     return 'asia';
   }
-  return 'oceania';
+  return undefined;
 };
 
 const main = async () => {
@@ -119,7 +122,11 @@ const main = async () => {
       matchedKeys.add(normalizeName(match.name));
 
       let changed = false;
-      if (match.affiliation && match.affiliation !== person.affiliation) {
+      if (
+        match.affiliation &&
+        match.affiliation !== person.affiliation &&
+        !person.affiliationSource
+      ) {
         person.affiliation = match.affiliation;
         changed = true;
         toCheck.push(
@@ -147,10 +154,8 @@ const main = async () => {
   if (shouldAdd && unmatched.length > 0) {
     for (const coauthor of unmatched) {
       const regionId = regionForAffiliation(coauthor.affiliation || '');
-      let region = catalog.regions.find((entry) => entry.id === regionId);
-      if (!region) {
-        region = catalog.regions[0];
-      }
+      const region =
+        catalog.regions.find((entry) => entry.id === regionId) ?? catalog.regions[0];
       region.people.push({
         name: coauthor.name,
         affiliation: coauthor.affiliation || '',
@@ -159,7 +164,7 @@ const main = async () => {
           : undefined,
         scholarId: coauthor.scholar_id,
       });
-      toCheck.push(`${coauthor.name} | ${coauthor.affiliation || '(no affiliation)'} | new`);
+      toCheck.push(`${coauthor.name} | ${coauthor.affiliation || '(no affiliation)'} | new, ${regionId ? 'in' : 'region unknown, put in'} ${region.title}`);
     }
   }
 
@@ -187,7 +192,7 @@ const main = async () => {
 
   if (toCheck.length > 0) {
     console.log(
-      `\nCheck "institutions" in data/collaborators.json for ${toCheck.length} new or changed collaborator(s):`,
+      `\nCheck "institutions" and the region in data/collaborators.json for ${toCheck.length} new or changed collaborator(s):`,
     );
     for (const line of toCheck) {
       console.log(`- ${line}`);
