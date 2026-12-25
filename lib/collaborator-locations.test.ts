@@ -58,6 +58,37 @@ describe('collaborator institutions', () => {
     }
   });
 
+  it('files each person under a region where they have an institution', () => {
+    const regionByCountry: Record<string, string> = {
+      Australia: 'oceania',
+      'New Zealand': 'oceania',
+      'French Polynesia': 'oceania',
+      Canada: 'north-america',
+      UK: 'europe',
+      Norway: 'europe',
+      France: 'europe',
+      Denmark: 'europe',
+      Germany: 'europe',
+      Italy: 'europe',
+      Portugal: 'europe',
+      China: 'asia',
+      'Hong Kong': 'asia',
+      'United Arab Emirates': 'asia',
+      USA: 'north-america',
+    };
+
+    for (const region of collaboratorsCatalog.regions) {
+      for (const person of region.people) {
+        if (!person.institutions) continue;
+        const regions = collaboratorLocations
+          .filter(({ university }) => person.institutions?.includes(university))
+          .map(({ country }) => regionByCountry[country]);
+
+        expect(regions, person.name).toContain(region.id);
+      }
+    }
+  });
+
   it.each([
     ['Australian Institute of Marine Science', ['Bridie J.M. Allan', 'Connor Gervais']],
     [
