@@ -5,6 +5,7 @@ import {
   PAPERS_ORIGIN,
   type Paper,
 } from '@/lib/paper-shared';
+import { getPaperPlainTitle } from '@/lib/paper-title';
 import { getPapers } from '@/lib/papers';
 
 const escapeXml = (value: string): string =>
@@ -29,13 +30,14 @@ export const buildPublicationsRss = (origin = PAPERS_ORIGIN): string => {
   const feedUrl = `${origin}/publications/feed.xml`;
   const items = papers
     .map((paper) => {
-      const title = escapeXml(getPaperDisplayName(paper));
+      const plainTitle = getPaperPlainTitle(getPaperDisplayName(paper));
+      const title = escapeXml(plainTitle);
       const link = escapeXml(getPaperDetailUrl(paper.filename, origin));
       const pdfPath = getSafePaperPdfHref(paper.url);
       const pdfUrl = pdfPath ? escapeXml(`${origin}${pdfPath}`) : '';
       const description = escapeXml(
         paper.abstract ??
-          `${getPaperDisplayName(paper)}${paper.journal ? ` — ${paper.journal}` : ''}`,
+          `${plainTitle}${paper.journal ? ` — ${paper.journal}` : ''}`,
       );
       const pubDate = paperPubDate(paper);
       const doi = paper.doi ? `<category domain="doi">${escapeXml(paper.doi)}</category>` : '';

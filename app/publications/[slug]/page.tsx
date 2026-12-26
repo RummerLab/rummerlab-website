@@ -19,7 +19,7 @@ import {
 import { getPaperBySlug, getPapers } from '@/lib/papers';
 import { buildScholarlyArticleSchema } from '@/lib/schema/publications';
 import { getCleanAbstract } from '@/lib/paper-abstract';
-import { sanitizePaperTitleHtml } from '@/lib/paper-title';
+import { getPaperPlainTitle, sanitizePaperTitleHtml } from '@/lib/paper-title';
 
 interface PublicationDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -42,10 +42,11 @@ export async function generateMetadata({
     return { title: 'Publication Not Found | RummerLab' };
   }
 
-  const title = `${getPaperDisplayName(paper)} | RummerLab`;
+  const plainTitle = getPaperPlainTitle(getPaperDisplayName(paper));
+  const title = `${plainTitle} | RummerLab`;
   const description =
     (paper.abstract && getCleanAbstract(paper.abstract).slice(0, 160)) ??
-    `${getPaperDisplayName(paper)} — ${paper.journal ?? paper.book ?? 'RummerLab publication'}.`;
+    `${plainTitle} — ${paper.journal ?? paper.book ?? 'RummerLab publication'}.`;
   const url = `${PAPERS_ORIGIN}${getPaperDetailPath(paper.filename)}`;
 
   return {

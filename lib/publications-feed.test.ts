@@ -15,6 +15,12 @@ describe('buildPublicationsRss', () => {
     expect(xml).toContain('<guid isPermaLink="true">https://rummerlab.com/publications/');
   });
 
+  it('leaves italic markup out of titles', () => {
+    const xml = buildPublicationsRss('https://rummerlab.com');
+    expect(xml).toContain('Hemiscyllium ocellatum');
+    expect(xml).not.toMatch(/&lt;\/?i&gt;/);
+  });
+
   it('escapes XML special characters and includes PDF enclosures where available', () => {
     const xml = buildPublicationsRss('https://rummerlab.com');
     expect(xml).toContain('<enclosure url="https://rummerlab.com/papers/');
