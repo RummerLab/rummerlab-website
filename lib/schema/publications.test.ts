@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { serializeJsonLd } from '@/lib/json-ld';
 import type { Paper } from '@/lib/paper-shared';
+import { getPapers } from '@/lib/papers';
 import {
   buildOrganizationSchema,
   buildPublicationsListingSchema,
@@ -92,6 +94,17 @@ describe('buildScholarlyArticleSchema', () => {
 
     const noMetricsSchema = buildScholarlyArticleSchema(bookPaper, null);
     expect(noMetricsSchema.interactionStatistic).toBeUndefined();
+  });
+});
+
+describe('published paper schemas', () => {
+  it('contain no HTML entities once serialized', () => {
+    const papers = getPapers();
+    expect(papers.length).toBeGreaterThan(0);
+    for (const paper of papers) {
+      const text = JSON.stringify(JSON.parse(serializeJsonLd(buildScholarlyArticleSchema(paper))));
+      expect(text, paper.filename).not.toMatch(/&(?:amp|lt|gt);/);
+    }
   });
 });
 

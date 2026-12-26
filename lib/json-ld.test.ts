@@ -25,9 +25,22 @@ describe('serializeJsonLd', () => {
     });
     expect(json).not.toMatch(/[<>]/);
     expect(json.toLowerCase()).not.toContain('</script');
-    // sanitize-html turns leftover <>& into entities; we then escape & for script safety.
-    expect(json).toContain('\\u0026');
+    expect(JSON.parse(json)).toEqual({ note: 'a < b & c > d' });
+  });
+
+  it('keeps encoded markup inert inside the script element', () => {
+    const json = serializeJsonLd({ note: '&lt;/script&gt;&lt;script&gt;alert(1)&lt;/script&gt;' });
+    expect(json).not.toMatch(/[<>&]/);
     expect(() => JSON.parse(json)).not.toThrow();
+  });
+
+  it('keeps ampersands in names and URLs', () => {
+    const data = {
+      name: 'Nature Ecology & Evolution',
+      sameAs:
+        'https://scholar.google.com/citations?view_op=view_citation&hl=en&user=ynWS968AAAAJ&citation_for_view=ynWS968AAAAJ%3Aabc',
+    };
+    expect(JSON.parse(serializeJsonLd(data))).toEqual(data);
   });
 
   it('recursively sanitizes nested arrays and objects', () => {

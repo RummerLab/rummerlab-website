@@ -22,4 +22,16 @@ describe('getPaperPlainTitle', () => {
       'Effects on Hemiscyllium ocellatum',
     );
   });
+
+  it('returns real characters instead of HTML entities', () => {
+    expect(getPaperPlainTitle('Nature Ecology & Evolution')).toBe('Nature Ecology & Evolution');
+    expect(getPaperPlainTitle('Nature Ecology &amp; Evolution')).toBe('Nature Ecology & Evolution');
+    expect(getPaperPlainTitle('latencies were <20 ms or >24 h')).toBe(
+      'latencies were <20 ms or >24 h',
+    );
+  });
+
+  it('decodes one level only', () => {
+    expect(getPaperPlainTitle('the &amp;lt; entity')).toBe('the &lt; entity');
+  });
 });

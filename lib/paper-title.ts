@@ -1,4 +1,5 @@
 import sanitizeHtml from 'sanitize-html';
+import { htmlToPlainText } from '@/lib/sanitize';
 
 /** Species names italicized when titles lack explicit <i> markup. */
 const SPECIES_NAMES = [
@@ -47,11 +48,6 @@ export const sanitizePaperTitleHtml = (title: string): string => {
   });
 };
 
-/** Plain text for aria-labels — strips all markup via sanitize-html (no regex unescape). */
+/** Plain text for metadata, JSON-LD, RSS, and search. Never use the result as HTML. */
 export const getPaperPlainTitle = (title: string): string =>
-  sanitizeHtml(title, {
-    allowedTags: [],
-    allowedAttributes: {},
-  })
-    .replace(/\s+/g, ' ')
-    .trim();
+  htmlToPlainText(title).replace(/\s+/g, ' ').trim();

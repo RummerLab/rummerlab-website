@@ -1,12 +1,9 @@
-import sanitizeHtml from 'sanitize-html';
+import { htmlToPlainText } from '@/lib/sanitize';
 
 /** Strip markup from string leaves so stored paper metadata cannot inject HTML. */
 const sanitizeJsonLdValue = (value: unknown): unknown => {
   if (typeof value === 'string') {
-    return sanitizeHtml(value, {
-      allowedTags: [],
-      allowedAttributes: {},
-    });
+    return htmlToPlainText(value);
   }
   if (Array.isArray(value)) {
     return value.map(sanitizeJsonLdValue);
@@ -24,8 +21,8 @@ const sanitizeJsonLdValue = (value: unknown): unknown => {
 
 /**
  * Serialize JSON-LD for embedding inside a `<script>` element.
- * Strings are sanitize-html stripped, then HTML-sensitive characters are
- * escaped so values cannot break out of the script context (js/stored-xss).
+ * Markup is stripped from strings, then HTML-sensitive characters are
+ * escaped as \u003c, \u003e and \u0026 so values cannot break out of the script context (js/stored-xss).
  */
 export const serializeJsonLd = (data: unknown): string =>
   JSON.stringify(sanitizeJsonLdValue(data))
