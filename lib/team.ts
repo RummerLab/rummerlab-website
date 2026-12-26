@@ -1,6 +1,10 @@
 import type { TeamMember } from '@/types/team';
 
-const COLLABORATOR_ROLES = new Set(['Partner Researcher', 'Research collaborator']);
+const COLLABORATOR_ROLES = new Set([
+  'Partner Researcher',
+  'Research collaborator',
+  'Alumni collaborator',
+]);
 
 const isPastMember = (member: TeamMember, now = new Date()): boolean => {
   if (member.role === 'Alumni') return true;

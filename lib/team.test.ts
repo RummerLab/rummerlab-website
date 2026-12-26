@@ -43,6 +43,15 @@ describe('partitionTeamMembers', () => {
     ]);
   });
 
+  it('keeps alumni who still collaborate under collaborators', () => {
+    const member = makeMember({ name: 'Dr. Kai Graduate', role: 'Alumni collaborator' });
+    const result = partitionTeamMembers([member]);
+
+    expect(result.collaborators).toEqual([member]);
+    expect(result.pastMembers).toEqual([]);
+    expect(result.currentMembers).toEqual([]);
+  });
+
   it('does not mutate the input array', () => {
     const snapshot = sampleMembers.map((m) => m.name);
     partitionTeamMembers(sampleMembers);
