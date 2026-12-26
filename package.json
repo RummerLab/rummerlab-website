@@ -7,7 +7,7 @@
         "dev": "next dev",
         "prebuild": "node ./scripts/copy-maplibre-worker.mjs && node ./scripts/build-image-sizes.mjs",
         "build": "next build --webpack",
-        "postbuild": "next-sitemap",
+        "postbuild": "next-sitemap --config next-sitemap.config.mjs",
         "start": "next start",
         "lint": "eslint .",
         "test": "vitest run",
@@ -17,6 +17,7 @@
         "extract-paper-metadata": "python scripts/extract-paper-metadata.py",
         "enrich-papers-scholar": "python scripts/enrich-papers-scholar.py",
         "sync-collaborators-scholar": "ts-node --project tsconfig.script.json scripts/sync-collaborators-scholar.ts",
+        "list-team-reviews": "ts-node --project tsconfig.script.json scripts/list-team-reviews.ts",
         "lint:fix": "eslint . --fix"
     },
     "dependencies": {

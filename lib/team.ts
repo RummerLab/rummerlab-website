@@ -66,3 +66,14 @@ export const partitionTeamMembers = (members: TeamMember[]) => {
     pastMembers: past.toSorted(sortByName),
   };
 };
+
+/** Current members nobody has confirmed in the past year, or at all. */
+export const getMembersDueForReview = (members: TeamMember[], now = new Date()): TeamMember[] => {
+  const cutoff = new Date(now);
+  cutoff.setUTCFullYear(cutoff.getUTCFullYear() - 1);
+  const cutoffDay = cutoff.toISOString().slice(0, 10);
+
+  return partitionTeamMembers(members).currentMembers.filter(
+    ({ lastReviewed }) => !lastReviewed || lastReviewed <= cutoffDay,
+  );
+};

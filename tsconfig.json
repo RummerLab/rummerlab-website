@@ -34,7 +34,7 @@
     "**/*.ts",
     "**/*.tsx",
     ".next/types/**/*.ts",
-    "next-sitemap.config.js",
+    "next-sitemap.config.mjs",
     "next.config.ts",
     ".next/dev/types/**/*.ts"
   ],

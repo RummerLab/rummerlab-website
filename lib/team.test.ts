@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { getMemberProfileLines, partitionTeamMembers } from '@/lib/team';
+import teamData from '@/data/team.json';
+import { getMemberProfileLines, getMembersDueForReview, partitionTeamMembers } from '@/lib/team';
 import type { TeamMember } from '@/types/team';
 
 const makeMember = (
@@ -124,5 +125,42 @@ describe('getMemberProfileLines', () => {
 
     expect(getMemberProfileLines(member, true).affiliations).toEqual([affiliation('Researcher')]);
     expect(getMemberProfileLines(member, false).affiliations).toHaveLength(2);
+  });
+});
+
+describe('getMembersDueForReview', () => {
+  const now = new Date('2027-12-26T00:00:00Z');
+  const getDueNames = (members: TeamMember[]) =>
+    getMembersDueForReview(members, now).map((member) => member.name);
+
+  it('returns current members last reviewed a year or more ago, or never', () => {
+    expect(
+      getDueNames([
+        makeMember({ name: 'Ana Never', role: 'PhD Candidate' }),
+        makeMember({ name: 'Ben Due', role: 'Volunteer', lastReviewed: '2026-12-26' }),
+        makeMember({ name: 'Cat Recent', role: 'Volunteer', lastReviewed: '2026-12-27' }),
+      ]),
+    ).toEqual(['Ana Never', 'Ben Due']);
+  });
+
+  it('leaves out past members, collaborators, and the chief investigator', () => {
+    expect(
+      getDueNames([
+        makeMember({ name: 'Past', role: 'Alumni' }),
+        makeMember({ name: 'Partner', role: 'Partner Researcher' }),
+        makeMember({ name: 'Lead', role: 'Chief Investigator' }),
+      ]),
+    ).toEqual([]);
+  });
+});
+
+describe('team.json', () => {
+  it('uses real YYYY-MM-DD dates for lastReviewed', () => {
+    const dates = (teamData as TeamMember[]).flatMap(({ lastReviewed }) => lastReviewed ?? []);
+
+    expect(dates.length).toBeGreaterThan(0);
+    for (const date of dates) {
+      expect(new Date(date).toISOString().slice(0, 10)).toBe(date);
+    }
   });
 });
