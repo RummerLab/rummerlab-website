@@ -337,6 +337,10 @@
       {
         "name": "Cairns Post",
         "title": "Epaulet sharks defy biological norms by breeding without extra energy"
+      },
+      {
+        "name": "SciTechDaily",
+        "url": "https://scitechdaily.com/walking-sharks-just-changed-what-we-know-about-reproduction/"
       }
     ],
     "sites": [
@@ -479,7 +483,25 @@
     "description": "These parasitic sharks glow in the dark and are known to have a go at anything they come across, despite their small size",
     "url": "https://www.theguardian.com/environment/2023/sep/07/cookiecutter-sharks-what-are-cairns-catamaran-attack",
     "date": "2023-09-07",
-    "sourceType": "The Guardian"
+    "sourceType": "The Guardian",
+    "sources": [
+      {
+        "name": "New York Post",
+        "url": "https://nypost.com/2023/09/07/glow-in-the-dark-cookiecutter-sharks-attack-aussie-boat/"
+      },
+      {
+        "name": "Indy100",
+        "url": "https://www.indy100.com/science-tech/cookiecutter-sharks-coral-sea-cairns"
+      },
+      {
+        "name": "Daily Express",
+        "url": "https://www.express.co.uk/news/world/1810387/glow-in-the-dark-cookiecutter-sharks-attack-australia"
+      },
+      {
+        "name": "The Economic Times",
+        "url": "https://economictimes.com/news/international/us/who-are-cookiecutter-sharks-who-attacked-and-sank-catamaran-off-australia/articleshow/103482048.cms"
+      }
+    ]
   },
   {
     "type": "interview",
@@ -542,7 +564,32 @@
     "description": "Weaker sharks are less effective hunters, which can upset the balance of the ecosystem, say authors of study into impacts of hotter oceans",
     "url": "https://www.theguardian.com/environment/2021/jan/12/baby-sharks-emerge-from-egg-cases-earlier-and-weaker-in-oceans-warmed-by-climate-crisis",
     "date": "2021-01-12",
-    "sourceType": "The Guardian"
+    "sourceType": "The Guardian",
+    "sources": [
+      {
+        "name": "ABC News",
+        "url": "https://www.abc.net.au/news/2021-01-13/baby-shark-kryptonite-found-in-new-great-barrier-reef-research/13051124",
+        "title": "Baby shark 'kryptonite' found in latest reef research",
+        "sourceType": "ABC News"
+      },
+      {
+        "name": "Smithsonian Magazine",
+        "url": "https://www.smithsonianmag.com/smart-news/ocean-warming-threatens-baby-sharks-great-barrier-reef-180976788/",
+        "title": "Ocean Warming Threatens Baby Sharks in the Great Barrier Reef"
+      },
+      {
+        "name": "Yale E360",
+        "url": "https://e360.yale.edu/digest/sharks-born-prematurely-weaker-in-warmer-ocean-temperatures"
+      },
+      {
+        "name": "New England Aquarium",
+        "url": "https://www.neaq.org/about-us/press-room/press-releases/study-finds-future-too-warm-for-baby-sharks/"
+      },
+      {
+        "name": "Earth.com",
+        "url": "https://www.earth.com/climate/oceans-are-already-too-warm-for-baby-sharks/"
+      }
+    ]
   },
   {
     "type": "article",
@@ -920,7 +967,17 @@
     "description": "A new study shows sharks follow the two-thirds scaling law almost perfectly, with surface area scaling to body volume raised to the power of 0.64.",
     "url": "https://theconversation.com/sharks-come-in-many-different-shapes-and-sizes-but-they-all-follow-a-centuries-old-mathematical-rule-259050",
     "date": "2025-06-18",
-    "sourceType": "The Conversation"
+    "sourceType": "The Conversation",
+    "sources": [
+      {
+        "name": "SciTechDaily",
+        "url": "https://scitechdaily.com/sharks-follow-this-universal-math-rule-confirming-a-century-old-law-of-biology/"
+      },
+      {
+        "name": "Earth.com",
+        "url": "https://www.earth.com/animals/how-the-sharks-body-grows-with-geometric-precision/"
+      }
+    ]
   },
   {
     "type": "article",
@@ -938,7 +995,14 @@
     "description": "New research reveals baby clownfish like Nemo are incredible athletes, able to swim 10-50 body lengths per second on their journey back to the reef.",
     "url": "https://theconversation.com/tiny-aquatic-athletes-how-baby-nemo-can-just-keeping-swimming-from-the-open-ocean-to-the-reef-205126",
     "date": "2023-05-11",
-    "sourceType": "The Conversation"
+    "sourceType": "The Conversation",
+    "sources": [
+      {
+        "name": "Popular Science",
+        "url": "https://www.popsci.com/environment/anemonefish-genetics-clownfish/",
+        "title": "Baby anemonefish can rapidly change their genes to survive in the sea"
+      }
+    ]
   },
   {
     "type": "article",
@@ -984,6 +1048,12 @@
         "url": "https://theconversation.com/que-le-ocurre-al-pacifico-el-oceano-mas-grande-del-mundo-esta-en-peligro-151507",
         "sourceType": "The Conversation",
         "title": "¿Qué le ocurre al Pacífico? El océano más grande del mundo está en peligro"
+      },
+      {
+        "name": "ABC News",
+        "url": "https://www.abc.net.au/news/2020-12-07/pacific-ocean-climate-change-ecology-under-threat/12952142",
+        "title": "We've turned the world's biggest ocean into a garbage tip, and now the mighty Pacific is in peril",
+        "sourceType": "ABC News"
       }
     ]
   },
@@ -995,5 +1065,457 @@
     "url": "https://theconversation.com/i-studied-what-happens-to-reef-fish-after-coral-bleaching-what-i-saw-still-makes-me-nauseous-134247",
     "date": "2020-03-27",
     "sourceType": "The Conversation"
+  },
+  {
+    "type": "article",
+    "source": "BBC",
+    "title": "Four attacks in 48 hours: How east Australia's beaches became a 'perfect storm' for sharks",
+    "description": "Professor Jodie Rummer explained how storms and river outflows carry nutrients and fish into coastal waters, which can draw sharks closer to shore.",
+    "url": "https://www.bbc.com/news/articles/c0err023g5lo",
+    "date": "2026-01-24",
+    "sourceType": "Other"
+  },
+  {
+    "type": "article",
+    "source": "Nautilus",
+    "title": "How to Find Baby Sharks",
+    "description": "A feature on where sharks give birth, opening with Jodie Rummer swimming alongside pregnant sharks in French Polynesia.",
+    "url": "https://nautil.us/how-to-find-baby-sharks-852820",
+    "date": "2024-09-09",
+    "sourceType": "Other",
+    "sites": [
+      "rummerlab",
+      "physioshark"
+    ]
+  },
+  {
+    "type": "article",
+    "source": "ABC News",
+    "title": "Researchers say these sharks with a 'sassy walk' could tell us more about the effects of climate change",
+    "description": "Dr Jodie Rummer describes the epaulette shark as the \"toughest\" on the Great Barrier Reef, able to survive in water that is extremely low in oxygen.",
+    "url": "https://www.abc.net.au/news/2024-07-24/epaulette-shark-research-great-barrier-reef-climate-change/104131924",
+    "date": "2024-07-24",
+    "sourceType": "ABC News"
+  },
+  {
+    "type": "article",
+    "source": "Salon",
+    "title": "Sharks have weathered numerous mass extinctions. Will they survive us?",
+    "description": "Dr Jodie L. Rummer explains how warmer water raises sharks' metabolic rates and food needs while reducing their prey, with newborn and juvenile sharks especially vulnerable.",
+    "url": "https://www.salon.com/2024/07/21/sharks-have-weathered-numerous-mass-extinctions-will-they-survive-us/",
+    "date": "2024-07-21",
+    "sourceType": "Other"
+  },
+  {
+    "type": "press",
+    "source": "Climate Council",
+    "title": "Letter to the Federal Government to close the climate gap on our nature laws",
+    "description": "Professor Jodie Rummer is among the scientists urging the Prime Minister to reject new coal and gas projects for the sake of the world's coral reefs.",
+    "url": "https://www.climatecouncil.org.au/letter-federal-government-close-climate-gap-our-nature-laws/",
+    "date": "2024-05-01",
+    "sourceType": "Other"
+  },
+  {
+    "type": "article",
+    "source": "BBC Science Focus Magazine",
+    "title": "Bizarre invasive pore fungus image wins global competition",
+    "description": "A photo by Victor Huertas of Professor Jodie Rummer releasing a tagged newborn blacktip reef shark in Mo'orea was runner-up in the Protecting our planet category.",
+    "url": "https://www.sciencefocus.com/news/bizarre-orange-fungus-wins-image-competition",
+    "date": "2023-08-18",
+    "sourceType": "Other",
+    "sources": [
+      {
+        "name": "Newsweek",
+        "url": "https://www.newsweek.com/science-photography-competition-winners-dinosaur-egg-1820770",
+        "title": "Dinosaur Embryo Picture Among 9 'Spectacular' Winners in Nature Competition"
+      }
+    ],
+    "sites": [
+      "rummerlab",
+      "jodierummer",
+      "physioshark"
+    ]
+  },
+  {
+    "type": "article",
+    "source": "DAN Alert Diver",
+    "title": "Physioshark Team Studies Climate Change Impacts on Sharks",
+    "description": "A feature on the Physioshark project, which has studied the physiology of newborn and juvenile reef sharks in Mo'orea since 2013.",
+    "url": "https://dan.org/alert-diver/article/physioshark-team-studies-climate-change-impacts-on-sharks/",
+    "date": "2023-06-07",
+    "sourceType": "Other",
+    "sites": [
+      "rummerlab",
+      "physioshark"
+    ]
+  },
+  {
+    "type": "article",
+    "source": "China Daily",
+    "title": "Great Barrier Reef living on borrowed time",
+    "description": "Professor Jodie Rummer spoke about the reef's environmental, cultural and economic significance as heatwave conditions were being felt across it.",
+    "url": "https://www.chinadailyhk.com/hk/article/316586",
+    "date": "2023-02-21",
+    "sourceType": "Other"
+  },
+  {
+    "type": "article",
+    "source": "ABC News",
+    "title": "Great Barrier Reef sharks that can walk on land 'genetically unique', study finds",
+    "description": "Professor Jodie Rummer, who has spent 10 years researching epaulette sharks, says they are critical to marine ecosystems.",
+    "url": "https://www.abc.net.au/news/2022-12-14/walking-epaulette-sharks-genetically-unique-study-finds/101765926",
+    "date": "2022-12-14",
+    "sourceType": "ABC News"
+  },
+  {
+    "type": "article",
+    "source": "ET TravelWorld",
+    "title": "Great Barrier Reef risks 'in danger' World Heritage listing",
+    "description": "Jodie Rummer said the UNESCO report showed Australia had more work to do: \"Our action now will determine the frequency and severity of marine heatwaves the reef will face over the coming years.\"",
+    "url": "https://travel.economictimes.indiatimes.com/news/destination/global/great-barrier-reef-risks-in-danger-world-heritage-listing/95843762",
+    "date": "2022-11-29",
+    "sourceType": "Other",
+    "sources": [
+      {
+        "name": "Antigua News Room",
+        "url": "https://antiguanewsroom.com/great-barrier-reef-should-be-placed-on-the-in-danger-list-un-backed-report-shows/",
+        "title": "Great Barrier Reef Should be Placed on the 'In Danger' List, UN-backed Report Shows"
+      }
+    ]
+  },
+  {
+    "type": "press",
+    "source": "Climate Council",
+    "title": "Open Letter to the Minister for Environment",
+    "description": "Professor Jodie Rummer signed this open letter from Australian scientists supporting the Environment Council of Central Queensland's legal intervention.",
+    "url": "https://www.climatecouncil.org.au/open-letter-to-minister-environment/",
+    "date": "2022-07-11",
+    "sourceType": "Other"
+  },
+  {
+    "type": "article",
+    "source": "BBC Learning English",
+    "title": "News Review 2022, Unit 1, Session 11",
+    "description": "A BBC English lesson on the news that quotes Dr Jodie Rummer on why an 'in danger' listing may be needed to highlight the threat to the reef.",
+    "url": "https://www.bbc.co.uk/learningenglish/persian/course/newsreview-2022/unit-1/session-11",
+    "date": "2022-03-23",
+    "sourceType": "Other"
+  },
+  {
+    "type": "article",
+    "source": "ABC News",
+    "title": "The world is forecast to hit 1.5C warming in the 2030s. Almost no coral reefs will be spared",
+    "description": "Jodie Rummer reported early signs of coral distress and warned that bleaching was likely if heat kept building on the Great Barrier Reef.",
+    "url": "https://www.abc.net.au/news/science/2022-02-02/coral-reef-climate-change-warming-bleaching-events/100792458",
+    "date": "2022-02-02",
+    "sourceType": "ABC News"
+  },
+  {
+    "type": "article",
+    "source": "ABC News",
+    "title": "$1b plan to save Great Barrier Reef will fail without action on climate change, scientist says",
+    "description": "Associate Professor Jodie Rummer said she was underwhelmed by the funding: \"Without a mention of climate change in this announcement … it's not looking great.\"",
+    "url": "https://www.abc.net.au/news/2022-01-28/great-barrier-reef-still-faces-climate-threat-expert-says/100787444",
+    "date": "2022-01-28",
+    "sourceType": "ABC News"
+  },
+  {
+    "type": "podcast",
+    "source": "Sea Creatures",
+    "title": "Episode 29: Epaulette Sharks with Jodie Rummer",
+    "description": "Jodie Rummer talks about epaulette sharks, their physiology and how they survive with almost no oxygen.",
+    "url": "https://www.everand.com/podcast/654910237/Episode-29-Epaulette-Sharks-with-Jodie-Rummer",
+    "date": "2021-12-22",
+    "sourceType": "Science Podcast",
+    "sites": [
+      "rummerlab",
+      "jodierummer"
+    ]
+  },
+  {
+    "type": "podcast",
+    "source": "The Sweaty Penguin (PBS Peril and Promise)",
+    "title": "Sharks Have Survived Four Mass Extinctions, But Now, They're Endangered",
+    "description": "With special guest Dr Jodie Rummer: the challenges facing sharks, why they matter and how to support them.",
+    "url": "https://www.pbs.org/wnet/peril-and-promise/2021/12/sharks-have-survived-four-mass-extinctions-but-now-theyre-endangered/",
+    "date": "2021-12-17",
+    "sourceType": "Science Podcast",
+    "sites": [
+      "rummerlab",
+      "jodierummer"
+    ]
+  },
+  {
+    "type": "article",
+    "source": "ABC News",
+    "title": "'A remarkable story': Resilient coral a sign of hope as living reefs suffer heat stress",
+    "description": "Jodie Rummer said Australia left \"a lot to be answered for\" after the COP26 climate conference in Glasgow.",
+    "url": "https://www.abc.net.au/news/2021-12-04/hold-sat-scott-reef-bounces-back-after-severe-bleaching-but-scie/100644210",
+    "date": "2021-12-04",
+    "sourceType": "ABC News"
+  },
+  {
+    "type": "article",
+    "source": "The Guardian",
+    "title": "Ocean scientists call for global tracking of oxygen loss that causes dead zones",
+    "description": "Professor Jodie Rummer co-authored the case for a global monitoring system: \"Everything needs oxygen in the water. Most life in the ocean is not hypoxia tolerant.\"",
+    "url": "https://www.theguardian.com/environment/2021/nov/20/ocean-scientists-call-for-global-tracking-of-oxygen-loss-that-causes-dead-zones",
+    "date": "2021-11-20",
+    "sourceType": "The Guardian"
+  },
+  {
+    "type": "podcast",
+    "source": "Women in Ocean Science",
+    "title": "Episode 2: Can Sharks Adapt To a Changing Ocean? with Dr Jodie Rummer",
+    "description": "Hosts Mads and Charlie ask Dr Jodie Rummer how climate change is affecting sharks.",
+    "url": "https://www.womeninoceanscience.com/wos-podcast/episode-2-dr-jodi-rummer",
+    "date": "2021-06-20",
+    "sourceType": "Science Podcast",
+    "sites": [
+      "rummerlab",
+      "jodierummer"
+    ]
+  },
+  {
+    "type": "article",
+    "source": "SciTechDaily",
+    "title": "Life in the Shallows: A Trap for Baby Sharks",
+    "description": "Co-author Associate Professor Jodie Rummer on how baby reef sharks cope with the extreme heat and low oxygen of their nurseries, and why those habitats face an uncertain future.",
+    "url": "https://scitechdaily.com/life-in-the-shallows-a-trap-for-baby-sharks/",
+    "date": "2020-07-21",
+    "sourceType": "Other",
+    "sources": [
+      {
+        "name": "Sail World Cruising",
+        "url": "https://www.sailworldcruising.com/news/230339/Life-in-the-shallows-becomes-trap-for-baby-sharks"
+      }
+    ],
+    "sites": [
+      "rummerlab",
+      "physioshark"
+    ]
+  },
+  {
+    "type": "article",
+    "source": "Seychelles Nation",
+    "title": "Study shows St Joseph atoll a haven for growing shark pups",
+    "description": "Research co-authored by Dr Jodie Rummer on the body condition and foraging of newborn blacktip reef sharks.",
+    "url": "https://www.nation.sc/articles/2318/study-shows-st-joseph-atoll-a-haven-for-growing-shark-pups",
+    "date": "2019-11-11",
+    "sourceType": "Other",
+    "sites": [
+      "rummerlab",
+      "physioshark"
+    ]
+  },
+  {
+    "type": "interview",
+    "source": "Sharks4Kids",
+    "title": "Meet Shark Biologist Dr. Jodie Rummer",
+    "description": "A question-and-answer profile of Jodie Rummer for young shark fans.",
+    "url": "https://sharks4kids.com/post/2019/08/21/meet-shark-biologist-dr-jodie-rummer",
+    "date": "2019-08-21",
+    "sourceType": "Other",
+    "sites": [
+      "rummerlab",
+      "jodierummer"
+    ]
+  },
+  {
+    "type": "article",
+    "source": "ABC News",
+    "title": "Future oceans could be farmed by fish",
+    "description": "More carbon dioxide in the ocean could help damselfish that farm their own food, according to a study. Includes a photo by Dr Jodie Rummer.",
+    "url": "https://www.abc.net.au/news/2018-07-13/climate-change-would-be-good-news-for-underwater-species/9987754",
+    "date": "2018-07-13",
+    "sourceType": "ABC News"
+  },
+  {
+    "type": "article",
+    "source": "ABC triple j Hack",
+    "title": "Critics want a $444 million Great Barrier Reef investment to be handed back",
+    "description": "Dr Jodie Rummer spoke about the trouble the reef is in as critics questioned a record funding deal.",
+    "url": "https://www.abc.net.au/triplej/programs/hack/9851304",
+    "date": "2018-06-08",
+    "sourceType": "Other"
+  },
+  {
+    "type": "article",
+    "source": "The Guardian",
+    "title": "Impending blight: how Statoil's plans threaten the Great Australian Bight",
+    "description": "Dr Jodie Rummer said an oil operator can be as safe as it wants \"but accidents will happen\", pointing to the Deepwater Horizon disaster.",
+    "url": "https://www.theguardian.com/environment/2018/may/07/impending-blight-how-statoils-plans-threaten-the-great-australian-bight",
+    "date": "2018-05-07",
+    "sourceType": "The Guardian"
+  },
+  {
+    "type": "article",
+    "source": "ABC News",
+    "title": "No doubt Michael Phelps' race against a shark was dumb, but it's not alone",
+    "description": "Looks back at Dr Jodie Rummer's comparison of Michael Phelps with real fish before his final Olympics.",
+    "url": "https://www.abc.net.au/news/2017-07-25/michael-phelps-vs-a-shark-one-of-many-dumb-ideas/8740800",
+    "date": "2017-07-25",
+    "sourceType": "ABC News"
+  },
+  {
+    "type": "article",
+    "source": "BBC",
+    "title": "Oil-exposed fish make dangerous decisions, study finds",
+    "description": "Small amounts of oil can cause coral reef fish to take risks and respond slowly to danger, according to research by Jodie Rummer and colleagues.",
+    "url": "https://www.bbc.com/news/world-australia-40628204",
+    "date": "2017-07-19",
+    "sourceType": "Other",
+    "sources": [
+      {
+        "name": "ABC News",
+        "url": "https://www.abc.net.au/news/science/2017-07-18/great-barrier-reef-fish-exposed-to-oil-make-risky-choices/8715900",
+        "title": "Great Barrier Reef: Fish exposed to oil make risky choices, study finds",
+        "sourceType": "ABC News"
+      },
+      {
+        "name": "CGTN",
+        "url": "https://news.cgtn.com/news/3d55444e3067444e/share.html",
+        "title": "Study finds coral reef fish exposed to oil makes risky choices"
+      }
+    ]
+  },
+  {
+    "type": "article",
+    "source": "ABC News",
+    "title": "Damselfish relocate to adapt to rising temperatures on Great Barrier Reef, scientists say",
+    "description": "A study of blue-green damselfish finds they will probably move to cooler water as the ocean warms. Photo by Dr Jodie Rummer.",
+    "url": "https://www.abc.net.au/news/2016-10-05/damselfish-relocate-adapt-rising-temps-great-barrier-reef/7903196",
+    "date": "2016-10-05",
+    "sourceType": "ABC News",
+    "sources": [
+      {
+        "name": "UT News",
+        "url": "https://news.utexas.edu/2016/10/05/clever-fish-keep-cool/",
+        "title": "Clever Fish Keep Cool"
+      }
+    ]
+  },
+  {
+    "type": "article",
+    "source": "ABC News",
+    "title": "The superfish challenge: Michael Phelps vs real fish",
+    "description": "Written by Dr Jodie Rummer: how Michael Phelps compares with real fish in five categories.",
+    "url": "https://www.abc.net.au/news/science/2016-08-09/superfish-challenge:-michael-phelps-vs-real-fish/7679300",
+    "date": "2016-08-09",
+    "sourceType": "ABC News",
+    "sites": [
+      "rummerlab",
+      "jodierummer"
+    ]
+  },
+  {
+    "type": "article",
+    "source": "BuzzFeed",
+    "title": "Great Barrier Reef At Crisis Point As Australia Goes To Polls",
+    "description": "Dr Jodie Rummer recalls watching the 2016 bleaching begin at Lizard Island: \"We watched it happen before our eyes.\"",
+    "url": "https://www.buzzfeed.com/simoncrerar/bleak-future-for-great-barrier-reef",
+    "date": "2016-06-26",
+    "sourceType": "Other"
+  },
+  {
+    "type": "article",
+    "source": "The Conversation",
+    "title": "Great Barrier Reef disaster is the latest harbinger of a global mass extinction",
+    "description": "Quotes Jodie Rummer on returning from five weeks on the bleached reef: \"I witnessed a sight underwater that no marine biologist … wants to see.\"",
+    "url": "https://theconversation.com/great-barrier-reef-disaster-is-the-latest-harbinger-of-a-global-mass-extinction-57327",
+    "date": "2016-04-07",
+    "sourceType": "The Conversation",
+    "sources": [
+      {
+        "name": "The Ecologist",
+        "url": "https://theecologist.org/2016/apr/12/great-barrier-reef-die-latest-harbinger-global-mass-extinction"
+      },
+      {
+        "name": "Slate",
+        "url": "https://slate.com/news-and-politics/2016/03/widespread-coral-bleaching-in-australia-s-great-barrier-reef.html",
+        "title": "A Global Tragedy: Coral Bleaching Now Widespread in Australia's Great Barrier Reef"
+      }
+    ]
+  },
+  {
+    "type": "article",
+    "source": "The Conversation",
+    "title": "Coral Bleaching Taskforce: more than 1,000 km of the Great Barrier Reef has bleached",
+    "description": "Credits Jodie Rummer, who was studying fish near Lizard Island, among the first to notice corals and clams bleaching.",
+    "url": "https://theconversation.com/coral-bleaching-taskforce-more-than-1-000-km-of-the-great-barrier-reef-has-bleached-57282",
+    "date": "2016-04-06",
+    "sourceType": "The Conversation"
+  },
+  {
+    "type": "article",
+    "source": "ABC News",
+    "title": "Sharks in shallow water to thrive despite climate change, researchers say",
+    "description": "Jodie Rummer's research found epaulette sharks are well placed to cope with climate change. The work earned her a United Nations fellowship.",
+    "url": "https://www.abc.net.au/news/2015-09-08/sharks-shallow-water-to-cope-with-climate-change/6758196",
+    "date": "2015-09-08",
+    "sourceType": "ABC News",
+    "sites": [
+      "rummerlab",
+      "jodierummer"
+    ]
+  },
+  {
+    "type": "article",
+    "source": "ABC Science",
+    "title": "Ancient fish evolved gills to survive acidic oceans",
+    "description": "Co-author Dr Jodie Rummer explains research suggesting gills first evolved to balance pH rather than to breathe.",
+    "url": "https://www.abc.net.au/science/articles/2015/07/06/4257723.htm",
+    "date": "2015-07-06",
+    "sourceType": "Other"
+  },
+  {
+    "type": "article",
+    "source": "The Guardian",
+    "title": "Diseased fish confirm damage to Great Barrier Reef ecosystem, say scientists",
+    "description": "Co-author Jodie Rummer said gill damage from sediment \"affects every activity in the animal's body that requires oxygen\".",
+    "url": "https://www.theguardian.com/environment/2015/jun/17/diseased-fish-confirm-damage-to-great-barrier-reef-ecosystem-say-scientists",
+    "date": "2015-06-17",
+    "sourceType": "The Guardian",
+    "sources": [
+      {
+        "name": "The Fish Site",
+        "url": "https://thefishsite.com/articles/new-research-finds-suspended-sediments-damage-fish-gills",
+        "title": "New Research Finds Suspended Sediments Damage Fish Gills"
+      }
+    ]
+  },
+  {
+    "type": "article",
+    "source": "Cairns Post",
+    "title": "This little reef shark is a survivor",
+    "description": "Co-author Dr Jodie Rummer on how epaulette sharks may cope with the carbon dioxide levels predicted for the end of the century.",
+    "url": "https://www.cairnspost.com.au/news/cairns/james-cook-university-scientists-find-small-reef-shark-may-cope-with-effects-of-climate-change/news-story/b91db4889f6020b8008724db47f732d0",
+    "date": "2014-10-24",
+    "sourceType": "Other",
+    "sources": [
+      {
+        "name": "Asian Scientist Magazine",
+        "url": "https://www.asianscientist.com/2014/10/in-the-lab/hiding-reefs-protects-epaulette-sharks-co2/",
+        "title": "Hiding In The Reefs Protects Epaulette Sharks From CO2"
+      }
+    ]
+  },
+  {
+    "type": "article",
+    "source": "Cook Islands News",
+    "title": "Fish losing survival instinct",
+    "description": "Co-author Jodie Rummer said more carbon dioxide in the water changed how reef fish behaved but did not appear to affect their athletic performance.",
+    "url": "https://www.cookislandsnews.com/regional/fish-losing-survival-instinct/",
+    "date": "2014-04-15",
+    "sourceType": "Other"
+  },
+  {
+    "type": "article",
+    "source": "Discover Magazine",
+    "title": "How Animals Evolved to Live in Low-Oxygen Locales",
+    "description": "Covers research led by Jodie Rummer on how fish withstand stress and low oxygen in the water.",
+    "url": "https://www.discovermagazine.com/how-animals-evolved-to-live-in-low-oxygen-locales-57",
+    "date": "2013-07-09",
+    "sourceType": "Other"
   }
 ]
