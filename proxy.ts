@@ -69,8 +69,24 @@ function getSizedImagePath(params: URLSearchParams): string | null {
   const src = params.get('url') ?? '';
   const width = Number(params.get('w'));
   if (!IMAGE_WIDTHS.includes(width)) return null;
-  const sized = imageLoader({ src, width });
-  return sized === src ? null : sized;
+  // Treat the query value as path segments, never as a URL. Reject ambiguous
+  // encodings before constructing a path to a build-generated image.
+  if (!src.startsWith('/')) return null;
+  let safeSrc: string;
+  try {
+    const segments = src.slice(1).split('/').map(decodeURIComponent);
+    if (segments.some((segment) =>
+      !segment || segment === '.' || segment === '..' ||
+      /[/\\%?#]/.test(segment) ||
+      [...segment].some((char) => char.charCodeAt(0) < 32 || char.charCodeAt(0) === 127),
+    )) return null;
+    safeSrc = '/' + segments.map(encodeURIComponent).join('/');
+  } catch {
+    return null;
+  }
+
+  const sized = imageLoader({ src: safeSrc, width });
+  return sized.startsWith('/images/sized/' + width + '/') && sized.endsWith('.webp') ? sized : null;
 }
 
 export function proxy(request: NextRequest) {
@@ -115,7 +131,20 @@ export function proxy(request: NextRequest) {
       // ask for the old addresses.
       const sizedPath =
         process.env.NODE_ENV === 'production' ? getSizedImagePath(request.nextUrl.searchParams) : null;
-      if (sizedPath) return NextResponse.redirect(new URL(sizedPath, request.url));
+      if (sizedPath) {
+        // Set only the pathname on the current URL, rather than resolving a
+        // user-derived URL against it. Never allow a different origin.
+        const destination = request.nextUrl.clone();
+        destination.pathname = sizedPath;
+        destination.search = '';
+        destination.hash = '';
+        if (
+          destination.origin === request.nextUrl.origin &&
+          destination.pathname.startsWith('/images/sized/')
+        ) {
+          return NextResponse.redirect(destination);
+        }
+      }
 
       const res = NextResponse.next();
       const cors = getCorsHeaders(request.headers.get('Origin'));

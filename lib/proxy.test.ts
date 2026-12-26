@@ -147,6 +147,37 @@ describe('proxy', () => {
       expect(getLocation('/images/gallery/shark.jpg', '641')).toBeNull();
       expect(getLocation('/images/icon.svg')).toBeNull();
     });
+
+    it.each([
+      '/images/../photo.jpg',
+      '/images/%2e%2e/photo.jpg',
+      '/images/%252e%252e/photo.jpg',
+      '/images/folder%2fphoto.jpg',
+      '/images/folder%5cphoto.jpg',
+      '/images/folder\\photo.jpg',
+      '/images//photo.jpg',
+      '/images/photo.jpg?other=.png',
+      '/images/photo.jpg#other.png',
+      '/images/%0aphoto.jpg',
+      '/images/%ZZphoto.jpg',
+    ])('does not redirect an ambiguous or traversing path: %s', (src) => {
+      expect(getLocation(src)).toBeNull();
+    });
+
+    it('preserves encoded file names and supports media kit images', () => {
+      expect(getLocation('/media-kit/shark%20photo.png')).toBe(
+        'https://rummerlab.com/images/sized/640/media-kit/shark%20photo.png.webp',
+      );
+    });
+
+    it('redirects preview deployments to their own origin without a query string', () => {
+      const query = new URLSearchParams({ url: '/images/gallery/shark.jpg', w: '640', q: '85' });
+      const res = proxy(new NextRequest('https://preview.example/_next/image?' + query.toString()));
+      expect(res.status).toBe(307);
+      expect(res.headers.get('Location')).toBe(
+        'https://preview.example/images/sized/640/images/gallery/shark.jpg.webp',
+      );
+    });
   });
 
   it('sets permissive CORS headers on public read-only /api/papers endpoints', () => {
