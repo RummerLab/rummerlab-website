@@ -572,11 +572,12 @@
     "role": "Alumni",
     "email": "leteisha.prescott@my.jcu.edu.au",
     "startDate": "2015",
-    "endDate": null,
+    "endDate": "2019",
     "completed": {
-      "degree": "Master's degree"
+      "degree": "Master of Philosophy",
+      "year": "2019"
     },
-    "description": "Originally from the Sunshine Coast, Leteisha completed her undergraduate degree at JCU. In late 2015, she became an intern in Dr. Jodie Rummer's lab, where she worked closely with Sybille Hess investigating how suspended sediments can impair oxygen uptake in coral reef fishes. She went on to complete her master's degree with the lab, with Drs. Jodie Rummer and Naomi Gardiner, examining the gills of coral reef fishes to understand the changes they make when they experience increased temperatures during a coral bleaching event.",
+    "description": "Originally from the Sunshine Coast, Leteisha completed her undergraduate degree at JCU. In late 2015, she became an intern in Dr. Jodie Rummer's lab, where she worked closely with Sybille Hess investigating how suspended sediments can impair oxygen uptake in coral reef fishes. She went on to complete her Master of Philosophy with the lab in 2019, investigating how early gills develop in coral reef fishes and when they begin to support breathing and salt balance.",
     "image": "/images/team/leteisha-prescott.png",
     "alt": "Leteisha Prescott, Master's graduate",
     "links": {},
@@ -590,10 +591,10 @@
     ],
     "education": [
       {
-        "degree": "Master's degree",
+        "degree": "Master of Philosophy",
         "field": null,
         "institution": "James Cook University",
-        "year": null
+        "year": "2019"
       },
       {
         "degree": "BSc",
@@ -1286,7 +1287,7 @@
     "email": "courtney.burns@my.jcu.edu.au",
     "startDate": "2022-02-01",
     "endDate": null,
-    "description": "Courtney Burns is a Brataualung woman from the Guanikurnai nation in Victoria, Australia. Courtney is deeply passionate about ocean Country health and an advocate for the use of diverse knowledge for shark conservation. Courtney's goal as an early career researcher is to be able to change the way the world sees sharks, with Aboriginal and Torres Strait Islander knowledge and priorities at the forefront of this research. As an undergraduate researcher with the Physioshark project, she studied the body condition of neonate blacktip reef sharks (C. melanopterus) in Mo'orea, French Polynesia. She is now a Master of Philosophy student with another lab.",
+    "description": "Courtney Burns is a Brataualung woman from the Gunaikurnai nation in Victoria, Australia. Courtney is deeply passionate about ocean Country health and an advocate for the use of diverse knowledge for shark conservation. Courtney's goal as an early career researcher is to be able to change the way the world sees sharks, with Aboriginal and Torres Strait Islander knowledge and priorities at the forefront of this research. As an undergraduate researcher with the Physioshark project, she studied the body condition of neonate blacktip reef sharks (C. melanopterus) in Mo'orea, French Polynesia. She is now a Master of Philosophy student with another lab.",
     "image": "/images/team/courtney-burns.jpg",
     "alt": "Courtney Burns, Alumni",
     "links": {
@@ -1416,9 +1417,10 @@
     "role": "Alumni",
     "email": "sophia.emmons@my.jcu.edu.au",
     "startDate": "2022-04-05",
-    "endDate": null,
+    "endDate": "2026",
     "completed": {
-      "degree": "PhD"
+      "degree": "PhD",
+      "year": "2026"
     },
     "description": "Sophia Emmons completed her PhD as a cotutelle student with James Cook University and the University of South Florida, co-supervised by Dr. Jodie Rummer (JCU), Dr. Brad Seibel (USF), and Dr. Colin Simpfendorfer. Her research explored the impact of individual and cumulative climate stressors on the physiology of coastal elasmobranchs. Specifically, Sophia investigated the impacts of deoxygenation and how low oxygen environments affect the metabolic performance of coastal and estuarine species. She also studied the compounding effects of temperature and low oxygen on the oxygen supply capacity and critical oxygen limits of the epaulette shark. Sophia is a proud recipient of the American Australian Association Graduate Fund (2024), the USF Graduate Student Success Fellowship (2022), and the JCU Post-Graduate Research Scholarship (2022).",
     "image": "/images/team/sophia-emmons.jpg",
@@ -1456,7 +1458,7 @@
         "degree": "PhD",
         "field": "Marine Biology",
         "institution": "James Cook University & University of South Florida",
-        "year": null
+        "year": "2026"
       }
     ],
     "awards": [
@@ -1545,9 +1547,10 @@
     "role": "Alumni",
     "email": "aaron.hasenei@my.jcu.edu.au",
     "startDate": "2022-01-06",
-    "endDate": null,
+    "endDate": "2026",
     "completed": {
-      "degree": "PhD"
+      "degree": "PhD",
+      "year": "2026"
     },
     "description": "Aaron completed his PhD with the RummerLab in the College of Science and Engineering at James Cook University. He comes from an eclectic background encompassing sports medicine, exercise physiology, functional morphology, aquarium engineering, fisheries biology, invasive species biology, and visual and energetic physiology of fishes. His PhD research examined the genetic underpinnings of physiological and biomechanical performance within latitudinally and genetically distinct populations of epaulette sharks (Hemiscyllium ocellatum) in response to various ocean warming scenarios. Aaron also worked part-time as a lab facilities technician at the Marine and Aquaculture facilities unit at JCU, helping to maintain life support systems for the RummerLab's research animals.",
     "image": "/images/team/aaron-hasenei.jpg",
@@ -1579,7 +1582,7 @@
         "degree": "PhD",
         "field": "Marine Biology",
         "institution": "James Cook University",
-        "year": null
+        "year": "2026"
       },
       {
         "degree": "MSc",
@@ -2036,14 +2039,23 @@
     "role": "Alumni",
     "email": "",
     "startDate": "2024-01-01",
-    "endDate": null,
+    "endDate": "2026",
     "completed": {
-      "degree": "Master's degree"
+      "degree": "Master of Marine Biology",
+      "year": "2026"
     },
-    "description": "Arielle Cowton completed her master's degree with the RummerLab, researching the effects of photoperiod during embryonic development in epaulette sharks.",
+    "description": "Arielle Cowton completed her Master of Marine Biology with the RummerLab, researching the effects of photoperiod during embryonic development in epaulette sharks.",
     "image": "",
     "alt": "Arielle Cowton, Master's graduate",
-    "links": {}
+    "links": {},
+    "education": [
+      {
+        "degree": "Master of Marine Biology",
+        "field": "Marine Biology",
+        "institution": "James Cook University",
+        "year": "2026"
+      }
+    ]
   },
   {
     "name": "Jodie Baillie",
@@ -2051,14 +2063,23 @@
     "role": "Alumni",
     "email": "",
     "startDate": "2024-01-01",
-    "endDate": null,
+    "endDate": "2026",
     "completed": {
-      "degree": "Master's degree"
+      "degree": "Master of Marine Biology",
+      "year": "2026"
     },
-    "description": "Jodie Baillie completed her master's degree with the RummerLab, researching when sharks are hungry by looking at season, reproductive state, and temperature.",
+    "description": "Jodie Baillie completed her Master of Marine Biology with the RummerLab, researching when sharks are hungry by looking at season, reproductive state, and temperature.",
     "image": "",
     "alt": "Jodie Baillie, Master's graduate",
-    "links": {}
+    "links": {},
+    "education": [
+      {
+        "degree": "Master of Marine Biology",
+        "field": "Marine Biology",
+        "institution": "James Cook University",
+        "year": "2026"
+      }
+    ]
   },
   {
     "name": "Dr. Clementine Séguigne",
@@ -2067,9 +2088,253 @@
     "email": "",
     "startDate": "2026-01-01",
     "endDate": null,
-    "description": "Dr. Clementine Séguigne is an incoming postdoctoral fellow at the RummerLab.",
+    "description": "Dr. Clementine Séguigne is a postdoctoral fellow at the RummerLab.",
     "image": "",
     "alt": "Dr. Clementine Séguigne, Postdoctoral Researcher",
     "links": {}
+  },
+  {
+    "name": "Emily Parrish",
+    "title": "Lab Manager",
+    "role": "Master of Marine Biology Student",
+    "email": "",
+    "startDate": null,
+    "endDate": null,
+    "description": "",
+    "image": "",
+    "alt": "Emily Parrish, Lab Manager",
+    "links": {},
+    "affiliations": [],
+    "education": [],
+    "awards": [],
+    "languages": []
+  },
+  {
+    "name": "Terese Vella",
+    "title": "Lab Technician",
+    "role": "Undergraduate Student",
+    "email": "",
+    "startDate": null,
+    "endDate": null,
+    "description": "Terese Vella is an undergraduate student and lab technician with the RummerLab, and was previously the lab manager.",
+    "image": "",
+    "alt": "Terese Vella, Lab Technician",
+    "links": {},
+    "affiliations": [],
+    "education": [],
+    "awards": [],
+    "languages": []
+  },
+  {
+    "name": "Alex Phelps",
+    "title": null,
+    "role": "Master of Marine Biology Student",
+    "email": "",
+    "startDate": null,
+    "endDate": null,
+    "description": "",
+    "image": "",
+    "alt": "Alex Phelps, Master of Marine Biology Student",
+    "links": {},
+    "affiliations": [],
+    "education": [],
+    "awards": [],
+    "languages": []
+  },
+  {
+    "name": "Gaurav Jadhav",
+    "title": null,
+    "role": "Master of Marine Biology Student",
+    "email": "",
+    "startDate": null,
+    "endDate": null,
+    "description": "",
+    "image": "",
+    "alt": "Gaurav Jadhav, Master of Marine Biology Student",
+    "links": {},
+    "affiliations": [],
+    "education": [],
+    "awards": [],
+    "languages": []
+  },
+  {
+    "name": "Madeline Baird",
+    "title": null,
+    "role": "Master of Marine Biology Student",
+    "email": "",
+    "startDate": null,
+    "endDate": null,
+    "description": "",
+    "image": "",
+    "alt": "Madeline Baird, Master of Marine Biology Student",
+    "links": {},
+    "affiliations": [],
+    "education": [],
+    "awards": [],
+    "languages": []
+  },
+  {
+    "name": "Thao Mai",
+    "title": null,
+    "role": "Master of Marine Biology Student",
+    "email": "",
+    "startDate": null,
+    "endDate": null,
+    "description": "",
+    "image": "",
+    "alt": "Thao Mai, Master of Marine Biology Student",
+    "links": {},
+    "affiliations": [],
+    "education": [],
+    "awards": [],
+    "languages": []
+  },
+  {
+    "name": "Tahlia Martignago",
+    "title": null,
+    "role": "Master of Marine Biology Student",
+    "email": "",
+    "startDate": null,
+    "endDate": null,
+    "description": "",
+    "image": "",
+    "alt": "Tahlia Martignago, Master of Marine Biology Student",
+    "links": {},
+    "affiliations": [],
+    "education": [],
+    "awards": [],
+    "languages": []
+  },
+  {
+    "name": "Morgan Carew",
+    "title": null,
+    "role": "Master of Marine Biology Student",
+    "email": "",
+    "startDate": null,
+    "endDate": null,
+    "description": "",
+    "image": "",
+    "alt": "Morgan Carew, Master of Marine Biology Student",
+    "links": {},
+    "affiliations": [],
+    "education": [],
+    "awards": [],
+    "languages": []
+  },
+  {
+    "name": "Alix Hourdin",
+    "title": null,
+    "role": "Master of Marine Biology Student",
+    "email": "",
+    "startDate": null,
+    "endDate": null,
+    "description": "",
+    "image": "",
+    "alt": "Alix Hourdin, Master of Marine Biology Student",
+    "links": {},
+    "affiliations": [],
+    "education": [],
+    "awards": [],
+    "languages": []
+  },
+  {
+    "name": "Kiana Brady",
+    "title": null,
+    "role": "Undergraduate Student",
+    "email": "",
+    "startDate": null,
+    "endDate": null,
+    "description": "",
+    "image": "",
+    "alt": "Kiana Brady, Undergraduate Student",
+    "links": {},
+    "affiliations": [],
+    "education": [],
+    "awards": [],
+    "languages": []
+  },
+  {
+    "name": "Melania Michalska",
+    "title": null,
+    "role": "Undergraduate Student & Volunteer",
+    "email": "",
+    "startDate": null,
+    "endDate": null,
+    "description": "",
+    "image": "",
+    "alt": "Melania Michalska, Undergraduate Student & Volunteer",
+    "links": {},
+    "affiliations": [],
+    "education": [],
+    "awards": [],
+    "languages": []
+  },
+  {
+    "name": "Jordyn Stock",
+    "title": null,
+    "role": "Volunteer",
+    "email": "",
+    "startDate": null,
+    "endDate": null,
+    "description": "",
+    "image": "",
+    "alt": "Jordyn Stock, Volunteer",
+    "links": {},
+    "affiliations": [],
+    "education": [],
+    "awards": [],
+    "languages": []
+  },
+  {
+    "name": "Chloe Ferrara",
+    "title": null,
+    "role": "Alumni",
+    "email": "",
+    "startDate": null,
+    "endDate": null,
+    "description": "Chloe Ferrara was a volunteer with the RummerLab.",
+    "image": "",
+    "alt": "Chloe Ferrara, Alumni",
+    "links": {},
+    "affiliations": [],
+    "education": [],
+    "awards": [],
+    "languages": []
+  },
+  {
+    "name": "Erin Wood",
+    "title": null,
+    "role": "Alumni",
+    "email": "",
+    "startDate": null,
+    "endDate": null,
+    "description": "Erin Wood was a volunteer with the RummerLab.",
+    "image": "",
+    "alt": "Erin Wood, Alumni",
+    "links": {},
+    "affiliations": [],
+    "education": [],
+    "awards": [],
+    "languages": []
+  },
+  {
+    "name": "Lachlan Robson",
+    "title": null,
+    "role": "Alumni",
+    "email": "",
+    "startDate": null,
+    "endDate": "2026",
+    "completed": {
+      "degree": "Honours",
+      "year": "2026"
+    },
+    "description": "Lachlan Robson completed Honours with the RummerLab in 2026.",
+    "image": "",
+    "alt": "Lachlan Robson, Honours graduate",
+    "links": {},
+    "affiliations": [],
+    "education": [],
+    "awards": [],
+    "languages": []
   }
 ]
