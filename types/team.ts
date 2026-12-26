@@ -5,6 +5,8 @@ export interface TeamMember {
   email: string;
   startDate: string;
   endDate: string | null;
+  /** YYYY-MM-DD: when someone who knows the lab last confirmed this entry is right. */
+  lastReviewed?: string;
   /** What a past member finished with the lab. Shown in place of their old role. */
   completed?: {
     degree: string;

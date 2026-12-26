@@ -32,6 +32,7 @@ The team member information is stored in [`data/team.json`](data/team.json). To 
      "email": "email@example.com",
      "startDate": "YYYY-MM-DD",
      "endDate": null,
+     "lastReviewed": "YYYY-MM-DD",
      "description": "Bio text...",
      "image": "/images/profile-image.jpg",
      "alt": "Image description",
