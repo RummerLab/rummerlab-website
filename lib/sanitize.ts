@@ -46,3 +46,16 @@ export function sanitizeHtmlMinimal(html: string | null | undefined): string {
     allowedAttributes: { '*': ['class'] },
   });
 }
+
+/**
+ * Strip all markup and return real characters (`&`, not `&amp;`).
+ * sanitize-html escapes `&`, `<` and `>` in the text it keeps; this undoes those three,
+ * `&amp;` last so nothing is decoded twice. The result can contain `<`, so escape it for
+ * the output format and never pass it to dangerouslySetInnerHTML.
+ */
+export function htmlToPlainText(html: string): string {
+  return sanitizeHtmlLib(html, { allowedTags: [], allowedAttributes: {} })
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&');
+}
