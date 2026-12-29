@@ -1977,13 +1977,18 @@
   {
     "name": "Miriam Zanforlin",
     "title": null,
-    "role": "Masters Student",
+    "role": "Alumni",
     "email": "miriam.zanforlin@my.jcu.edu.au",
     "startDate": "2023-05-01",
     "endDate": "2026-01-01",
-    "description": "Originally from Milan, Italy, Miriam earned her BSc in Biological Sciences from University of Milan. Since May 2024, she has been a husbandry volunteer in Dr. Jodie Rummer's lab. Her research investigates the energetic costs associated with digestion in neonate epaulette sharks (Hemiscyllium ocellatum), with a particular focus on the influence of temperature. She examines specific dynamic action (SDA) as a critical component of the neonatal energy budget, using intermittent flow respirometry to quantify oxygen uptake rates during ingestion, digestion and assimilation. Her study aims to elucidate the energetic demands of early growth, the energetic cost of the metabolic transition from endogenous yolk reserves to active foraging, and the potential constraints imposed by increased temperatures. By integrating physiological and ecological perspectives, her research contributes to a broader understanding of thermal tolerance in early life stages and the implications of climate change on developmental energetics in elasmobranchs.",
+    "lastReviewed": "2026-12-29",
+    "completed": {
+      "degree": "Master of Marine Biology",
+      "year": "2026"
+    },
+    "description": "Originally from Milan, Italy, Miriam earned her BSc in Biological Sciences from the University of Milan. She began volunteering in animal husbandry at RummerLab in May 2024 and completed her Master of Marine Biology in 2026. Her research investigated the energetic costs associated with digestion in neonate epaulette sharks (Hemiscyllium ocellatum), with a particular focus on the influence of temperature. She examined specific dynamic action (SDA) as a critical component of the neonatal energy budget, using intermittent flow respirometry to quantify oxygen uptake rates during ingestion, digestion, and assimilation. Her study aimed to elucidate the energetic demands of early growth, the energetic cost of the metabolic transition from endogenous yolk reserves to active foraging, and the potential constraints imposed by increased temperatures. By integrating physiological and ecological perspectives, her research contributed to a broader understanding of thermal tolerance in early life stages and the implications of climate change on developmental energetics in elasmobranchs.",
     "image": "/images/team/miriam-zanforlin.jpg",
-    "alt": "Miriam Zanforlin, Masters Student",
+    "alt": "Miriam Zanforlin, Master's graduate",
     "links": {
       "personalWebsite": null,
       "labWebsite": "https://rummerlab.com",
@@ -2002,16 +2007,16 @@
       {
         "institution": "James Cook University",
         "department": "College of Science and Engineering",
-        "role": "Masters Student",
+        "role": "Alumni",
         "location": "Townsville, Australia"
       }
     ],
     "education": [
       {
-        "degree": "MSc (in progress)",
+        "degree": "Master of Marine Biology",
         "field": "Marine Biology",
         "institution": "James Cook University",
-        "year": null
+        "year": "2026"
       },
       {
         "degree": "BSc",
@@ -2022,6 +2027,31 @@
     ],
     "awards": [],
     "languages": []
+  },
+  {
+    "name": "Aurélie Benoit",
+    "title": null,
+    "role": "Alumni",
+    "email": "",
+    "startDate": null,
+    "endDate": "2026",
+    "lastReviewed": "2026-12-29",
+    "completed": {
+      "degree": "Master of Marine Biology",
+      "year": "2026"
+    },
+    "description": "Aurélie Benoit completed her Master of Marine Biology with RummerLab in 2026.",
+    "image": "",
+    "alt": "Aurélie Benoit, Master's graduate",
+    "links": {},
+    "education": [
+      {
+        "degree": "Master of Marine Biology",
+        "field": "Marine Biology",
+        "institution": "James Cook University",
+        "year": "2026"
+      }
+    ]
   },
   {
     "name": "Nora Louw",
