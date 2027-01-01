@@ -26,7 +26,7 @@
         "@vercel/analytics": "^2.0.1",
         "@vercel/speed-insights": "^2.1.1",
         "clsx": "^2.1.1",
-        "framer-motion": "^14.14.0",
+        "framer-motion": "^15.0.3",
         "maplibre-gl": "^6.23.1",
         "next": "16.5.3",
         "nodemailer": "^10.6.1",
